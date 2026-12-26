@@ -17,6 +17,12 @@ To update, install the new version the same way.
 
 **You need:** 64-bit Windows with the Microsoft Edge WebView2 Runtime (included in Windows 11). Revit 2023 to 2026 is optional.
 
+## Get help in the app
+
+Press **F1**. The Help page of the tool under the mouse opens in your browser. It works on buttons, panels and dialogs, and on the Sheet Canvas buttons in Revit.
+
+**File > About Sheet Canvas** shows your version, with links to new versions and to report a problem.
+
 ## Project or Quick view
 
 | | Quick view | Project |
@@ -32,7 +38,7 @@ To turn a Quick view into a project, go to **File > Save as project**. Your mark
 ## Create a project
 
 1. Go to **File > New project**.
-2. Pick an empty folder.
+2. Pick where it goes and give it a name. Sheet Canvas makes a folder with that name.
 3. Click **Import PDFs** and select the PDFs.
 4. Enter a title and date for the first issue.
 5. Check the list of sheets, then click **Import**.
@@ -133,6 +139,8 @@ Use the **Filter**, **Sort**, **Group** and **Colour** buttons beside the view t
 3. Click **Save view** to keep the change, or **Cancel** to go back.
 
 On a canvas, sheets stay in number order inside each group.
+
+To group like Revit, pick **Revit browser (current)**, or any other sheet browser of the model by its name.
 
 To make your own group, select the sheets, right-click and select **Move to group > New group**.
 
@@ -477,6 +485,9 @@ Find them in Revit under **ArchiLoom > PDF > Sheet Canvas**.
 | Sync to Canvas | Sends the latest sheet data to the app |
 | Import Sheet Data | Writes the values you changed in Sheet Canvas |
 | Import Revision Clouds | Draws, updates or deletes the clouds you sent |
+| About | Opens this website |
+
+Press **F1** with the mouse on a button to open its Help page.
 
 Save the model once before you use them.
 
@@ -721,6 +732,7 @@ If another command uses that key, it loses it. Click **Reset all shortcuts** to 
 
 | Command | Key |
 |---|---|
+| Help for the tool under the mouse | **F1** |
 | Preferences | **Ctrl+,** |
 | Find text | **Ctrl+F** |
 | Find next / previous | **F3** / **Shift+F3** |
