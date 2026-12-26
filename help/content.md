@@ -62,11 +62,15 @@ Do this once, before your first project. Sheet Canvas recognises a page by the *
 **First, save the naming rule in an export setup:**
 
 1. Open the model and save it.
-2. Go to **File > Export > PDF**.
+2. Go to **File > Export > PDF**. The **PDF Export** window opens.
 3. Clear **Combine selected views and sheets into a single PDF file**. Revit offers the naming rule only for separate files.
-4. Click the edit button beside **File Name**.
-5. Add the parameters that make your drawing number, in order. Set the separator, and a prefix or suffix if you use one. Click **OK**.
-6. Click **…** beside the export setup, select **Save As** and give the setup a name.
+4. Click the edit button beside **File Name**. The **Setup Naming Rules** window opens.
+5. Remove the fields that are already in the list on the right.
+6. Set **Parameter Type** to **Sheets** or **Project Information**. It starts on **Views**.
+7. Add the parameters that make your drawing number, in order. Set the separator between them.
+8. Clear the separator of the last parameter. Revit fills it in by itself, and the file name would end with a -.
+9. Check **Preview of value**, then click **OK**.
+10. Click **…** beside the export setup, select **Save As** and give the setup a name.
 
 | Drawing number on the title block | Naming rule in Revit |
 |---|---|
@@ -75,8 +79,8 @@ Do this once, before your first project. Sheet Canvas recognises a page by the *
 
 **Then export the set:**
 
-7. Select every sheet of the drawing set, not only the changed ones.
-8. Export with the setup you just saved.
+11. Select every sheet of the drawing set, not only the changed ones.
+12. Export with the setup you just saved.
 
 **Rules for the name:**
 
@@ -84,7 +88,7 @@ Do this once, before your first project. Sheet Canvas recognises a page by the *
 - Leave the revision out. With it, the drawing number changes at every issue.
 - The name must be the same as the number printed on the sheet.
 
-**Note:** One PDF with all the sheets also works. Sheet Canvas still uses the setup's naming rule to match its pages. Button names can differ a little between Revit versions.
+**Note:** The video uses Project Number and Sheet Number as an example. Use the parameters of your own title block. One PDF with all the sheets also works. Sheet Canvas still uses the setup's naming rule to match its pages. Button names can differ a little between Revit versions.
 
 ## Create a project
 
@@ -125,7 +129,7 @@ You do this once. Later imports into the project use the same area.
 
 In **Drawing number**, choose how Revit builds the number on the page:
 
-- **Sheet Number:** the page shows only the sheet number, such as A-101.
+- **Sheet Number:** the page shows only the sheet number, such as A-101. The video shows this case.
 - **An export setup:** the page shows a longer number. Pick the setup you exported the PDFs with.
 
 The list shows how many pages match each setup. All pages must match. If your setup is missing, save it in Revit, click **Send to Canvas**, then import again.

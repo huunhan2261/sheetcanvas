@@ -104,15 +104,19 @@
 <p><strong>First, save the naming rule in an export setup:</strong></p>
 <ol>
 <li>Open the model and save it.</li>
-<li>Go to <strong>File &gt; Export &gt; PDF</strong>.</li>
+<li>Go to <strong>File &gt; Export &gt; PDF</strong>. The <strong>PDF Export</strong> window opens.</li>
 <li>Clear <strong>Combine selected views and sheets into a single PDF file</strong>. Revit offers the naming rule only for separate files.</li>
-<li>Click the edit button beside <strong>File Name</strong>.</li>
-<li>Add the parameters that make your drawing number, in order. Set the separator, and a prefix or suffix if you use one. Click <strong>OK</strong>.</li>
+<li>Click the edit button beside <strong>File Name</strong>. The <strong>Setup Naming Rules</strong> window opens.</li>
+<li>Remove the fields that are already in the list on the right.</li>
+<li>Set <strong>Parameter Type</strong> to <strong>Sheets</strong> or <strong>Project Information</strong>. It starts on <strong>Views</strong>.</li>
+<li>Add the parameters that make your drawing number, in order. Set the separator between them.</li>
+<li>Clear the separator of the last parameter. Revit fills it in by itself, and the file name would end with a -.</li>
+<li>Check <strong>Preview of value</strong>, then click <strong>OK</strong>.</li>
 <li>Click <strong>…</strong> beside the export setup, select <strong>Save As</strong> and give the setup a name.</li>
 </ol>
 <div class="table"><table><thead><tr><th scope="col">Drawing number on the title block</th><th scope="col">Naming rule in Revit</th></tr></thead><tbody><tr><td>A-101</td><td>Sheet Number</td></tr><tr><td>PRJ-ARC-A-101</td><td>Project code + Discipline + Sheet Number, with - as the separator</td></tr></tbody></table></div>
 <p><strong>Then export the set:</strong></p>
-<ol start="7">
+<ol start="11">
 <li>Select every sheet of the drawing set, not only the changed ones.</li>
 <li>Export with the setup you just saved.</li>
 </ol>
@@ -122,7 +126,8 @@
 <li>Leave the revision out. With it, the drawing number changes at every issue.</li>
 <li>The name must be the same as the number printed on the sheet.</li>
 </ul>
-<p class="note"><strong>Note:</strong> One PDF with all the sheets also works. Sheet Canvas still uses the setup's naming rule to match its pages. Button names can differ a little between Revit versions.</p>
+<p class="note"><strong>Note:</strong> The video uses Project Number and Sheet Number as an example. Use the parameters of your own title block. One PDF with all the sheets also works. Sheet Canvas still uses the setup's naming rule to match its pages. Button names can differ a little between Revit versions.</p>
+<video src="../videos/naming.mp4" poster="../videos/naming.jpg" muted playsinline controls preload="none" aria-label="Prepare the PDFs in Revit, screen recording"></video>
 </article>
 <article id="create-a-project">
 <h2>Create a project</h2>
@@ -139,6 +144,7 @@
 <p><strong>Without Revit:</strong> start at <strong>File &gt; New project</strong>. You can compare, mark up and review. Link the model later to get sheet data and send clouds.</p>
 <p>If the folder already has a project, Sheet Canvas opens that project instead of making a second one.</p>
 <p class="note"><strong>Note:</strong> Projects are not saved automatically. A ● on the tab means there are unsaved changes.</p>
+<video src="../videos/project.mp4" poster="../videos/project.jpg" muted playsinline controls preload="none" aria-label="Create a project, screen recording"></video>
 </article>
 <article id="import-the-first-issue">
 <h2>Import the first issue</h2>
@@ -156,7 +162,7 @@
 <p><strong>2. Pick the drawing number</strong></p>
 <p>In <strong>Drawing number</strong>, choose how Revit builds the number on the page:</p>
 <ul>
-<li><strong>Sheet Number:</strong> the page shows only the sheet number, such as A-101.</li>
+<li><strong>Sheet Number:</strong> the page shows only the sheet number, such as A-101. The video shows this case.</li>
 <li><strong>An export setup:</strong> the page shows a longer number. Pick the setup you exported the PDFs with.</li>
 </ul>
 <p>The list shows how many pages match each setup. All pages must match. If your setup is missing, save it in Revit, click <strong>Send to Canvas</strong>, then import again.</p>
@@ -166,6 +172,7 @@
 <div class="table"><table><thead><tr><th scope="col">Result</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>New sheet</td><td>First time in the project</td></tr><tr><td>New version</td><td>The sheet is in an older issue</td></tr><tr><td>Not identified</td><td>No sheet has this number. Choose the sheet in the list in the first column</td></tr><tr><td>Twice · skipped</td><td>Two pages have the same number. Only one is used</td></tr></tbody></table></div>
 <p>Untick a page to leave it out. Then click <strong>Import</strong> and press <strong>Ctrl+S</strong>.</p>
 <p class="note"><strong>Tip:</strong> Use the real issue date. Sheet Canvas records the current revision of each sheet only when the issue date is within 14 days of today.</p>
+<video src="../videos/import.mp4" poster="../videos/import.jpg" muted playsinline controls preload="none" aria-label="Import the first issue, screen recording"></video>
 </article>
 <article id="open-pdfs-in-quick-view">
 <h2>Open PDFs in Quick view</h2>

@@ -7,6 +7,7 @@ const md = fs.readFileSync(path.join(__dirname, 'content.md'), 'utf8').replace(/
 const MENU = ['Get started', 'Canvas', 'Markup', 'Comments', 'Compare', 'Clouds', 'Revit', 'PDF pages', 'Tabs', 'AI', 'Shortcuts', 'Problems'];
 // article -> clip in docs/videos
 const CLIPS = {
+  'Prepare the PDFs in Revit': 'naming', 'Create a project': 'project', 'Import the first issue': 'import',
   'Group, filter, sort and colour': 'canvas', 'Find and copy text': 'find', 'Save styles in My Tools': 'markup',
   'Read comments from other PDF apps': 'comments', 'Read the result': 'compare', 'Send a cloud to Revit': 'clouds',
   'Edit sheet data': 'data', 'Insert, delete and reorder pages (Quick view)': 'insert', 'What AI can do': 'ai'
