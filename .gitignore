@@ -1,0 +1,10 @@
+Thumbs.db
+.DS_Store
+Desktop.ini
+.vs/
+.vscode/
+.idea/
+
+# installers go to GitHub Releases, never into git
+*.exe
+*.msi
