@@ -44,7 +44,7 @@
         <p>Review, mark up and compare PDF sheets. Send revision clouds and sheet data back to Revit.</p>
         <div class="btns">
           <a class="btn main" href="https://github.com/huunhan2261/sheetcanvas/releases/latest">Download for Windows</a>
-          <a class="btn" href="#film" id="watch"><svg viewBox="0 0 12 14" width="11" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg>Watch the film</a>
+          <button class="btn" type="button" id="watch"><svg viewBox="0 0 12 14" width="11" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg>Watch the demo</button>
         </div>
         <p class="free">Free. Works on any PDF, with or without Revit.</p>
       </div>
@@ -132,16 +132,6 @@
     <div class="rows" id="rows"></div>
   </section>
 
-  <section class="film" id="film">
-    <div class="wrap">
-      <h2>See the whole set at work</h2>
-      <div class="screen" id="screen">
-        <video id="demo" src="videos/demo.mp4" poster="videos/demo.jpg" playsinline preload="metadata" aria-label="Sheet Canvas film, 1 minute 40 seconds, with sound"></video>
-        <button id="play" type="button"><i><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg></i><span>Play the film<small>1:40, with sound</small></span></button>
-      </div>
-    </div>
-  </section>
-
   <section class="end" id="install">
     <canvas id="ribbon" aria-hidden="true"></canvas>
     <div class="wrap">
@@ -171,6 +161,11 @@
     <span>Drawings: the Autodesk Snowdon Towers sample project.</span>
   </div>
 </footer>
+
+<dialog id="demoBox" aria-label="Sheet Canvas demo">
+  <button type="button" id="demoClose">Close <kbd>Esc</kbd></button>
+  <video id="demo" src="videos/demo.mp4" poster="videos/demo.jpg" controls playsinline preload="none" aria-label="Sheet Canvas demo, 1 minute 40 seconds, with sound"></video>
+</dialog>
 
 <script src="scene.js"></script>
 <script src="site.js"></script>

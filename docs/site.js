@@ -17,19 +17,12 @@
     set(target()); glide(el, target, set);
   });
 
-  // film: one click plays it with its sound
-  var demo = $("demo"), screen = $("screen");
-  function film() { screen.classList.add("playing"); demo.controls = true; demo.muted = false; play(demo); demo.focus({ preventScroll: true }); }
-  $("play").addEventListener("click", film);
-  $("watch").addEventListener("click", function (e) {
-    e.preventDefault(); film();
-    function go() { screen.style.transform = ""; var r = screen.getBoundingClientRect(); scrollTo({ top: scrollY + r.top - Math.max(72, (innerHeight - r.height) / 2 + 30), behavior: "instant" }); }
-    if (document.startViewTransition && !still) document.startViewTransition(go); else go();   // fades across, the film is at the far end of the page
-  });
-  demo.addEventListener("ended", function () { screen.classList.remove("playing"); demo.controls = false; demo.load(); });
-  if (!still) glide($("film"), function () { return screen.classList.contains("playing") ? 1 : SC.step(0, .42, through(screen)); }, function (k) {
-    screen.style.transform = k < 1 ? "perspective(1600px) rotateX(" + (1 - k) * 16 + "deg) scale(" + (.8 + .2 * k) + ")" : "";
-  });
+  // demo: opens over the page and plays with its sound; Esc, Close or a click beside it goes back to the same place
+  var demo = $("demo"), demoBox = $("demoBox");
+  $("watch").addEventListener("click", function () { demoBox.showModal(); SC.paused = true; demo.currentTime = 0; play(demo); demo.focus(); });
+  $("demoClose").addEventListener("click", function () { demoBox.close(); });
+  demoBox.addEventListener("click", function (e) { if (e.target === demoBox) demoBox.close(); });
+  demoBox.addEventListener("close", function () { demo.pause(); SC.paused = false; });
 
   // short silent clips play only while they are on screen
   function auto(v) { if (still) { v.controls = true; return; } seen(v, function (on) { if (on) play(v); else v.pause(); }); }

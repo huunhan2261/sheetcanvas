@@ -33,7 +33,7 @@
   // runs fn(seconds, dt) every frame, only while el is on screen
   function whileSeen(el, fn) {
     var on = false, last = 0;
-    function tick(t) { if (!on) return; fn(t / 1000, Math.min(.05, (t - last) / 1000)); last = t; requestAnimationFrame(tick); }
+    function tick(t) { if (!on) return; if (!SC.paused) fn(t / 1000, Math.min(.05, (t - last) / 1000)); last = t; requestAnimationFrame(tick); }
     new IntersectionObserver(function (e) {
       var now = e[e.length - 1].isIntersecting;
       if (now && !on) { on = true; last = performance.now(); requestAnimationFrame(tick); } else if (!now) on = false;
