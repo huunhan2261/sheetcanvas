@@ -7,7 +7,7 @@
 <title>Get started | Sheet Canvas Help</title>
 <meta name="description" content="Get started in Sheet Canvas: Install and update, Get help in the app, The Home tab, Project or Quick view, Prepare the PDFs in Revit, Create a project, Import the first issue, Open PDFs in Quick view, Save and undo, Share or move a project, Arrange the window.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="help.css">
+<link rel="stylesheet" href="../help/help.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -16,12 +16,12 @@
     <a class="brand" href="../"><img src="../assets/favicon.png" alt="">Sheet Canvas</a>
     <a class="nav" href="../#features">Features</a>
     <a class="nav" href="../#install">Install</a>
-    <a class="nav" href="./" aria-current="true">Help</a>
+    <a class="nav" href="../guides/">Guides</a>
+    <a class="nav" href="../help/" aria-current="true">Help</a>
     <a class="nav" href="https://huunhan2261.github.io/archiloom/">ArchiLoom</a>
     <a class="btn" href="https://github.com/huunhan2261/sheetcanvas/releases/latest">Download</a>
   </div>
   <nav class="wrap menu" aria-label="Help topics">
-    <a href="guides.html">Guides</a>
     <a href="get-started.html" aria-current="page">Get started</a>
     <a href="canvas-and-views.html">Canvas</a>
     <a href="markup-tools.html">Markup</a>
@@ -101,6 +101,7 @@
 </article>
 <article id="prepare-the-pdfs-in-revit">
 <h2>Prepare the PDFs in Revit</h2>
+<div class="pair"><div>
 <p>Do this once, before your first project. Sheet Canvas recognises a page by the <strong>drawing number</strong> printed on it, so it must know how Revit builds that number.</p>
 <p><strong>First, save the naming rule in an export setup:</strong></p>
 <ol>
@@ -128,27 +129,31 @@
 <li>The name must be the same as the number printed on the sheet.</li>
 </ul>
 <p class="note"><strong>Note:</strong> The video uses Project Number and Sheet Number as an example. Use the parameters of your own title block. One PDF with all the sheets also works. Sheet Canvas still uses the setup's naming rule to match its pages. Button names can differ a little between Revit versions.</p>
-<video src="../videos/naming.mp4" poster="../videos/naming.jpg" muted playsinline controls preload="none" aria-label="Prepare the PDFs in Revit, screen recording"></video>
+</div>
+<video src="../videos/naming.mp4" poster="../videos/naming.jpg" muted playsinline controls preload="none" aria-label="Prepare the PDFs in Revit, screen recording"></video></div>
 </article>
 <article id="create-a-project">
 <h2>Create a project</h2>
-<p><strong>Before you start:</strong> prepare the export setup and export the PDFs. See <a href="get-started.html#prepare-the-pdfs-in-revit">Prepare the PDFs in Revit</a>.</p>
+<div class="pair"><div>
+<p><strong>Before you start:</strong> prepare the export setup and export the PDFs. See <a href="../help/get-started.html#prepare-the-pdfs-in-revit">Prepare the PDFs in Revit</a>.</p>
 <p><strong>From Revit (recommended):</strong></p>
 <ol>
 <li>In Revit, open the model and click <strong>ArchiLoom &gt; PDF &gt; Open Sheet Canvas</strong>. The sheets, revisions and export setups of the model go to the app.</li>
 <li>On the Home tab, click <strong>New project</strong> on the card of your model.</li>
 <li>Pick where it goes and check the name. Sheet Canvas makes a folder with that name.</li>
 <li>Click <strong>Import PDFs</strong> and select the PDFs. You can also drop them on the empty canvas.</li>
-<li>Follow <a href="get-started.html#import-the-first-issue">Import the first issue</a>.</li>
+<li>Follow <a href="../help/get-started.html#import-the-first-issue">Import the first issue</a>.</li>
 <li>Press <strong>Ctrl+S</strong>.</li>
 </ol>
 <p><strong>Without Revit:</strong> start at <strong>File &gt; New project</strong>. You can compare, mark up and review. Link the model later to get sheet data and send clouds.</p>
 <p>If the folder already has a project, Sheet Canvas opens that project instead of making a second one.</p>
 <p class="note"><strong>Note:</strong> Projects are not saved automatically. A ● on the tab means there are unsaved changes.</p>
-<video src="../videos/project.mp4" poster="../videos/project.jpg" muted playsinline controls preload="none" aria-label="Create a project, screen recording"></video>
+</div>
+<video src="../videos/project.mp4" poster="../videos/project.jpg" muted playsinline controls preload="none" aria-label="Create a project, screen recording"></video></div>
 </article>
 <article id="import-the-first-issue">
 <h2>Import the first issue</h2>
+<div class="pair"><div>
 <p>The <strong>Import PDFs</strong> window has four parts. Go through them from top to bottom.</p>
 <p><strong>1. Show where the drawing number is</strong></p>
 <p>The window <strong>Sheet number area</strong> opens by itself. Until you pick an area, <strong>Import</strong> is disabled.</p>
@@ -173,7 +178,8 @@
 <div class="table"><table><thead><tr><th scope="col">Result</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>New sheet</td><td>First time in the project</td></tr><tr><td>New version</td><td>The sheet is in an older issue</td></tr><tr><td>Not identified</td><td>No sheet has this number. Choose the sheet in the list in the first column</td></tr><tr><td>Twice · skipped</td><td>Two pages have the same number. Only one is used</td></tr></tbody></table></div>
 <p>Untick a page to leave it out. Then click <strong>Import</strong> and press <strong>Ctrl+S</strong>.</p>
 <p class="note"><strong>Tip:</strong> Use the real issue date. Sheet Canvas records the current revision of each sheet only when the issue date is within 14 days of today.</p>
-<video src="../videos/import.mp4" poster="../videos/import.jpg" muted playsinline controls preload="none" aria-label="Import the first issue, screen recording"></video>
+</div>
+<video src="../videos/import.mp4" poster="../videos/import.jpg" muted playsinline controls preload="none" aria-label="Import the first issue, screen recording"></video></div>
 </article>
 <article id="open-pdfs-in-quick-view">
 <h2>Open PDFs in Quick view</h2>
@@ -182,7 +188,7 @@
 <li>Go to <strong>File &gt; Quick view PDFs</strong>.</li>
 <li>In Windows Explorer, right-click a PDF and select <strong>Open in Sheet Canvas</strong>.</li>
 </ul>
-<p>Each PDF opens in its own tab. To see several together, see <a href="tabs-and-windows.html#several-pdfs-in-one-view">Several PDFs in one view</a>.</p>
+<p>Each PDF opens in its own tab. To see several together, see <a href="../help/tabs-and-windows.html#several-pdfs-in-one-view">Several PDFs in one view</a>.</p>
 </article>
 <article id="save-and-undo">
 <h2>Save and undo</h2>
@@ -232,7 +238,8 @@
 </main>
 <footer><div class="wrap">
   <img src="../assets/logo.png" alt="ArchiLoom">
-  <a href="./">Help</a>
+  <a href="../guides/">Guides</a>
+  <a href="../help/">Help</a>
   <a href="https://github.com/huunhan2261/sheetcanvas/issues">Report a problem</a>
   <a href="https://github.com/huunhan2261/sheetcanvas">GitHub</a>
   <a href="https://buymeacoffee.com/huunhan2261">Buy me a coffee</a>

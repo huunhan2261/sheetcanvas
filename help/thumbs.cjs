@@ -5,7 +5,7 @@ const RED = '#E03131', GLOW = '#6EE7B7', INK = '#1E2A24';
 const r = n => Math.round(n * 10) / 10;
 
 // one sheet of the set picture (8 x 7 cells)
-const sheet = (n, x, y, w, attrs = '') => `<g ${attrs}><svg x="${x}" y="${y}" width="${w}" height="${r(w * .715)}" viewBox="${n % 8 * 256} ${Math.floor(n / 8) * 183} 256 183"><image href="img/thumb-set.webp" width="2048" height="1281"/></svg></g>`;
+const sheet = (n, x, y, w, attrs = '') => `<g ${attrs}><svg x="${x}" y="${y}" width="${w}" height="${r(w * .715)}" viewBox="${n % 8 * 256} ${Math.floor(n / 8) * 183} 256 183"><image href="../help/img/thumb-set.webp" width="2048" height="1281"/></svg></g>`;
 // a revision cloud: arcs bulging out along a box
 function cloud(x, y, w, h, d, extra = '') {
   const side = (n, dx, dy) => `a${r(Math.hypot(dx, dy) / n / 1.7)} ${r(Math.hypot(dx, dy) / n / 1.7)} 0 0 1 ${r(dx / n)} ${r(dy / n)}`.repeat(n);
@@ -13,18 +13,18 @@ function cloud(x, y, w, h, d, extra = '') {
   return `<path class="ink" style="--d:${d}s" pathLength="1" d="M${x} ${y}${side(nx, w, 0)}${side(ny, 0, h)}${side(nx, -w, 0)}${side(ny, 0, -h)}Z" fill="${RED}1a" stroke="${RED}" stroke-width="2.4" stroke-linejoin="round" ${extra}/>`;
 }
 const text = (s, x, y, size, fill, attrs = '') => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${attrs}>${s}</text>`;
-const a401 = (x, y, w) => `<rect width="320" height="200" fill="#fff"/><image href="img/thumb-a401.webp" x="${x}" y="${y}" width="${w}" height="${r(w * .714)}"/>`;
+const a401 = (x, y, w) => `<rect width="320" height="200" fill="#fff"/><image href="../help/img/thumb-a401.webp" x="${x}" y="${y}" width="${w}" height="${r(w * .714)}"/>`;
 
 function overview() {
   // the window of the app (1600 x 900): the whole set in 8 columns, then in 11 columns, then in groups by sheet number prefix
   const W = 98, H = 70, groups = [['A - Architectural', '#F08A1D', 372, 176, 8, 10, 37], ['G - General', '#2F86E0', 1228, 176, 3, 0, 9], ['SD', '#E0559B', 372, 622, 7, 48, 7], ['C', '#12B886', 1126, 622, 1, 9, 1], ['K', '#8B5CF6', 1262, 622, 1, 47, 1]];
   const grid = (i, cols, w, x0, y0) => ({ x: x0 + i % cols * w * 1.085, y: y0 + Math.floor(i / cols) * w * .795, s: w / W });
   const move = (p, x, y, n) => `--x${n}:${r(p.x - x)}px;--y${n}:${r(p.y - y)}px;--s${n}:${Math.round(p.s * 1000) / 1000}`;
-  return `<g transform="scale(.2)"><image href="img/thumb-window.webp" width="1600" height="900"/>`
+  return `<g transform="scale(.2)"><image href="../help/img/thumb-window.webp" width="1600" height="900"/>`
     + groups.map(([name, c, x, y, cols, , n]) => { const w = cols * 103 + 11, h = Math.ceil(n / cols) * 75 + 11, t = Math.min(w, name.length * 11 + 28); return `<g class="fade" style="--d:4s"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" fill-opacity=".2" stroke="${c}" stroke-width="2"/><rect x="${x - 1}" y="${y - 32}" width="${t}" height="32" fill="${c}"/>${text(name, x + 13, y - 10, 19, '#fff', 'font-weight="600"')}</g>`; }).join('')
     + groups.map(([, , x, y, cols, first, n]) => Array.from({ length: n }, (_, k) => {
       const i = first + k, px = x + 8 + k % cols * 103, py = y + 8 + Math.floor(k / cols) * 75;
-      return sheet(i, px, py, W, `class="lay" style="${move(grid(i, 8, 118, 436, 110), px, py, 1)};${move(grid(i, 11, 100, 350, 250), px, py, 2)};--d:${Math.round(i * .7) / 100}s"`);
+      return `<g transform="translate(${px} ${py})">` + sheet(i, 0, 0, W, `class="lay" style="${move(grid(i, 8, 118, 436, 110), px, py, 1)};${move(grid(i, 11, 100, 350, 250), px, py, 2)};--d:${Math.round(i * .7) / 100}s"`) + '</g>';
     }).join('')).join('')
     + `<g class="gone" style="--d:3.4s"><rect x="1284" y="4" width="114" height="34" fill="#1B2621"/>${text('Group', 1341, 27, 15, '#A9BDB2', 'text-anchor="middle"')}</g></g>`;
 }
@@ -53,7 +53,7 @@ const markup = () => a401(-30, -42, 380)
   + `<path class="ink" style="--d:1.1s" pathLength="1" d="M196 138C166 128 138 124 106 126M117 118l-11 8 11 9" fill="none" stroke="#1971C2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`
   + `<g class="pop" style="--d:1.7s"><rect x="198" y="122" width="108" height="40" rx="7" fill="#FFE8A3" stroke="#D9A514" stroke-width="1.5"/><text style="font-family:Playpen,'Segoe Print',sans-serif" font-size="12.5" fill="${INK}"><tspan x="208" y="139">Check height</tspan><tspan x="208" y="155">on site</tspan></text></g>`;
 
-const compare = () => `<image href="img/thumb-changed.webp" width="320" height="200" preserveAspectRatio="xMidYMid slice"/><g class="wipe"><image href="img/thumb-newer.webp" width="320" height="200" preserveAspectRatio="xMidYMid slice"/></g>`
+const compare = () => `<image href="../help/img/thumb-changed.webp" width="320" height="200" preserveAspectRatio="xMidYMid slice"/><g class="wipe"><image href="../help/img/thumb-newer.webp" width="320" height="200" preserveAspectRatio="xMidYMid slice"/></g>`
   + `<g class="bar" transform="translate(140)"><g><rect x="-1.5" width="3" height="200" fill="#EB664B"/><circle cy="100" r="13" fill="#EB664B"/><path d="M-3.5 95l-5 5 5 5M3.5 95l5 5-5 5" fill="none" stroke="#17110F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g></g>`;
 
 function revisions() {

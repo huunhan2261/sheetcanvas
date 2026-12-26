@@ -6,7 +6,7 @@
 * { box-sizing: border-box; min-width: 0; }
 html { scrollbar-gutter: stable; scroll-behavior: smooth; scroll-padding-top: 64px; }
 body { margin: 0; background: var(--deck); color: var(--t1); font: 17px/1.6 'Segoe UI', 'Helvetica Neue', Helvetica, sans-serif; overflow-x: clip; }
-.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 24px); }
+.wrap { width: 100%; max-width: 2100px; margin: 0 auto; padding: 0 clamp(20px, 3.4vw, 72px); }
 h1, h2, p, ol, dl, dd, figure { margin: 0; }
 h1, h2 { font-family: var(--head); font-weight: 700; letter-spacing: -.025em; text-wrap: balance; }
 h1 { font-size: clamp(42px, 6.6vw, 92px); line-height: .98; }
@@ -17,7 +17,7 @@ a { color: var(--glow); }
 video, img { display: block; max-width: 100%; }
 
 header { position: sticky; top: 0; z-index: 50; height: 64px; background: var(--bg); border-top: 3px solid var(--green); border-bottom: 1px solid var(--border); }
-header .wrap { display: flex; align-items: center; gap: 24px; height: 60px; max-width: 1120px; padding: 0 24px; }
+header .wrap { display: flex; align-items: center; gap: 24px; height: 60px; padding: 0 clamp(24px, 3.4vw, 72px); }
 .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-weight: 600; font-size: 16px; color: var(--t1); text-decoration: none; white-space: nowrap; }
 .brand img { width: 26px; }
 .nav { font-size: 13px; color: var(--t2); text-decoration: none; }
@@ -114,7 +114,7 @@ main > .try, main > .ai { background: linear-gradient(var(--deck), var(--bg) 30%
 
 /* canvas to Revit: a small working copy of the way a cloud goes */
 .trip { padding: var(--space) 0; overflow: clip; }
-.trip .wrap { max-width: 1280px; }
+.trip .wrap { max-width: 1640px; }
 .trip h2 { text-align: center; }
 .line { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; padding: 0; list-style: none; text-align: center; }
 .line li { position: relative; padding-top: 18px; opacity: .6; transition: opacity .4s; }
@@ -203,7 +203,7 @@ footer a { color: var(--t2); }
 footer a:hover { color: var(--t1); }
 
 @media (max-width: 860px) {
-  .nav:not([href="help/"]) { display: none; }
+  .nav:not([href="help/"], [href="guides/"]) { display: none; }
   .deck, .ai .wrap, .desk { grid-template-columns: minmax(0, 1fr); }
   .pane ul { flex: 0 1 auto; max-height: 270px; }
   .tilt { order: -1; }
@@ -231,3 +231,5 @@ footer a:hover { color: var(--t1); }
   .row { width: auto; overflow-x: auto; }
   * { transition: none !important; animation: none !important; }
 }
+/* phones: no room beside Guides and Help, and the app is for Windows */
+@media (max-width: 480px) { header .btn { display: none; } }
