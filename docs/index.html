@@ -8,7 +8,7 @@
 <meta name="description" content="Sheet Canvas is a free Windows app for architects and BIM teams: open a whole PDF drawing set on one canvas, mark it up, compare issues, and send revision clouds and sheet data back to Revit.">
 <meta property="og:title" content="Sheet Canvas — your whole drawing set on one canvas">
 <meta property="og:description" content="Review, mark up and compare PDF drawing sets, linked to Revit.">
-<meta property="og:image" content="https://huunhan2261.github.io/sheetcanvas/videos/canvas.jpg">
+<meta property="og:image" content="https://huunhan2261.github.io/sheetcanvas/videos/demo.jpg">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <style>
   /* the dark tokens of the app: app/web/app.css :root */
@@ -67,7 +67,7 @@
   @media (max-width: 860px) {
     .feature .wrap, .install .wrap { grid-template-columns: 1fr; gap: 24px; }
     .feature { padding: 40px 0; }
-    .nav { display: none; }
+    .nav:not([href="help/"]) { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -98,7 +98,7 @@
         </div>
         <p class="small">Free. Works on any PDF, with or without Revit. The add-in supports Revit 2023, 2024, 2025 and 2026.</p>
       </div>
-      <video id="hero" src="videos/canvas.mp4" poster="videos/canvas.jpg" muted loop playsinline controls preload="metadata" aria-label="Sheets being grouped, coloured and zoomed on the canvas"></video>
+      <video src="videos/demo.mp4" poster="videos/demo.jpg" playsinline controls preload="metadata" aria-label="Sheet Canvas demo, 1 minute 40 seconds, with sound"></video>
     </div>
   </section>
 
@@ -184,8 +184,5 @@
   </div>
 </footer>
 
-<script>
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.getElementById("hero").play().catch(function () {});
-</script>
 </body>
 </html>

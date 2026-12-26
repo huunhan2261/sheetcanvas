@@ -66,8 +66,11 @@ const page = (title, desc, current, main) => `<!DOCTYPE html>
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="index.html"><img src="../assets/favicon.png" alt="">Sheet Canvas Help</a>
-    <a class="site" href="../index.html">Website</a>
+    <a class="brand" href="../"><img src="../assets/favicon.png" alt="">Sheet Canvas</a>
+    <a class="nav" href="../#features">Features</a>
+    <a class="nav" href="../#install">Install</a>
+    <a class="nav" href="./" aria-current="true">Help</a>
+    <a class="nav" href="https://huunhan2261.github.io/archiloom/">ArchiLoom</a>
     <a class="btn" href="https://github.com/huunhan2261/sheetcanvas/releases/latest">Download</a>
   </div>
   <nav class="wrap menu" aria-label="Help topics">
@@ -82,8 +85,11 @@ ${chapters.map(c => `    <a href="${c.file}"${c === current ? ' aria-current="pa
 ${main}
 </main>
 <footer><div class="wrap">
-  <span>Something missing or wrong?</span>
+  <img src="../assets/logo.png" alt="ArchiLoom">
+  <a href="./">Help</a>
   <a href="https://github.com/huunhan2261/sheetcanvas/issues">Report a problem</a>
+  <a href="https://github.com/huunhan2261/sheetcanvas">GitHub</a>
+  <a href="https://buymeacoffee.com/huunhan2261">Buy me a coffee</a>
 </div></footer>
 <script src="search-index.js"></script>
 <script src="search.js"></script>
