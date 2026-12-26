@@ -74,7 +74,12 @@
     glide($("compare"), function () { var k = through(wipe); return SC.step(.08, .36, k) * (1 - SC.step(.72, .95, k)); }, function (k) { wipe.style.transform = "scale(" + (.84 + .16 * k).toFixed(4) + ")"; wipe.style.borderRadius = (1 - k) * 28 + "px"; });
   }
 
-  // drawing: shapes are kept in parts of the sheet's width, so they survive a resize
+  // the app's own markup tools (docs/markup), fetched when the section comes near
+  var tryApp = $("live"), wide = matchMedia("(min-width: 1040px) and (hover: hover) and (pointer: fine)");
+  function openLive() { seen($("try"), function (on) { if (on && wide.matches && !tryApp.src) tryApp.src = "markup/"; }, "900px 0px"); }
+  openLive(); wide.addEventListener("change", openLive);
+
+  // the small board for touch and narrow windows. Shapes are kept in parts of the sheet's width, so they survive a resize
   var pad = $("pad"), ctx = pad.getContext("2d"), shapes = [], live = null, tool = "pen", colour = "#E03131", touched = false;
   var ICONS = { pen: '<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>', cloud: '<path d="M6 17a3.4 3.4 0 01-.6-6.7A3.6 3.6 0 019 6.6a4 4 0 016.900.6 3.400 3.400 0 013.300 4.200A3 3 0 0118 17a3 3 0 01-4 1 3.500 3.500 0 01-4.500 0A3 3 0 016 17z"/>', arrow: '<path d="M4 20L19 5M10 5h9v9"/>', mark: '<path d="M4 20h16M7 15l8-9 4 4-8 7H7z"/>', undo: '<path d="M9 6L4 11l5 5M4 11h10a5 5 0 010 10h-3"/>' };
   var tools = $("tools");
