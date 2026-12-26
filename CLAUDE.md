@@ -8,6 +8,8 @@ Public repo: website + installers only. The source is in `89_AI Skills/20_SheetC
 - Colours = the app's dark theme (`:root` in `20_SheetCanvas/app/web/app.css`), as the user asked, not the light ArchiLoom page. Coral only for the main action.
 - Installers are never committed: attach `20_SheetCanvas/installer/output/SheetCanvas.exe` to a GitHub Release tagged `vX.Y.Z`. Keep that file name.
 - Revit versions, features and `EULA.txt` must match the installer (`installer/License.rtf`).
+- Website: `index.html` + `site.css` + `site.js`; `scene.js` = the 3D hero (own WebGL2, no library; pictures in `assets/scene`). Preview: `node preview.cjs`, http://localhost:8321 (opened as a file, the browser refuses the 3D pictures and a still picture shows).
+- With reduced motion the scroll scenes stand still; without WebGL2 a still picture shows. Keep both.
 - Help: the text is `help/content.md` (`# n.` = page, `## ` = article). After an edit run `node help/build.cjs`: it writes `docs/help/*.html` and `search-index.js`. Don't edit those by hand. `help.css` and `search.js` are written by hand.
 - The top bar and footer are the same on the website and in the Help (user's wish: one website). Change both: `docs/index.html` and `page()` in `help/build.cjs`.
 - Button names and shortcuts in the Help must match the app (`KEY_DEF` in `app/web/app.js`).
