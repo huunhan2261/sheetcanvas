@@ -56,15 +56,6 @@
     </div>
   </section>
 
-  <section class="film" id="film">
-    <div class="wrap">
-      <div class="screen" id="screen">
-        <video id="demo" src="videos/demo.mp4" poster="videos/demo.jpg" playsinline preload="metadata" aria-label="Sheet Canvas film, 1 minute 40 seconds, with sound"></video>
-        <button id="play" type="button"><i><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg></i><span>Play the film<small>1:40, with sound</small></span></button>
-      </div>
-    </div>
-  </section>
-
   <section class="keys" id="features">
     <div class="wrap">
       <h2>One key away</h2>
@@ -82,8 +73,8 @@
       <p class="lead">Compare the whole set in one go. Drag the line to see it on the first floor plan.</p>
     </div>
     <div class="wipe" id="wipe">
-      <img src="assets/scene/changed.webp" width="1848" height="1316" loading="lazy" alt="The compare result: unchanged lines fade away, and red clouds mark what changed">
-      <img class="top" src="assets/scene/newer.webp" width="1848" height="1316" loading="lazy" alt="The first floor plan in the newer issue">
+      <img src="assets/scene/changed.webp" width="1848" height="1316" loading="lazy" decoding="async" alt="The compare result: unchanged lines fade away, and red clouds mark what changed">
+      <img class="top" src="assets/scene/newer.webp" width="1848" height="1316" loading="lazy" decoding="async" alt="The first floor plan in the newer issue">
       <span class="side l">The sheet</span><span class="side r">What changed</span>
       <i class="bar" aria-hidden="true"></i>
       <input type="range" id="wipeRange" min="0" max="100" value="62" aria-label="Move between the sheet and the changes">
@@ -96,7 +87,7 @@
       <p class="lead">This is a small taste. The app has over 100 ready-made styles, and Ctrl+S keeps your markups in the PDF.</p>
       <div class="board" id="board">
         <div class="tools" id="tools" role="toolbar" aria-label="Markup tools"></div>
-        <img src="assets/scene/elevation.webp" width="1740" height="1236" loading="lazy" alt="Building elevations sheet to draw on">
+        <img src="assets/scene/elevation.webp" width="1740" height="1236" loading="lazy" decoding="async" alt="Building elevations sheet to draw on">
         <canvas id="pad" aria-label="Drawing area"></canvas>
       </div>
     </div>
@@ -106,7 +97,7 @@
     <div class="pin">
       <div class="wrap">
         <h2>From a red cloud to a Revit revision</h2>
-        <svg class="route" id="route" viewBox="0 0 1000 150" aria-hidden="true">
+        <svg class="route" id="route" viewBox="0 6 1000 118" aria-hidden="true">
           <path class="rail" d="M165 75H835"/><path class="done" id="routeDone" pathLength="1" d="M165 75H835"/>
           <g id="cloud"><path id="cloudPath"/><text y="6" text-anchor="middle">Rev 3</text></g>
         </svg>
@@ -138,7 +129,17 @@
 
   <section class="wall" id="wall">
     <div class="wrap"><h2>And there is more on the canvas</h2><p class="lead">Pick one to see how it works in the Help.</p></div>
-    <div class="space"><div class="plane" id="plane"></div></div>
+    <div class="rows" id="rows"></div>
+  </section>
+
+  <section class="film" id="film">
+    <div class="wrap">
+      <h2>See the whole set at work</h2>
+      <div class="screen" id="screen">
+        <video id="demo" src="videos/demo.mp4" poster="videos/demo.jpg" playsinline preload="metadata" aria-label="Sheet Canvas film, 1 minute 40 seconds, with sound"></video>
+        <button id="play" type="button"><i><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg></i><span>Play the film<small>1:40, with sound</small></span></button>
+      </div>
+    </div>
   </section>
 
   <section class="end" id="install">

@@ -6,17 +6,28 @@
   function seen(el, fn, margin) { new IntersectionObserver(function (e) { fn(e[e.length - 1].isIntersecting); }, { rootMargin: margin || "0px" }).observe(el); }
   var play = function (v) { var p = v.play(); if (p) p.catch(function () {}); };
 
+  // a value that glides after its target, so a notched mouse wheel looks smooth too
+  function glide(el, target, set) { var v = null; SC.whileSeen(el, function (t, dt) { var g = target(t); v = v === null ? g : v + (g - v) * (1 - Math.exp(-dt * 8)); if (Math.abs(g - v) < .0005) v = g; set(v, t); }); }
+
+  // words and pictures rise into place as they enter
+  if (!still) [].forEach.call(document.querySelectorAll(".scene ~ section :is(h2, .lead, .btns), .deck, .board, .route, .line, .pair, .ai video, .tile, .end dl"), function (el) {
+    var y = 0;
+    function set(k) { y = (1 - k) * 64; el.style.opacity = k; el.style.transform = k < 1 ? "translateY(" + y.toFixed(1) + "px)" : ""; }
+    function target() { return SC.step(0, .24, (innerHeight - el.getBoundingClientRect().top + y) / innerHeight); }
+    set(target()); glide(el, target, set);
+  });
+
   // film: one click plays it with its sound
   var demo = $("demo"), screen = $("screen");
   function film() { screen.classList.add("playing"); demo.controls = true; demo.muted = false; play(demo); demo.focus({ preventScroll: true }); }
   $("play").addEventListener("click", film);
   $("watch").addEventListener("click", function (e) {
     e.preventDefault(); film();
-    var r = screen.getBoundingClientRect(); scrollTo({ top: scrollY + r.top - Math.max(72, (innerHeight - r.height) / 2 + 30), behavior: "instant" });
+    function go() { screen.style.transform = ""; var r = screen.getBoundingClientRect(); scrollTo({ top: scrollY + r.top - Math.max(72, (innerHeight - r.height) / 2 + 30), behavior: "instant" }); }
+    if (document.startViewTransition && !still) document.startViewTransition(go); else go();   // fades across, the film is at the far end of the page
   });
   demo.addEventListener("ended", function () { screen.classList.remove("playing"); demo.controls = false; demo.load(); });
-  if (!still) SC.whileSeen($("film"), function () {
-    var k = SC.step(0, .42, through(screen)); if (screen.classList.contains("playing")) k = 1;
+  if (!still) glide($("film"), function () { return screen.classList.contains("playing") ? 1 : SC.step(0, .42, through(screen)); }, function (k) {
     screen.style.transform = k < 1 ? "perspective(1600px) rotateX(" + (1 - k) * 16 + "deg) scale(" + (.8 + .2 * k) + ")" : "";
   });
 
@@ -64,7 +75,11 @@
   var wipe = $("wipe"), range = $("wipeRange"), held = false;
   function setWipe(v) { wipe.style.setProperty("--x", v + "%"); }
   range.addEventListener("input", function () { held = true; setWipe(range.value); });
-  if (!still) SC.whileSeen(wipe, function () { if (held) return; var v = 88 - 62 * SC.step(.25, .62, through(wipe)); range.value = v; setWipe(v); });
+  if (!still) {
+    glide(wipe, function () { return 88 - 62 * SC.step(.25, .62, through(wipe)); }, function (v) { if (held) return; range.value = v; setWipe(v); });
+    // a card that opens to the full width, and closes again on its way out
+    glide($("compare"), function () { var k = through(wipe); return SC.step(.08, .36, k) * (1 - SC.step(.72, .95, k)); }, function (k) { wipe.style.transform = "scale(" + (.84 + .16 * k).toFixed(4) + ")"; wipe.style.borderRadius = (1 - k) * 28 + "px"; });
+  }
 
   // drawing: shapes are kept in parts of the sheet's width, so they survive a resize
   var pad = $("pad"), ctx = pad.getContext("2d"), shapes = [], live = null, tool = "pen", colour = "#E03131", touched = false;
@@ -136,7 +151,7 @@
     [].forEach.call(steps, function (s, i) { s.classList.toggle("on", still || Math.round(a * 2) === i); });
   }
   travel(still ? 1 : 0, 0);
-  if (!still) SC.whileSeen(trip, function (t) { var r = trip.getBoundingClientRect(); travel(clamp((64 - r.top) / (r.height - innerHeight + 64), 0, 1), t); });
+  if (!still) glide(trip, function () { var r = trip.getBoundingClientRect(); return clamp((64 - r.top) / (r.height - innerHeight + 64), 0, 1); }, travel);
 
   // the question types itself once
   var chat = $("chat"), ask = $("ask");
@@ -146,18 +161,18 @@
       (function next() { ask.textContent = all.slice(0, ++n); if (n < all.length) setTimeout(next, 34 + Math.random() * 40); else setTimeout(function () { chat.classList.remove("typing"); }, 650); })();
     }, "0px 0px -20% 0px"); }
 
-  // the wall: rows slide against each other
-  var WALL = [[["canvas", "Group and arrange", "canvas-and-views.html#group-filter-sort-and-colour"], ["picture", "Pictures with callouts", "markup-tools.html#add-a-picture"], ["insert", "Insert pages", "pdf-pages-combine-and-export.html#insert-delete-and-reorder-pages-quick-view"]],
-    [["find", "Search every sheet", "canvas-and-views.html#find-and-copy-text"], ["sheetdata", "Edit sheet data", "sheet-data-and-revit.html#edit-sheet-data"], ["status", "Answer comments", "markups-list-and-pdf-comments.html#set-a-status"]],
-    [["reopen", "Markups in the PDF", "pdf-pages-combine-and-export.html#save-markups-in-the-pdf-quick-view"], ["region", "Region compare", "canvas-and-views.html#check-sheets-one-by-one"], ["revclouds", "Revision clouds", "revision-clouds.html#send-a-cloud-to-revit"]]];
-  var plane = $("plane"), rows = WALL.map(function (r, i) {
-    var row = document.createElement("div"); row.className = "row"; plane.append(row);
-    r.concat([WALL[(i + 1) % 3][0]]).forEach(function (c, n) {   // a fourth tile fills the edge; it repeats one, so it is no tab stop
+  // two rows of clips that slide against each other
+  var WALL = [[["canvas", "Group and arrange", "canvas-and-views.html#group-filter-sort-and-colour"], ["picture", "Pictures with callouts", "markup-tools.html#add-a-picture"], ["insert", "Insert pages", "pdf-pages-combine-and-export.html#insert-delete-and-reorder-pages-quick-view"], ["find", "Search every sheet", "canvas-and-views.html#find-and-copy-text"]],
+    [["sheetdata", "Edit sheet data", "sheet-data-and-revit.html#edit-sheet-data"], ["status", "Answer comments", "markups-list-and-pdf-comments.html#set-a-status"], ["reopen", "Markups in the PDF", "pdf-pages-combine-and-export.html#save-markups-in-the-pdf-quick-view"], ["region", "Region compare", "canvas-and-views.html#check-sheets-one-by-one"], ["revclouds", "Revision clouds", "revision-clouds.html#send-a-cloud-to-revit"]]];
+  var box = $("rows"), rows = WALL.map(function (r) {
+    var row = document.createElement("div"); row.className = "row"; box.append(row);
+    r.forEach(function (c) {
       var a = document.createElement("a"), v = document.createElement("video"), s = document.createElement("span"); a.href = "help/" + c[2];
-      v.src = "videos/wall/" + c[0] + ".mp4"; v.poster = "videos/wall/" + c[0] + ".jpg"; v.muted = v.loop = v.playsInline = true; v.preload = "none"; s.textContent = c[1]; a.append(v, s); row.append(a);
-      if (n === 3) { a.tabIndex = -1; a.setAttribute("aria-hidden", "true"); } if (!still) auto(v);
+      v.src = "videos/wall/" + c[0] + ".mp4"; v.poster = "videos/wall/" + c[0] + ".jpg"; v.muted = v.loop = v.playsInline = true; v.preload = "none"; s.textContent = c[1]; a.append(v, s); row.append(a); if (!still) auto(v);
     });
     return row;
   });
-  if (!still) SC.whileSeen($("wall"), function () { var k = through($("wall")) - .5; rows.forEach(function (r, i) { r.style.transform = "translateX(" + ((i % 2 ? 1 : -1) * k * 26 - (i % 2 ? 12 : 4)).toFixed(2) + "vw)"; }); });
+  if (!still) glide(box, function () { return through(box); }, function (k) {
+    rows.forEach(function (r, i) { r.style.transform = "translateX(" + ((innerWidth - r.offsetWidth) * (i ? .92 - .84 * k : .08 + .84 * k)).toFixed(1) + "px)"; });
+  });
 })();

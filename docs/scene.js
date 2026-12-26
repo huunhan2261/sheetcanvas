@@ -55,7 +55,7 @@
 
   var scene = $("scene"), stage = scene.querySelector(".stage"), cv = $("gl"), gl = cv.getContext("webgl2", { antialias: true, alpha: false });
   if (!gl) return flat();
-  function flat() { stage.classList.add("flat"); cv.remove(); scene.style.height = "auto"; stage.querySelector(".hud").remove(); }
+  function flat() { stage.classList.add("flat"); scene.classList.add("flat"); cv.remove(); scene.style.height = "auto"; stage.querySelector(".hud").remove(); }
 
   var NAMES = "G000 G001 G100 G101 G102 G103 G104 G105 G106 C101 A100 A101 A102 A103 A104 A105 A106 A107 A108 A109 A110 A111 A112 A200 A201 A202 A301 A302 A303 A304 A305 A306 A307 A401 A402 A403 A404 A405 A406 A501 A502 A601 A602 A901 A902 A903 A904 K101 SD100 SD101 SD102 SD103 SD104 SD105 SD106".split(" ");
   var N = NAMES.length, HERO = NAMES.indexOf("A401"), W = 1.4, H = 1, GAP = .12;
@@ -146,7 +146,10 @@
     if (failed) return;
     fit(cv, small ? 1.75 : 2);
     var cw = stage.clientWidth, ch = stage.clientHeight, as = cw / ch; layout(as < .8);
-    var rect = scene.getBoundingClientRect(), goal = still ? 0 : clamp((64 - rect.top) / (rect.height - ch), 0, 1);
+    var rect = scene.getBoundingClientRect(), goal = still ? 0 : clamp((64 - rect.top) / (rect.height - 2 * ch), 0, 1);
+    // the last screen of the scroll: the next section slides over the picture, which sinks back
+    var cover = still ? 0 : clamp((64 + 2 * ch - rect.bottom) / ch, 0, 1);
+    stage.style.transform = cover ? "scale(" + (1 - .07 * cover).toFixed(4) + ")" : ""; stage.style.opacity = 1 - .65 * cover;
     p += (goal - p) * (1 - Math.exp(-dt * 7)); if (Math.abs(goal - p) < .0002) p = goal;
     cxm += (mx - cxm) * Math.min(1, dt * 3); cym += (my - cym) * Math.min(1, dt * 3);
     if (sheets.tex && !born) born = t;
