@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#1B2621">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet data and Revit | Sheet Canvas Help</title>
+<meta name="description" content="Sheet data and Revit in Sheet Canvas: The Revit buttons, Link a Revit model, Choose which parameters to show, Edit sheet data, Get sheet data from Revit, Add your own properties.">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="../assets/favicon.png" alt="">Sheet Canvas Help</a>
+    <a class="site" href="../index.html">Website</a>
+    <a class="btn" href="https://github.com/huunhan2261/sheetcanvas/releases/latest">Download</a>
+  </div>
+  <nav class="wrap menu" aria-label="Help topics">
+    <a href="get-started.html">Get started</a>
+    <a href="canvas-and-views.html">Canvas</a>
+    <a href="markup-tools.html">Markup</a>
+    <a href="markups-list-and-pdf-comments.html">Comments</a>
+    <a href="compare-issues.html">Compare</a>
+    <a href="revision-clouds.html">Clouds</a>
+    <a href="sheet-data-and-revit.html" aria-current="page">Revit</a>
+    <a href="pdf-pages-combine-and-export.html">PDF pages</a>
+    <a href="tabs-and-windows.html">Tabs</a>
+    <a href="ai-clients.html">AI</a>
+    <a href="preferences-and-shortcuts.html">Shortcuts</a>
+  </nav>
+  <div class="wrap search" role="search">
+    <input id="q" type="search" placeholder="Search Help" aria-label="Search Help" autocomplete="off">
+    <div id="results" aria-live="polite" hidden></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+<div class="topic">
+<aside aria-label="On this page"><strong>On this page</strong>
+<ul>
+<li><a href="#the-revit-buttons">The Revit buttons</a></li>
+<li><a href="#link-a-revit-model">Link a Revit model</a></li>
+<li><a href="#choose-which-parameters-to-show">Choose which parameters to show</a></li>
+<li><a href="#edit-sheet-data">Edit sheet data</a></li>
+<li><a href="#get-sheet-data-from-revit">Get sheet data from Revit</a></li>
+<li><a href="#add-your-own-properties">Add your own properties</a></li>
+</ul></aside>
+<div class="body">
+<p class="crumb"><a href="index.html">Help</a> / Sheet data and Revit</p>
+<h1>Sheet data and Revit</h1>
+<p>Sheet Canvas never changes your model by itself. You check every change in Revit before it is written.</p>
+<article id="the-revit-buttons">
+<h2>The Revit buttons</h2>
+<p>Find them in Revit under <strong>ArchiLoom &gt; PDF &gt; Sheet Canvas</strong>.</p>
+<div class="table"><table><thead><tr><th scope="col">Button</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>Sheet Canvas</td><td>Opens the app with this model's sheets</td></tr><tr><td>Sync to Canvas</td><td>Sends the latest sheet data to the app</td></tr><tr><td>Import Sheet Data</td><td>Writes the values you changed in Sheet Canvas</td></tr><tr><td>Import Revision Clouds</td><td>Draws, updates or deletes the clouds you sent</td></tr></tbody></table></div>
+<p>Save the model once before you use them.</p>
+</article>
+<article id="link-a-revit-model">
+<h2>Link a Revit model</h2>
+<ol>
+<li>Open the model in Revit and click <strong>Sheet Canvas</strong>.</li>
+<li>In Sheet Canvas, open or create your project.</li>
+</ol>
+<p>The open model is linked to the project.</p>
+<p><strong>To add another model to the same project:</strong></p>
+<ol>
+<li>Open that model in Revit and click <strong>Sheet Canvas</strong>.</li>
+<li>In your project, click the Revit model name in the document bar.</li>
+<li>Click <strong>Add to project</strong>.</li>
+</ol>
+<p>If the model was only renamed or moved, click <strong>Same model, renamed</strong> instead.</p>
+</article>
+<article id="choose-which-parameters-to-show">
+<h2>Choose which parameters to show</h2>
+<ol>
+<li>Click <strong>Sheet data fields</strong> in the document bar.</li>
+<li>Pick a source on the left, for example the title block.</li>
+<li>Tick the parameters.</li>
+<li>Click <strong>Apply</strong>.</li>
+</ol>
+</article>
+<article id="edit-sheet-data">
+<h2>Edit sheet data</h2>
+<p><strong>In Sheet Canvas:</strong></p>
+<ol>
+<li>Select a sheet and change a value in the <strong>Properties</strong> panel, or type in a Table view.</li>
+<li>Click <strong>Send Sheet Data</strong>.</li>
+</ol>
+<p><strong>In Revit:</strong></p>
+<ol start="3">
+<li>Click <strong>Sheet Canvas &gt; Import Sheet Data</strong>.</li>
+<li>Check the old and new values. Tick the rows to write.</li>
+<li>Click <strong>Apply</strong>. One Undo reverses it.</li>
+</ol>
+<p><strong>To change many sheets at once:</strong> select their rows in a Table view, pick the parameter beside <strong>Set</strong>, type the value and click <strong>Apply to selected</strong>.</p>
+<p class="note"><strong>Note:</strong> A row marked <strong>Changed in Revit</strong> has a newer value in the model. Tick it only if you want to replace that value.</p>
+<video src="../videos/data.mp4" poster="../videos/data.jpg" muted playsinline controls preload="none" aria-label="Edit sheet data, screen recording"></video>
+</article>
+<article id="get-sheet-data-from-revit">
+<h2>Get sheet data from Revit</h2>
+<ol>
+<li>In Revit, click <strong>Sheet Canvas &gt; Sync to Canvas</strong>.</li>
+<li>In Sheet Canvas, click <strong>Sync Sheet Data</strong>.</li>
+<li>Check the changes and click <strong>Apply</strong>.</li>
+</ol>
+</article>
+<article id="add-your-own-properties">
+<h2>Add your own properties</h2>
+<p>Use these for things that do not belong in the model, such as <em>Checked by</em>.</p>
+<ol>
+<li>Go to <strong>View settings &gt; Properties</strong>.</li>
+<li>Click <strong>+ New property</strong>.</li>
+<li>Type a name and pick a type: Text, Select, Checkbox or Date.</li>
+<li>Click <strong>Create</strong>.</li>
+</ol>
+<p>Your own properties are never sent to Revit.</p>
+</article>
+<nav class="next" aria-label="Previous and next topic"><a href="revision-clouds.html">← Revision clouds</a><a href="pdf-pages-combine-and-export.html">PDF pages, combine and export →</a></nav>
+</div>
+</div>
+</main>
+<footer><div class="wrap">
+  <span>Something missing or wrong?</span>
+  <a href="https://github.com/huunhan2261/sheetcanvas/issues">Report a problem</a>
+</div></footer>
+<script src="search-index.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

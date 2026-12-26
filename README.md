@@ -2,7 +2,7 @@
 
 **Your whole drawing set on one canvas.** A free Windows app to review, mark up and compare PDF drawing sets, with an optional Revit add-in.
 
-[**Website**](https://huunhan2261.github.io/sheetcanvas/) · [**Download**](https://github.com/huunhan2261/sheetcanvas/releases/latest) · [**Report a problem**](https://github.com/huunhan2261/sheetcanvas/issues)
+[**Website**](https://huunhan2261.github.io/sheetcanvas/) · [**Help**](https://huunhan2261.github.io/sheetcanvas/help/) · [**Download**](https://github.com/huunhan2261/sheetcanvas/releases/latest) · [**Report a problem**](https://github.com/huunhan2261/sheetcanvas/issues)
 
 ![Sheet Canvas](docs/videos/canvas.jpg)
 
