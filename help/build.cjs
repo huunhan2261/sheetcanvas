@@ -4,7 +4,7 @@ const out = path.join(__dirname, '..', 'docs', 'help');
 const md = fs.readFileSync(path.join(__dirname, 'content.md'), 'utf8').replace(/\r/g, '');
 
 // short names for the menu bar, in the order of the chapters
-const MENU = ['Get started', 'Canvas', 'Markup', 'Comments', 'Compare', 'Clouds', 'Revit', 'PDF pages', 'Tabs', 'AI', 'Shortcuts'];
+const MENU = ['Get started', 'Canvas', 'Markup', 'Comments', 'Compare', 'Clouds', 'Revit', 'PDF pages', 'Tabs', 'AI', 'Shortcuts', 'Problems'];
 // article -> clip in docs/videos
 const CLIPS = {
   'Group, filter, sort and colour': 'canvas', 'Find and copy text': 'find', 'Save styles in My Tools': 'markup',
@@ -26,6 +26,7 @@ const links = new Map(chapters.flatMap(c => c.arts.map(a => [a.t, c.file + '#' +
 for (const t in CLIPS) assert(links.has(t), 'clip for an unknown article: ' + t);
 
 const inline = s => esc(s)
+  .replace(/`(.+?)`/g, '<code>$1</code>')
   .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
   .replace(/\*(.+?)\*/g, (m, t) => links.has(t) ? `<a href="${links.get(t)}">${t}</a>` : `<em>${t}</em>`)
   .replace('the latest release', '<a href="https://github.com/huunhan2261/sheetcanvas/releases/latest">the latest release</a>');
@@ -47,7 +48,7 @@ function html(body) {
       const li = items.map(i => `<li>${i.t}${i.sub.length ? `<ul>${i.sub.map(s => `<li>${s}</li>`).join('')}</ul>` : ''}</li>`).join('\n');
       return num ? `<ol${num[1] === '1' ? '' : ` start="${num[1]}"`}>\n${li}\n</ol>` : `<ul>\n${li}\n</ul>`;
     }
-    return `<p${/^\*\*(Note|Tip):/.test(b) ? ' class="note"' : ''}>${inline(l.join(' '))}</p>`;
+    return `<p${/^\*\*(Note|Tip|Important):/.test(b) ? ' class="note"' : ''}>${inline(l.join(' '))}</p>`;
   }).join('\n');
 }
 

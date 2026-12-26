@@ -32,6 +32,7 @@
     <a href="tabs-and-windows.html">Tabs</a>
     <a href="ai-clients.html">AI</a>
     <a href="preferences-and-shortcuts.html">Shortcuts</a>
+    <a href="fix-a-problem.html">Problems</a>
   </nav>
   <div class="wrap search" role="search">
     <input id="q" type="search" placeholder="Search Help" aria-label="Search Help" autocomplete="off">
@@ -60,8 +61,10 @@
 <li>Pick the <strong>Older</strong> and <strong>Newer</strong> issue.</li>
 <li>Pick the sheets: current, selected or all.</li>
 <li>Under <strong>Show the result as</strong>, tick <strong>Overlay</strong>, <strong>Revision clouds</strong> or both.</li>
-<li>Click <strong>Compare</strong>.</li>
+<li>Click <strong>Compare</strong>. Click <strong>Stop</strong> to end early and keep what is ready.</li>
 </ol>
+<p>The canvas goes to the newer issue, so the clouds sit on its drawings.</p>
+<p>A sheet that was renumbered in Revit is still compared with its older PDF.</p>
 </article>
 <article id="read-the-result">
 <h2>Read the result</h2>
@@ -71,13 +74,18 @@
 <li><strong>Grey lines:</strong> in both issues.</li>
 <li><strong>Greyed-out sheet:</strong> no change.</li>
 </ul>
+<div class="table"><table><thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>Changed</td><td>The drawing is different</td></tr><tr><td>No change</td><td>The drawing is the same</td></tr><tr><td>New</td><td>Not in the older issue</td></tr><tr><td>Removed</td><td>Not in the newer issue</td></tr><tr><td>Size changed</td><td>The paper size is different, so it cannot be compared</td></tr></tbody></table></div>
 <p>On the compare bar:</p>
 <ul>
 <li>Switch between <strong>Overlay</strong>, <strong>Older</strong> and <strong>Newer</strong>.</li>
 <li>Use the arrows to go to the next changed sheet.</li>
-<li>Click <strong>Clouds</strong> to add clouds around the changes.</li>
+<li>Click <strong>Removed</strong> or <strong>Added</strong> to hide one colour. Drag <strong>Unchanged</strong> to make the grey lines lighter or darker.</li>
+<li>Click <strong>Boxes</strong> to show a box around each change.</li>
+<li>Click <strong>Add clouds</strong> to put clouds around the changes, on every changed sheet or only the selected ones.</li>
+<li>Click <strong>Clouds</strong> to hide these clouds and show them again. Nothing is deleted.</li>
+<li>Click <strong>To Revision clouds</strong> to move all of them to the Revision clouds panel. If there are none yet, they are made first. They stay selected, so you can set one revision and comment for all, then click <strong>Send</strong>.</li>
 </ul>
-<p>Press <strong>Esc</strong> to close. The clouds are kept as markups. The overlay is not saved, so run the compare again to see it.</p>
+<p>Press <strong>Esc</strong> to close. The clouds are kept, as markups or as revision clouds. The overlay is not saved, so run the compare again to see it.</p>
 <video src="../videos/compare.mp4" poster="../videos/compare.jpg" muted playsinline controls preload="none" aria-label="Read the result, screen recording"></video>
 </article>
 <article id="ignore-dates-and-title-blocks">

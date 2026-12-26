@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#1B2621">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Canvas and views | Sheet Canvas Help</title>
-<meta name="description" content="Canvas and views in Sheet Canvas: Move around, Select sheets, Arrange sheets, Set sheets aside, Canvas, Table and Board views, Group, filter, sort and colour, Mark sheets as reviewed, Check sheets one by one, Find and copy text, Jump between sheets.">
+<meta name="description" content="Canvas and views in Sheet Canvas: Move around, Select sheets, Use the Sheets panel, See and edit the details of a sheet, Arrange sheets, Change the layout and what is shown, Set sheets aside, Canvas, Table and Board views, Work in a table, Work with a board, Group, filter, sort and colour, Mark sheets as reviewed, Check sheets one by one, Find and copy text, Jump between sheets.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="stylesheet" href="help.css">
 </head>
@@ -32,6 +32,7 @@
     <a href="tabs-and-windows.html">Tabs</a>
     <a href="ai-clients.html">AI</a>
     <a href="preferences-and-shortcuts.html">Shortcuts</a>
+    <a href="fix-a-problem.html">Problems</a>
   </nav>
   <div class="wrap search" role="search">
     <input id="q" type="search" placeholder="Search Help" aria-label="Search Help" autocomplete="off">
@@ -44,9 +45,14 @@
 <ul>
 <li><a href="#move-around">Move around</a></li>
 <li><a href="#select-sheets">Select sheets</a></li>
+<li><a href="#use-the-sheets-panel">Use the Sheets panel</a></li>
+<li><a href="#see-and-edit-the-details-of-a-sheet">See and edit the details of a sheet</a></li>
 <li><a href="#arrange-sheets">Arrange sheets</a></li>
+<li><a href="#change-the-layout-and-what-is-shown">Change the layout and what is shown</a></li>
 <li><a href="#set-sheets-aside">Set sheets aside</a></li>
 <li><a href="#canvas-table-and-board-views">Canvas, Table and Board views</a></li>
+<li><a href="#work-in-a-table">Work in a table</a></li>
+<li><a href="#work-with-a-board">Work with a board</a></li>
 <li><a href="#group-filter-sort-and-colour">Group, filter, sort and colour</a></li>
 <li><a href="#mark-sheets-as-reviewed">Mark sheets as reviewed</a></li>
 <li><a href="#check-sheets-one-by-one">Check sheets one by one</a></li>
@@ -71,6 +77,35 @@
 <li><strong>All sheets:</strong> <strong>Ctrl+A</strong>.</li>
 </ul>
 </article>
+<article id="use-the-sheets-panel">
+<h2>Use the Sheets panel</h2>
+<p>The <strong>Sheets</strong> panel lists the sheets on the canvas, in their groups.</p>
+<ul>
+<li><strong>Find a sheet:</strong> type a number or name in the box at the top.</li>
+<li><strong>Go to a sheet:</strong> click it.</li>
+<li><strong>Select several sheets:</strong> drag over the rows, or use <strong>Ctrl</strong> or <strong>Shift</strong>.</li>
+<li><strong>Fold a group:</strong> click its heading.</li>
+<li><strong>Rename a group:</strong> unlock the canvas (<strong>L</strong>), then double-click its name.</li>
+<li><strong>Change its colour:</strong> click the colour square.</li>
+<li><strong>Move a sheet to another group:</strong> right-click it and select <strong>Move to group</strong>.</li>
+<li><strong>More options:</strong> right-click a group to select its sheets, zoom to it, tidy it, mark it reviewed or set it aside.</li>
+</ul>
+<p>A link icon shows that the sheet is linked to a Revit sheet. If a sheet is not linked, see <a href="sheet-data-and-revit.html#link-a-pdf-to-its-revit-sheet">Link a PDF to its Revit sheet</a>.</p>
+<p>To change what is shown as the number, open the <strong>⋯</strong> menu of the panel, then <strong>Drawing number</strong>.</p>
+</article>
+<article id="see-and-edit-the-details-of-a-sheet">
+<h2>See and edit the details of a sheet</h2>
+<p>Select a sheet. The <strong>Properties</strong> panel shows:</p>
+<ul>
+<li>its number, name, revision and Revit model</li>
+<li>its review status</li>
+<li>the Revit parameters you picked, by source: sheet, title block, project</li>
+<li>the revisions on the sheet</li>
+<li>your own canvas properties</li>
+</ul>
+<p>Change a value in its box. A blue icon means the value belongs to Revit. A purple icon means it stays in the canvas.</p>
+<p>With several sheets selected, a value that is not the same on all of them shows <strong>(varies)</strong>. Type a value to set it on all of them.</p>
+</article>
 <article id="arrange-sheets">
 <h2>Arrange sheets</h2>
 <p>The canvas is locked at first, so sheets do not move by accident.</p>
@@ -83,10 +118,17 @@
 <ul>
 <li><strong>Auto arrange:</strong> puts the sheets back in number order.</li>
 <li><strong>Close gaps:</strong> removes empty places and keeps your order.</li>
-<li><strong>Align:</strong> select two or more sheets, right-click and select <strong>Align</strong>.</li>
-<li><strong>Spacing &amp; columns:</strong> sets the gaps and the number of columns.</li>
+<li><strong>Align:</strong> select two or more sheets, right-click and select <strong>Align</strong>. You can line up edges or centres, or stack the sheets in one row or column. With three or more sheets you can also make the gaps equal.</li>
+<li><strong>Snap (S):</strong> turns snapping on or off.</li>
 </ul>
 <p class="note"><strong>Tip:</strong> With the canvas locked, <strong>Ctrl</strong>+drag still moves a sheet.</p>
+</article>
+<article id="change-the-layout-and-what-is-shown">
+<h2>Change the layout and what is shown</h2>
+<p>Click the gear beside the view tabs to open <strong>View settings</strong>, then <strong>Layout</strong>.</p>
+<div class="table"><table><thead><tr><th scope="col">Setting</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>Spacing</td><td>Compact, Normal or Loose, or your own gaps between sheets, rows and groups</td></tr><tr><td>Arrange</td><td>A grid, one row or one column</td></tr><tr><td>Columns</td><td>A number, or automatic</td></tr><tr><td>Fill</td><td>Rows first or columns first</td></tr><tr><td>Show</td><td>Group frames and titles, sheet labels, shadows, markups, PDF comments, status dots and revision clouds</td></tr><tr><td>Label</td><td>Number only, number and name, or number and a property</td></tr></tbody></table></div>
+<p><strong>Revision marks</strong> and <strong>Review marks</strong> have their own pages in View settings. Revisions can show as a strip, as dots or not at all.</p>
+<p>To start every new canvas this way, click <strong>Use this layout as the default</strong>.</p>
 </article>
 <article id="set-sheets-aside">
 <h2>Set sheets aside</h2>
@@ -95,18 +137,50 @@
 <li>Select the sheets.</li>
 <li>Press <strong>Delete</strong>.</li>
 </ol>
-<p>To bring them back, right-click and select <strong>Restore to canvas</strong>.</p>
+<p>To set a whole group aside, right-click its name in the <strong>Sheets</strong> panel.</p>
+<p>To bring sheets back, right-click and select <strong>Restore to canvas</strong>.</p>
 </article>
 <article id="canvas-table-and-board-views">
 <h2>Canvas, Table and Board views</h2>
 <p>A project can have many views of the same sheets.</p>
 <ul>
 <li><strong>Canvas:</strong> the drawings.</li>
-<li><strong>Table:</strong> one row per Revit sheet. Good for editing many values.</li>
+<li><strong>Table:</strong> one row per sheet. Good for editing many values.</li>
 <li><strong>Board:</strong> cards in columns. Drag a card to another column to change its value.</li>
 </ul>
-<p>To add a view, click <strong>+</strong> beside the view tabs and pick a type. Right-click a tab to rename, duplicate or delete the view.</p>
-<p>Each Canvas view keeps its own sheet positions.</p>
+<p>To add a view, click <strong>+</strong> beside the view tabs and pick a type. Right-click a tab to rename, duplicate, move or delete the view, or to open its settings.</p>
+<p>Each view keeps its own filter, sorting, grouping and colours. Each Canvas view also keeps its own sheet positions.</p>
+</article>
+<article id="work-in-a-table">
+<h2>Work in a table</h2>
+<ul>
+<li><strong>Sort:</strong> click a column title. Click again to reverse.</li>
+<li><strong>Column menu:</strong> click the small arrow in the title to sort, group, filter or hide the column.</li>
+<li><strong>Add or reorder columns:</strong> go to <strong>View settings &gt; Properties</strong>.</li>
+<li><strong>Show some rows only:</strong> use the list beside the filter box, for example <strong>Changed only</strong>, <strong>Refused by Revit</strong> or <strong>Without PDF</strong>.</li>
+</ul>
+<p><strong>To type values:</strong> click a cell and type. <strong>Enter</strong> or <strong>↓</strong> goes to the next row, <strong>↑</strong> to the previous one. <strong>Esc</strong> cancels.</p>
+<p><strong>To change many sheets at once:</strong></p>
+<ol>
+<li>Select the rows: <strong>Ctrl</strong>+click, <strong>Shift</strong>+click or <strong>Ctrl+A</strong>.</li>
+<li>Pick the parameter beside <strong>Set</strong> and type the value.</li>
+<li>Click <strong>Apply to selected</strong>.</li>
+</ol>
+<p><strong>To work with Excel:</strong> click <strong>Copy</strong> to copy the selected rows, or all rows if none is selected. To bring values back, copy the cells in Excel, click the first cell in the table and press <strong>Ctrl+V</strong>.</p>
+<p><strong>To undo your changes:</strong> click <strong>Revert selected</strong> or <strong>Revert all</strong>. The values go back to those in Revit.</p>
+<p>Grey cells are read only. Revit values you change here wait until you send them: see <a href="sheet-data-and-revit.html#edit-sheet-data">Edit sheet data</a>.</p>
+</article>
+<article id="work-with-a-board">
+<h2>Work with a board</h2>
+<ul>
+<li><strong>Change a value:</strong> drag a card to another column.</li>
+<li><strong>Select every card in a column:</strong> tick the box in its title. You can tick several columns.</li>
+<li><strong>Move a column:</strong> drag its title.</li>
+<li><strong>Hide a column:</strong> click its <strong>⋯</strong> and select <strong>Hide column</strong>. Hidden columns are listed on the right: click one to show it again.</li>
+<li><strong>Add, rename or delete a column:</strong> group the board by a property of your own. Click <strong>+ New value</strong> after the last column, or the <strong>⋯</strong> in a column title.</li>
+<li><strong>Change the cards:</strong> go to <strong>View settings &gt; Cards</strong> for the size and the preview, and <strong>Properties</strong> for the text on them.</li>
+</ul>
+<p>Grouped by a Revit browser, dragging a card changes the parameters behind the folders. Grouped by revision, a board is view only: see <a href="sheet-data-and-revit.html#change-the-revisions-on-sheets">Change the revisions on sheets</a>.</p>
 </article>
 <article id="group-filter-sort-and-colour">
 <h2>Group, filter, sort and colour</h2>
@@ -116,10 +190,19 @@
 <li>Pick what to use, for example <strong>Sheet number prefix</strong>.</li>
 <li>Click <strong>Save view</strong> to keep the change, or <strong>Cancel</strong> to go back.</li>
 </ol>
+<p><strong>Filter:</strong> a rule can be <strong>contains</strong>, <strong>does not contain</strong>, <strong>equals</strong>, <strong>does not equal</strong>, <strong>is empty</strong> or <strong>is not empty</strong>. A sheet must match every rule. Every filter box has the first four too: click the small arrow in the box, or type <code>!text</code>, <code>=text</code> or <code>!=text</code>.</p>
+<p><strong>Group:</strong> you can group by:</p>
+<ul>
+<li>the browser of the Revit model, or any other sheet browser in it by name</li>
+<li>the start of the sheet number</li>
+<li>the latest revision, the current revision or the number of revisions</li>
+<li>any parameter of the sheet or title block. If it is not in the list, select <strong>Pick more parameters</strong></li>
+<li>a property of your own</li>
+<li><strong>Custom:</strong> groups you make by hand</li>
+</ul>
+<p><strong>To make your own group:</strong> select the sheets, right-click and select <strong>Move to group &gt; New group</strong>.</p>
 <p>On a canvas, sheets stay in number order inside each group.</p>
-<p>To group like Revit, pick <strong>Revit browser (current)</strong>, or any other sheet browser of the model by its name.</p>
-<p>To make your own group, select the sheets, right-click and select <strong>Move to group &gt; New group</strong>.</p>
-<p class="note"><strong>Note:</strong> If you group by a Revit parameter, moving a sheet to another group changes that value. It reaches Revit only after you send and import it.</p>
+<p class="note"><strong>Note:</strong> If you group by a Revit parameter, moving a sheet to another group changes that value. It reaches Revit only after you click <strong>Send</strong> in Sheet Canvas and <strong>Get Sheet Data</strong> in Revit.</p>
 <video src="../videos/canvas.mp4" poster="../videos/canvas.jpg" muted playsinline controls preload="none" aria-label="Group, filter, sort and colour, screen recording"></video>
 </article>
 <article id="mark-sheets-as-reviewed">
@@ -128,15 +211,19 @@
 <li>Select one or more sheets.</li>
 <li>Press <strong>1</strong> for OK or <strong>2</strong> for Needs fix. Press <strong>3</strong> to clear.</li>
 </ol>
-<p>To add your own statuses, go to <strong>View settings &gt; Review marks &gt; Edit statuses</strong>. You can have up to eight.</p>
+<p>To add your own statuses, go to <strong>View settings &gt; Review marks &gt; Edit statuses</strong>. You can have up to eight. Keys <strong>4</strong> to <strong>9</strong> set the extra ones.</p>
+<p>To see what is left, filter or group the view by review status.</p>
 <p>Review marks are never sent to Revit.</p>
 </article>
 <article id="check-sheets-one-by-one">
 <h2>Check sheets one by one</h2>
-<ul>
-<li><strong>Quarter review (Q):</strong> shows each sheet in four parts. Press <strong>→</strong> for the next part.</li>
-<li><strong>Region compare (G):</strong> drag a box on one sheet to see the same area on many sheets, side by side. Press <strong>→</strong> for the next page.</li>
-</ul>
+<p><strong>Quarter review (Q):</strong> shows each sheet in four parts. Press <strong>→</strong> for the next part.</p>
+<p><strong>Region compare (G):</strong> shows the same area of many sheets side by side.</p>
+<ol>
+<li>Press <strong>G</strong> and drag a box on one sheet.</li>
+<li>Press <strong>→</strong> and <strong>←</strong> to go through the pages.</li>
+<li>Use the bar to set the columns, rows and gap, or to draw a <strong>New box</strong>.</li>
+</ol>
 <p>Press <strong>Esc</strong> to stop.</p>
 </article>
 <article id="find-and-copy-text">
@@ -147,7 +234,7 @@
 <li>Type a word. The search covers every sheet and its PDF comments.</li>
 <li>Press <strong>Enter</strong> for the next result or <strong>Shift+Enter</strong> for the previous one.</li>
 </ol>
-<p><strong>To copy text:</strong> hold <strong>Alt</strong> and drag a box on a sheet. The text is copied when you let go.</p>
+<p><strong>To copy text:</strong> hold <strong>Alt</strong> and drag a box on a sheet. The text is copied when you let go. To copy several times, press <strong>X</strong> first, then drag without <strong>Alt</strong>. Press <strong>X</strong> again to stop.</p>
 <p class="note"><strong>Note:</strong> Scanned drawings have no text to find or copy.</p>
 <video src="../videos/find.mp4" poster="../videos/find.jpg" muted playsinline controls preload="none" aria-label="Find and copy text, screen recording"></video>
 </article>

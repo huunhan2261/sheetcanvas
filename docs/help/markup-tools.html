@@ -32,6 +32,7 @@
     <a href="tabs-and-windows.html">Tabs</a>
     <a href="ai-clients.html">AI</a>
     <a href="preferences-and-shortcuts.html">Shortcuts</a>
+    <a href="fix-a-problem.html">Problems</a>
   </nav>
   <div class="wrap search" role="search">
     <input id="q" type="search" placeholder="Search Help" aria-label="Search Help" autocomplete="off">
@@ -63,7 +64,13 @@
 <li>Press <strong>M</strong> again to stop.</li>
 </ol>
 <div class="table"><table><thead><tr><th scope="col">Tool</th><th scope="col">Key</th><th scope="col">How to draw</th></tr></thead><tbody><tr><td>Select and move</td><td><strong>V</strong></td><td>Click, or drag a box</td></tr><tr><td>Revision cloud</td><td><strong>C</strong></td><td>Drag, or click the corners</td></tr><tr><td>Region</td><td><strong>G</strong></td><td>Drag, or click the corners</td></tr><tr><td>Rectangle</td><td><strong>R</strong></td><td>Drag</td></tr><tr><td>Ellipse</td><td><strong>O</strong></td><td>Drag</td></tr><tr><td>Arrow</td><td><strong>A</strong></td><td>Drag</td></tr><tr><td>Line</td><td><strong>L</strong></td><td>Drag, or click the corners</td></tr><tr><td>Pen</td><td><strong>P</strong></td><td>Draw freehand</td></tr><tr><td>Text</td><td><strong>T</strong></td><td>Click, then type</td></tr><tr><td>Text with leader</td><td><strong>N</strong></td><td>Drag from the point to the text</td></tr></tbody></table></div>
-<p>When you click corners, double-click or press <strong>Enter</strong> to finish. Press <strong>Backspace</strong> to remove the last corner.</p>
+<p><strong>While you draw:</strong></p>
+<ul>
+<li><strong>Straight lines and squares:</strong> hold <strong>Shift</strong> after you start. Lines turn in steps of 15°, rectangles become squares and ellipses become circles.</li>
+<li><strong>Finish clicked corners:</strong> double-click, press <strong>Enter</strong> or click the first corner.</li>
+<li><strong>Remove the last corner:</strong> press <strong>Backspace</strong>.</li>
+<li><strong>Turn off lining up:</strong> hold <strong>Alt</strong>.</li>
+</ul>
 <p class="note"><strong>Tip:</strong> Click the middle mouse button on the canvas to pick a tool at the cursor.</p>
 <p class="note"><strong>Note:</strong> In a project, markups belong to one issue. A new issue starts clean.</p>
 </article>
@@ -71,7 +78,7 @@
 <h2>Edit markups</h2>
 <p>Pick <strong>Select and move (V)</strong> first.</p>
 <ul>
-<li><strong>Move:</strong> drag the markup, or use the arrow keys.</li>
+<li><strong>Move:</strong> drag the markup, or use the arrow keys. <strong>Shift</strong>+arrow moves 10 steps.</li>
 <li><strong>Resize:</strong> drag a corner.</li>
 <li><strong>Edit text:</strong> double-click it.</li>
 <li><strong>Duplicate:</strong> <strong>Ctrl+D</strong>.</li>
@@ -97,37 +104,46 @@
 <li>Press <strong>Esc</strong> when done.</li>
 </ol>
 <p>Drag a corner to change the width. The words wrap to fit.</p>
-<p>For a border, pick one under <strong>Text frame</strong> in the Markup panel.</p>
+<p>In the Markup panel you can set:</p>
+<ul>
+<li>the font, size, colour and alignment</li>
+<li>bold, italic and underline (<strong>Ctrl+B</strong>, <strong>Ctrl+I</strong>, <strong>Ctrl+U</strong>)</li>
+<li>a border under <strong>Text frame</strong>, such as a box or a speech bubble</li>
+<li>the shape of the leader and its arrowhead</li>
+</ul>
+<p><strong>Opacity</strong> changes only the background of a text, so the words stay easy to read.</p>
 </article>
 <article id="add-a-picture">
 <h2>Add a picture</h2>
 <p>Copy a picture and press <strong>Ctrl+V</strong> over a sheet, or drag an image file onto the sheet.</p>
+<p>Drag a corner to resize it. Hold <strong>Shift</strong> to change its proportions.</p>
 <p><strong>To show where the picture belongs:</strong></p>
 <ol>
 <li>Select the picture.</li>
 <li>Click <strong>Callout</strong> in the Markup panel.</li>
 <li>Drag a box on the spot. A line joins the two.</li>
 </ol>
-<p>To change the picture but keep its place, click <strong>Replace</strong>.</p>
+<p>To change the picture but keep its place, click <strong>Replace</strong> and pick a file. To use a copied picture, right-click instead.</p>
 </article>
 <article id="change-the-style">
 <h2>Change the style</h2>
 <ol>
 <li>Select a markup, or pick a tool.</li>
-<li>Set the colour, stroke, fill and other options in the Markup panel.</li>
+<li>Set the options in the Markup panel. It shows only those that fit the markup.</li>
 </ol>
+<div class="table"><table><thead><tr><th scope="col">Option</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>Stroke, Fill</td><td>Line and fill colours. Fills can be solid or hatched</td></tr><tr><td>Edge</td><td>Straight, revision cloud or freehand</td></tr><tr><td>Cloud arc size</td><td>Small or large bumps on a cloud</td></tr><tr><td>Corner radius</td><td>Rounds the corners</td></tr><tr><td>Sloppiness</td><td>From exact lines to hand drawn</td></tr><tr><td>Close shape</td><td>Joins the two ends of a pen stroke</td></tr><tr><td>Arrow body</td><td>A line, a bold arrow or one that fades</td></tr></tbody></table></div>
 <p>Each tool remembers its last style. Sizes are in points on paper, so they do not depend on the zoom.</p>
 </article>
 <article id="save-styles-in-my-tools">
 <h2>Save styles in My Tools</h2>
-<p>The <strong>My Tools</strong> panel opens with markup mode. Click a tool to draw with its style.</p>
+<p>The <strong>My Tools</strong> panel opens with markup mode. It starts with a set of ready tools. Click one to draw with its style.</p>
 <p><strong>To add your own:</strong></p>
 <ol>
 <li>Select a markup with the style you want.</li>
 <li>Click <strong>Add to My Tools</strong>.</li>
 <li>Type a name and press <strong>Enter</strong>.</li>
 </ol>
-<p>Right-click a tool to rename, update, move or delete it.</p>
+<p>Right-click a tool to rename, move or delete it, or to update it from the selected markup. <strong>Restore the starter tools</strong> brings back the ready ones you deleted.</p>
 <video src="../videos/markup.mp4" poster="../videos/markup.jpg" muted playsinline controls preload="none" aria-label="Save styles in My Tools, screen recording"></video>
 </article>
 <nav class="next" aria-label="Previous and next topic"><a href="canvas-and-views.html">← Canvas and views</a><a href="markups-list-and-pdf-comments.html">Markups list and PDF comments →</a></nav>

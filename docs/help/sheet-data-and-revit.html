@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#1B2621">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sheet data and Revit | Sheet Canvas Help</title>
-<meta name="description" content="Sheet data and Revit in Sheet Canvas: The Revit buttons, Link a Revit model, Choose which parameters to show, Edit sheet data, Get sheet data from Revit, Add your own properties.">
+<meta name="description" content="Sheet data and Revit in Sheet Canvas: The Revit buttons, Review and send, Check the values in Revit, Values Revit could not write, Link a Revit model, Link a PDF to its Revit sheet, Which Revit sheets are in the project, Choose which parameters to show, Edit sheet data, Change the revisions on sheets, Get sheet data from Revit, Add your own properties.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="stylesheet" href="help.css">
 </head>
@@ -32,6 +32,7 @@
     <a href="tabs-and-windows.html">Tabs</a>
     <a href="ai-clients.html">AI</a>
     <a href="preferences-and-shortcuts.html">Shortcuts</a>
+    <a href="fix-a-problem.html">Problems</a>
   </nav>
   <div class="wrap search" role="search">
     <input id="q" type="search" placeholder="Search Help" aria-label="Search Help" autocomplete="off">
@@ -43,9 +44,15 @@
 <aside aria-label="On this page"><strong>On this page</strong>
 <ul>
 <li><a href="#the-revit-buttons">The Revit buttons</a></li>
+<li><a href="#review-and-send">Review and send</a></li>
+<li><a href="#check-the-values-in-revit">Check the values in Revit</a></li>
+<li><a href="#values-revit-could-not-write">Values Revit could not write</a></li>
 <li><a href="#link-a-revit-model">Link a Revit model</a></li>
+<li><a href="#link-a-pdf-to-its-revit-sheet">Link a PDF to its Revit sheet</a></li>
+<li><a href="#which-revit-sheets-are-in-the-project">Which Revit sheets are in the project</a></li>
 <li><a href="#choose-which-parameters-to-show">Choose which parameters to show</a></li>
 <li><a href="#edit-sheet-data">Edit sheet data</a></li>
+<li><a href="#change-the-revisions-on-sheets">Change the revisions on sheets</a></li>
 <li><a href="#get-sheet-data-from-revit">Get sheet data from Revit</a></li>
 <li><a href="#add-your-own-properties">Add your own properties</a></li>
 </ul></aside>
@@ -56,44 +63,108 @@
 <article id="the-revit-buttons">
 <h2>The Revit buttons</h2>
 <p>Find them in Revit under <strong>ArchiLoom &gt; PDF &gt; Sheet Canvas</strong>.</p>
-<div class="table"><table><thead><tr><th scope="col">Button</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>Sheet Canvas</td><td>Opens the app with this model's sheets</td></tr><tr><td>Sync to Canvas</td><td>Sends the latest sheet data to the app</td></tr><tr><td>Import Sheet Data</td><td>Writes the values you changed in Sheet Canvas</td></tr><tr><td>Import Revision Clouds</td><td>Draws, updates or deletes the clouds you sent</td></tr><tr><td>About</td><td>Opens this website</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">Button</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>Open Sheet Canvas</td><td>Opens the app with this model's sheets</td></tr><tr><td>Send to Canvas</td><td>Sends the latest sheets, revisions, clouds and export setups to the app</td></tr><tr><td>Get Sheet Data</td><td>Writes the values you sent from Sheet Canvas</td></tr><tr><td>Get Revisions and Clouds</td><td>Sets the revisions on sheets, and draws, updates or deletes the clouds you sent</td></tr><tr><td>About</td><td>Opens this website</td></tr><tr><td>Buy Me a Coffee</td><td>Opens the page to support Sheet Canvas</td></tr></tbody></table></div>
 <p>Press <strong>F1</strong> with the mouse on a button to open its Help page.</p>
-<p>Save the model once before you use them.</p>
+<p><strong>Before you use them:</strong> save the model once. They work in project models, not in families.</p>
+<p><strong>The usual round:</strong></p>
+<ol>
+<li>Change something in Revit, then click <strong>Send to Canvas</strong>. If the app is closed, the data waits for it.</li>
+<li>In Sheet Canvas, click <strong>Revit &gt; Review</strong> and accept the changes.</li>
+<li>Edit in Sheet Canvas, then click <strong>Revit &gt; Send</strong>.</li>
+<li>In Revit, click <strong>Get Sheet Data</strong> or <strong>Get Revisions and Clouds</strong>, check the list and click <strong>Apply</strong>.</li>
+</ol>
+</article>
+<article id="review-and-send">
+<h2>Review and send</h2>
+<p>The <strong>Revit</strong> button in the document bar shows what waits in each direction.</p>
+<ul>
+<li><strong>↓ From Revit:</strong> what differs from the model. Click <strong>Review</strong> to check it.</li>
+<li><strong>↑ To Revit:</strong> what you changed and have not sent yet. Click <strong>Send</strong>.</li>
+</ul>
+<p>Each direction has two rows:</p>
+<ul>
+<li><strong>Sheet data:</strong> the values of parameters.</li>
+<li><strong>Revisions and clouds:</strong> the revisions on sheets and the revision clouds.</li>
+</ul>
+<p>The last line tells you what to do next, for example which button to click in Revit.</p>
+</article>
+<article id="check-the-values-in-revit">
+<h2>Check the values in Revit</h2>
+<p><strong>Get Sheet Data</strong> lists every value you sent, with the value in Revit now and the new one. Nothing is written until you click <strong>Apply</strong>.</p>
+<ul>
+<li><strong>Ready:</strong> will be written.</li>
+<li><strong>Changed in Revit:</strong> the model has a newer value. Tick the row only to replace it.</li>
+<li><strong>Cannot be written:</strong> point at the row to see why.</li>
+<li><strong>Already in Revit:</strong> nothing to do.</li>
+</ul>
+<p>Use the list at the top to show only one of these. Values of the project itself, from <strong>Project Information</strong>, are in the list too.</p>
+<p>Two sheets cannot have the same number. Sheet Canvas marks such rows: untick them, or change the number in the app and send again.</p>
+</article>
+<article id="values-revit-could-not-write">
+<h2>Values Revit could not write</h2>
+<p>Some values cannot be changed from Sheet Canvas: a view template, a formula or the family sets them, or another user has borrowed the sheet. <strong>Get Sheet Data</strong> lists them as <strong>Cannot be written</strong>. When you close its window, Sheet Canvas marks these values red, and the Revit button shows <strong>!</strong> with their number.</p>
+<ul>
+<li>Point at a red value to see the reason.</li>
+<li>To list them all, open a table and choose <strong>Refused by Revit</strong> in the list next to the filter.</li>
+<li>Change the value in Revit where it is set, or click <strong>Review</strong> and take the Revit value back.</li>
+</ul>
 </article>
 <article id="link-a-revit-model">
 <h2>Link a Revit model</h2>
+<p><strong>A new project</strong> made from the Home tab is linked to the model open in Revit.</p>
+<p><strong>To link a project you made without Revit:</strong></p>
 <ol>
-<li>Open the model in Revit and click <strong>Sheet Canvas</strong>.</li>
-<li>In Sheet Canvas, open or create your project.</li>
+<li>Open the model in Revit and click <strong>Open Sheet Canvas</strong>.</li>
+<li>In Sheet Canvas, open your project.</li>
+<li>Click the Revit model name in the document bar and check that the model is listed.</li>
 </ol>
-<p>The open model is linked to the project.</p>
-<p><strong>To add another model to the same project:</strong></p>
+<p><strong>To add another model to the same project</strong>, for example a consultant's:</p>
 <ol>
-<li>Open that model in Revit and click <strong>Sheet Canvas</strong>.</li>
+<li>Open that model in Revit and click <strong>Open Sheet Canvas</strong>.</li>
 <li>In your project, click the Revit model name in the document bar.</li>
 <li>Click <strong>Add to project</strong>.</li>
 </ol>
 <p>If the model was only renamed or moved, click <strong>Same model, renamed</strong> instead.</p>
+<p><strong>To take a model off the project:</strong> click <strong>Remove</strong> beside it. Its PDFs stay.</p>
+<p>You do not need Revit to open the project later. The last data from the model stays in it.</p>
+</article>
+<article id="link-a-pdf-to-its-revit-sheet">
+<h2>Link a PDF to its Revit sheet</h2>
+<p>Sheet Canvas links each PDF to its Revit sheet by number. If one is not linked, or linked to the wrong sheet:</p>
+<ol>
+<li>Select the sheet on the canvas.</li>
+<li>In the <strong>Properties</strong> panel, click <strong>Unlink</strong> if it has the wrong sheet.</li>
+<li>Pick the right Revit sheet in the list and click <strong>Link</strong>.</li>
+</ol>
+<p>The link stays when the sheet gets another number in Revit.</p>
+<p>If many sheets are not linked, the number area or the drawing number is wrong. See <a href="pdf-pages-combine-and-export.html#read-the-sheet-numbers-from-an-area">Read the sheet numbers from an area</a> and <a href="pdf-pages-combine-and-export.html#use-a-drawing-number-made-of-several-parameters">Use a drawing number made of several parameters</a>.</p>
+</article>
+<article id="which-revit-sheets-are-in-the-project">
+<h2>Which Revit sheets are in the project</h2>
+<p>A model often has more sheets than your drawing set. The PDFs decide: the project has the sheets of the issue on the canvas. Import a new issue or show another one, and the list, the tables and Review follow.</p>
+<p>A sheet that is not in the issue stays in the list only while its changed values are not in Revit yet.</p>
 </article>
 <article id="choose-which-parameters-to-show">
 <h2>Choose which parameters to show</h2>
 <ol>
-<li>Click <strong>Sheet data fields</strong> in the document bar.</li>
-<li>Pick a source on the left, for example the title block.</li>
+<li>Click <strong>Data</strong> in the document bar.</li>
+<li>Pick a source on the left.</li>
 <li>Tick the parameters.</li>
 <li>Click <strong>Apply</strong>.</li>
 </ol>
+<div class="table"><table><thead><tr><th scope="col">Source</th><th scope="col">What it has</th></tr></thead><tbody><tr><td>Picked</td><td>The parameters you ticked</td></tr><tr><td>Sheet</td><td>Parameters of the sheets</td></tr><tr><td>Title block</td><td>Parameters of the title block on each sheet</td></tr><tr><td>Title block type</td><td>One value for all sheets with that title block. Edit it in Revit</td></tr><tr><td>Project</td><td>Project Information, the same on every sheet</td></tr><tr><td>Revisions</td><td>Revision parameters, and the revisions of the model with their sheets</td></tr><tr><td>Canvas</td><td>Your own properties</td></tr></tbody></table></div>
+<p>Click a column title to sort, or its small arrow to filter by value. <strong>Editable only</strong> and <strong>Hide empty</strong> make the list shorter. <strong>Reset filters</strong> clears every filter.</p>
 </article>
 <article id="edit-sheet-data">
 <h2>Edit sheet data</h2>
 <p><strong>In Sheet Canvas:</strong></p>
 <ol>
-<li>Select a sheet and change a value in the <strong>Properties</strong> panel, or type in a Table view.</li>
-<li>Click <strong>Send Sheet Data</strong>.</li>
+<li>Select one or more sheets and change a value in the <strong>Properties</strong> panel, or type in a Table view.</li>
+<li>Click <strong>Revit</strong>, then <strong>Send</strong> beside <strong>Sheet data</strong>.</li>
 </ol>
 <p><strong>In Revit:</strong></p>
 <ol start="3">
-<li>Click <strong>Sheet Canvas &gt; Import Sheet Data</strong>.</li>
+<li>Click <strong>Sheet Canvas &gt; Get Sheet Data</strong>.</li>
 <li>Check the old and new values. Tick the rows to write.</li>
 <li>Click <strong>Apply</strong>. One Undo reverses it.</li>
 </ol>
@@ -101,13 +172,27 @@
 <p class="note"><strong>Note:</strong> A row marked <strong>Changed in Revit</strong> has a newer value in the model. Tick it only if you want to replace that value.</p>
 <video src="../videos/data.mp4" poster="../videos/data.jpg" muted playsinline controls preload="none" aria-label="Edit sheet data, screen recording"></video>
 </article>
+<article id="change-the-revisions-on-sheets">
+<h2>Change the revisions on sheets</h2>
+<ol>
+<li>Select one or more sheets, right-click and select <strong>Revisions on sheet</strong>.</li>
+<li>Tick a revision to add it to every selected sheet. Untick it to take it off.</li>
+<li>Click <strong>Revit</strong>, then <strong>Send</strong> beside <strong>Revisions and clouds</strong>.</li>
+<li>In Revit, click <strong>Sheet Canvas &gt; Get Revisions and Clouds</strong>.</li>
+</ol>
+<p>You can also click <strong>Change</strong> beside the revisions in the <strong>Properties</strong> panel, or click a revision cell in a Table view.</p>
+<p><strong>To change the latest revision by dragging:</strong> on a canvas, group by <strong>Latest revision</strong> and drag sheets to another group. The revision of that group is added, and later ones are taken off.</p>
+<p><strong>The dots under a sheet:</strong> a ring is a revision that is not in Revit yet. A dot with a slash comes from a revision cloud: delete the cloud to take it off.</p>
+<p class="note"><strong>Note:</strong> New revisions are made in Revit, under <strong>Sheet Issues/Revisions</strong>.</p>
+</article>
 <article id="get-sheet-data-from-revit">
 <h2>Get sheet data from Revit</h2>
 <ol>
-<li>In Revit, click <strong>Sheet Canvas &gt; Sync to Canvas</strong>.</li>
-<li>In Sheet Canvas, click <strong>Sync Sheet Data</strong>.</li>
+<li>In Revit, click <strong>Sheet Canvas &gt; Send to Canvas</strong>.</li>
+<li>In Sheet Canvas, click <strong>Revit</strong>, then <strong>Review</strong>.</li>
 <li>Check the changes and click <strong>Apply</strong>.</li>
 </ol>
+<p><strong>Changed here:</strong> the second part of the list shows the values you changed on the canvas that Revit does not have. Tick one to give up your change and take the Revit value back.</p>
 </article>
 <article id="add-your-own-properties">
 <h2>Add your own properties</h2>
@@ -116,8 +201,11 @@
 <li>Go to <strong>View settings &gt; Properties</strong>.</li>
 <li>Click <strong>+ New property</strong>.</li>
 <li>Type a name and pick a type: Text, Select, Checkbox or Date.</li>
+<li>For Text or Select, click <strong>+ Add value</strong> for each value to choose from. You can also paste a list.</li>
 <li>Click <strong>Create</strong>.</li>
 </ol>
+<p>Select offers only these values. Text suggests them, and you can still type something else.</p>
+<p>To change a property later, click the <strong>⋯</strong> beside it in the <strong>Properties</strong> panel. Renaming a value renames it on every sheet.</p>
 <p>Your own properties are never sent to Revit.</p>
 </article>
 <nav class="next" aria-label="Previous and next topic"><a href="revision-clouds.html">← Revision clouds</a><a href="pdf-pages-combine-and-export.html">PDF pages, combine and export →</a></nav>

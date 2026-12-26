@@ -10,7 +10,7 @@
   function glide(el, target, set) { var v = null; SC.whileSeen(el, function (t, dt) { var g = target(t); v = v === null ? g : v + (g - v) * (1 - Math.exp(-dt * 8)); if (Math.abs(g - v) < .0005) v = g; set(v, t); }); }
 
   // words and pictures rise into place as they enter
-  if (!still) [].forEach.call(document.querySelectorAll(".scene ~ section :is(h2, .lead, .btns), .deck, .board, .route, .line, .pair, .ai video, .tile, .end dl"), function (el) {
+  if (!still) [].forEach.call(document.querySelectorAll(".scene ~ section :is(h2, .lead, .btns), .deck, .board, .line, .desk, .ai video, .tile, .end dl"), function (el) {
     var y = 0;
     function set(k) { y = (1 - k) * 64; el.style.opacity = k; el.style.transform = k < 1 ? "translateY(" + y.toFixed(1) + "px)" : ""; }
     function target() { return SC.step(0, .24, (innerHeight - el.getBoundingClientRect().top + y) / innerHeight); }
@@ -138,18 +138,102 @@
     SC.whileSeen(pad, function (t) { if (touched || shapes[1].part >= 1 || through(pad) < .35) return; t0 = t0 || t; shapes[0].part = clamp((t - t0) / 1.1, 0, 1); shapes[1].part = SC.step(1.2, 1.7, t - t0); paint(); });
   }
 
-  // the cloud on its way to Revit
-  var trip = $("trip"), cloud = $("cloud"), steps = $("line").children;
-  var path = { d: "", beginPath: function () {}, closePath: function () { this.d += "Z"; }, arc: function (x, y, r, a, b) { this.d += (this.d ? "L" : "M") + (x + r * Math.cos(a)).toFixed(1) + " " + (y + r * Math.sin(a)).toFixed(1) + "A" + r.toFixed(1) + " " + r.toFixed(1) + " 0 0 1 " + (x + r * Math.cos(b)).toFixed(1) + " " + (y + r * Math.sin(b)).toFixed(1); } };
-  cloudPath(path, -62, -32, 62, 32, 21, 1); $("cloudPath").setAttribute("d", path.d);
-  function travel(k, t) {
-    var a = SC.step(.12, .42, k) * .5 + SC.step(.55, .85, k) * .5;
-    cloud.setAttribute("transform", "translate(" + (165 + 670 * a) + "," + (75 - Math.sin(a * 2 * Math.PI) ** 2 * 26 + Math.sin(t * 1.6) * 2) + ") rotate(" + Math.sin(a * 2 * Math.PI) * 7 + ")");
-    $("routeDone").style.strokeDashoffset = 1 - a;
-    [].forEach.call(steps, function (s, i) { s.classList.toggle("on", still || Math.round(a * 2) === i); });
-  }
-  travel(still ? 1 : 0, 0);
-  if (!still) glide(trip, function () { var r = trip.getBoundingClientRect(); return clamp((64 - r.top) / (r.height - innerHeight + 64), 0, 1); }, travel);
+  // a cloud on its way to Revit: draw on the left, Send, tick and Apply on the right. The states are the app's own:
+  // Draft, Waiting, In Revit, and Changed after an edit. Clouds are kept in the pixels of plan.webp
+  (function () {
+    var PW = 962, PH = 601, REVS = ["Rev 3: Client comments", "Rev 4: Permit set"], NOTES = ["Move this door", "Check the clearance", "Add a floor drain", "Confirm the size", "Fire rating missing"];
+    var desk = $("desk"), from = $("from"), to = $("to"), steps = $("line").children, items = [], count = 0, act = null, mine = false;
+    var NAME = { draft: "Draft", waiting: "Waiting", in: "In Revit", changed: "Changed" }, NS = "http://www.w3.org/2000/svg";
+    [from, to].forEach(function (p) { p.querySelector("svg").setAttribute("viewBox", "0 0 " + PW + " " + PH); });
+    function el(tag, text, at) { var n = document.createElement(tag); if (text) n.textContent = text; for (var k in at) n.setAttribute(k, at[k]); return n; }
+    function svg(tag, at, text) { var n = document.createElementNS(NS, tag); for (var k in at) n.setAttribute(k, at[k]); if (text) n.textContent = text; return n; }
+    function cloudD(b) {
+      var d = "", c = { beginPath: function () {}, closePath: function () { d += "Z"; }, arc: function (x, y, r, a, e) { d += (d ? "L" : "M") + (x + r * Math.cos(a)).toFixed(1) + " " + (y + r * Math.sin(a)).toFixed(1) + "A" + r.toFixed(1) + " " + r.toFixed(1) + " 0 0 1 " + (x + r * Math.cos(e)).toFixed(1) + " " + (y + r * Math.sin(e)).toFixed(1); } };
+      cloudPath(c, b.x, b.y, b.x + b.w, b.y + b.h, 20, 1); return d;
+    }
+    // one cloud with the number of its revision, as a picture
+    function group(c, b, rev, fresh) {
+      var g = svg("g", { "data-id": c.id }); if (fresh) g.setAttribute("class", "new");
+      g.append(svg("path", { d: cloudD(b), pathLength: 1 }), svg("rect", { x: b.x + b.w - 11, y: b.y - 12, width: 24, height: 20, rx: 4 }), svg("text", { x: b.x + b.w + 1, y: b.y + 2.5 }, rev + 3)); return g;
+    }
+    var open = function (c) { return c.s === "draft" || c.s === "changed"; }, wait = function (c) { return c.s === "waiting"; };
+    function edited(c) { if (c.s !== "draft") c.s = c.revit ? "changed" : "draft"; }
+    function draw(freshL, freshR) {
+      from.querySelector("svg").replaceChildren.apply(from.querySelector("svg"), items.map(function (c) { return group(c, c.b, c.rev, c === freshL); }));
+      to.querySelector("svg").replaceChildren.apply(to.querySelector("svg"), items.filter(function (c) { return c.revit; }).map(function (c) { return group(c, c.revit.b, c.revit.rev, freshR && freshR.indexOf(c) >= 0); }));
+    }
+    function status() {   // everything but the fields, so typing keeps its place
+      items.forEach(function (c) { if (c.li) { c.li.dataset.s = c.s; c.li.lastChild.textContent = NAME[c.s]; c.li.firstChild.textContent = c.rev + 3; } });
+      var n = items.filter(open).length, w = items.filter(wait), t = w.filter(function (c) { return c.tick; }).length, k = w.length ? 1 : n || !items.length ? 0 : 2;
+      $("tripSend").disabled = !n; $("tripSend").textContent = n > 1 ? "Send " + n : "Send"; $("tripApply").disabled = !t; $("tripApply").textContent = t > 1 ? "Apply " + t : "Apply";
+      [].forEach.call(steps, function (s, i) { s.classList.toggle("on", i === k); s.classList.toggle("past", i <= k && items.length > 0); });
+      desk.classList.toggle("drawn", mine);
+    }
+    function lists() {
+      var L = $("fromList"); L.textContent = "";
+      if (!items.length) L.append(el("li", "No clouds yet. Drag a box on the plan above.", { class: "none" }));
+      items.forEach(function (c, i) {
+        var li = c.li = el("li"), s = el("select", "", { "aria-label": "Revision of cloud " + (i + 1) }), t = el("input", "", { "aria-label": "Comment on cloud " + (i + 1), maxlength: 60 });
+        REVS.forEach(function (r) { s.append(el("option", r)); }); s.selectedIndex = c.rev; t.value = c.note;
+        function change() { mine = true; var was = c.s; c.rev = s.selectedIndex; c.note = t.value; edited(c); draw(); status(); if (was === "waiting") right(); }
+        s.addEventListener("change", change); t.addEventListener("input", change);
+        li.append(el("b"), t, s, el("em")); L.append(li);
+      });
+      right();
+    }
+    function right() {
+      var R = $("toList"), w = items.filter(wait); R.textContent = "";
+      if (!w.length) R.append(el("li", items.some(function (c) { return c.revit; }) ? "All done. Move a cloud on the left to change it." : "Nothing here yet. What you send waits in this list.", { class: "none" }));
+      w.forEach(function (c) {
+        var li = el("li", "", { "data-s": "waiting" }), l = el("label"), x = el("input", "", { type: "checkbox" }); x.checked = c.tick;
+        x.addEventListener("change", function () { c.tick = x.checked; status(); });
+        l.append(x, el("span", REVS[c.rev].slice(0, 5) + (c.note ? " · " + c.note : ""))); li.append(l, el("em", c.revit ? "Update" : "New")); R.append(li);
+      });
+      status();
+    }
+    function say(t) { $("tripSay").textContent = t; }
+    function add(b) { var c = { id: ++count, b: b, rev: 0, note: NOTES[(count - 1) % NOTES.length], s: "draft", tick: true }; items.push(c); draw(c); lists(); $("fromList").scrollTop = 1e4; return c; }
+
+    function spot(e) { var r = from.getBoundingClientRect(); return { x: clamp((e.clientX - r.left) / r.width * PW, 0, PW), y: clamp((e.clientY - r.top) / r.height * PH, 0, PH) }; }
+    function inside(b) { b.w = Math.min(b.w, PW - 28); b.h = Math.min(b.h, PH - 28); b.x = clamp(b.x, 14, PW - 14 - b.w); b.y = clamp(b.y, 14, PH - 14 - b.h); return b; }
+    from.addEventListener("pointerdown", function (e) {
+      if (e.button || act) return; var g = e.target.closest("g"), p = spot(e), c = g && items.find(function (i) { return i.id === +g.dataset.id; });
+      from.setPointerCapture(e.pointerId); act = { p: p, c: c, b: c && { x: c.b.x, y: c.b.y, w: c.b.w, h: c.b.h } };
+    });
+    from.addEventListener("pointermove", function (e) {
+      if (!act) return; var p = spot(e), dx = p.x - act.p.x, dy = p.y - act.p.y; if (!act.go && Math.hypot(dx, dy) < 6) return; act.go = true;
+      if (act.c) { act.c.b = inside({ x: act.b.x + dx, y: act.b.y + dy, w: act.b.w, h: act.b.h }); return draw(); }
+      act.box = { x: Math.min(p.x, act.p.x), y: Math.min(p.y, act.p.y), w: Math.abs(dx), h: Math.abs(dy) }; draw(); from.querySelector("svg").append(svg("g", {})); from.querySelector("svg").lastChild.append(svg("path", { d: cloudD(act.box), pathLength: 1 }));
+    });
+    from.addEventListener("pointerup", function () {
+      var a = act; act = null; if (!a) return; mine = true;
+      if (a.c) { if (a.go) { edited(a.c); lists(); } return; }
+      // a click, or a finger that cannot drag without scrolling, puts a cloud right there
+      var b = a.box && a.box.w > 24 && a.box.h > 24 ? a.box : { x: a.p.x - 60, y: a.p.y - 42, w: 120, h: 84 }; add(inside(b));
+    });
+    from.addEventListener("pointercancel", function () { if (act && act.c) act.c.b = act.b; act = null; draw(); });
+
+    // the clouds that are sent fly over to the list on the other side
+    function fly(c, i) {
+      if (still) return; var d = desk.getBoundingClientRect(), a = from.getBoundingClientRect(), b = $("toList").getBoundingClientRect(), k = a.width / PW, s = svg("svg", { class: "fly", width: c.b.w, height: c.b.h });
+      s.append(svg("path", { d: cloudD({ x: 0, y: 0, w: c.b.w, h: c.b.h }) })); s.style.transformOrigin = "0 0"; desk.append(s);
+      var x0 = a.left - d.left + c.b.x * k, y0 = a.top - d.top + c.b.y * k, x1 = b.left - d.left + 20, y1 = b.top - d.top + 10 + i * 44, z = 26 / c.b.w;
+      s.animate([{ transform: "translate(" + x0 + "px," + y0 + "px) scale(" + k + ")" }, { transform: "translate(" + (x0 + x1) / 2 + "px," + (Math.min(y0, y1) - 60) + "px) scale(" + (k + z) / 2 + ") rotate(8deg)", opacity: 1 }, { transform: "translate(" + x1 + "px," + y1 + "px) scale(" + z + ")", opacity: .2 }], { duration: 850, delay: i * 90, easing: "cubic-bezier(.4,.1,.3,1)", fill: "backwards" }).onfinish = function () { s.remove(); };
+    }
+    $("tripSend").addEventListener("click", function () {
+      mine = true; var l = items.filter(open); l.forEach(function (c, i) { fly(c, i); c.s = "waiting"; c.tick = true; });
+      say(l.length + (l.length > 1 ? " clouds" : " cloud") + " waiting. The model has not changed."); lists();
+    });
+    $("tripApply").addEventListener("click", function () {
+      mine = true; var l = items.filter(function (c) { return wait(c) && c.tick; }); l.forEach(function (c) { c.revit = { b: { x: c.b.x, y: c.b.y, w: c.b.w, h: c.b.h }, rev: c.rev }; c.s = "in"; });
+      say(l.length + (l.length > 1 ? " revision clouds" : " revision cloud") + " on the sheet, in one Undo step."); draw(null, l); lists();
+    });
+    function first() { add({ x: 352, y: 200, w: 176, h: 150 }); }
+    $("tripReset").addEventListener("click", function () { items = []; count = 0; mine = false; say("The model has not changed."); first(); });
+    say("The model has not changed."); lists();
+    // the first cloud draws itself when the section is reached
+    if (still) first(); else { var began = false; seen(from, function (on) { if (on && !began) { began = true; if (!items.length) first(); } }, "0px 0px -30% 0px"); }
+  })();
 
   // the question types itself once
   var chat = $("chat"), ask = $("ask");

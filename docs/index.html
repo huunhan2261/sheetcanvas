@@ -98,24 +98,28 @@
   </section>
 
   <section class="trip" id="trip">
-    <div class="pin">
-      <div class="wrap">
-        <h2>From a red cloud to a Revit revision</h2>
-        <svg class="route" id="route" viewBox="0 6 1000 118" aria-hidden="true">
-          <path class="rail" d="M165 75H835"/><path class="done" id="routeDone" pathLength="1" d="M165 75H835"/>
-          <g id="cloud"><path id="cloudPath"/><text y="6" text-anchor="middle">Rev 3</text></g>
-        </svg>
-        <ol class="line" id="line">
-          <li><b>Draft</b><span>Draw the cloud on the PDF. Give it a revision and a comment.</span></li>
-          <li><b>Waiting</b><span>Click Send. The model has not changed yet.</span></li>
-          <li><b>In Revit</b><span>Check the list in Revit, click Apply, and the real cloud is on the sheet.</span></li>
-        </ol>
-        <div class="pair">
-          <figure><video data-auto src="videos/clouds.mp4" poster="videos/clouds.jpg" muted loop playsinline preload="none" aria-label="Drawing a cloud and sending it"></video></figure>
-          <figure><video data-auto src="videos/data.mp4" poster="videos/data.jpg" muted loop playsinline preload="none" aria-label="Editing Revit sheet data in Sheet Canvas"></video></figure>
-        </div>
-        <p class="lead">Sheet parameters travel the same way. Nothing is written to your model until you say so.</p>
+    <div class="wrap">
+      <h2>From a red cloud to a Revit revision</h2>
+      <ol class="line" id="line">
+        <li><b>Draft</b><span>Draw a cloud on the PDF. Give it a revision and a comment.</span></li>
+        <li><b>Waiting</b><span>Click Send. The model has not changed yet.</span></li>
+        <li><b>In Revit</b><span>Check the list in Revit, click Apply, and the real cloud is on the sheet.</span></li>
+      </ol>
+      <div class="desk" id="desk">
+        <section class="pane" aria-label="Sheet Canvas">
+          <h3><i></i>Sheet Canvas<small>A101 First Floor Plan.pdf</small></h3>
+          <div class="sheet" id="from"><img src="assets/scene/plan.webp" width="962" height="601" loading="lazy" decoding="async" draggable="false" alt="Part of the first floor plan, to draw clouds on"><svg aria-hidden="true"></svg><p id="tripTip">Drag here to draw a cloud</p></div>
+          <ul id="fromList"></ul>
+          <footer><button type="button" id="tripReset">Start again</button><span></span><button type="button" class="go" id="tripSend">Send</button></footer>
+        </section>
+        <section class="pane" aria-label="Revit">
+          <h3><i></i>Revit<small>A101 First Floor Plan, the model</small></h3>
+          <div class="sheet" id="to"><img src="assets/scene/plan.webp" width="962" height="601" loading="lazy" decoding="async" draggable="false" alt="The same plan in the Revit model"><svg aria-hidden="true"></svg></div>
+          <ul id="toList"></ul>
+          <footer><span id="tripSay" role="status"></span><button type="button" class="go" id="tripApply">Apply</button></footer>
+        </section>
       </div>
+      <p class="lead">Sheet parameters and the revisions on your sheets travel the same way. Nothing is written to your model until you say so.</p>
     </div>
   </section>
 

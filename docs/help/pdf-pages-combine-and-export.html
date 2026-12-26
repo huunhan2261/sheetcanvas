@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#1B2621">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PDF pages, combine and export | Sheet Canvas Help</title>
-<meta name="description" content="PDF pages, combine and export in Sheet Canvas: Add a new issue, Show an older issue, Save markups in the PDF (Quick view), Insert, delete and reorder pages (Quick view), Combine PDFs, Export PDF.">
+<meta name="description" content="PDF pages, combine and export in Sheet Canvas: Add a new issue, Add or replace sheets in an issue, Read the sheet numbers from an area, Use a drawing number made of several parameters, See the history of each drawing, Show an older issue, Edit or delete an issue, Save markups in the PDF (Quick view), Insert, delete and reorder pages (Quick view), Combine PDFs, Export PDF.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="stylesheet" href="help.css">
 </head>
@@ -32,6 +32,7 @@
     <a href="tabs-and-windows.html">Tabs</a>
     <a href="ai-clients.html">AI</a>
     <a href="preferences-and-shortcuts.html">Shortcuts</a>
+    <a href="fix-a-problem.html">Problems</a>
   </nav>
   <div class="wrap search" role="search">
     <input id="q" type="search" placeholder="Search Help" aria-label="Search Help" autocomplete="off">
@@ -43,7 +44,12 @@
 <aside aria-label="On this page"><strong>On this page</strong>
 <ul>
 <li><a href="#add-a-new-issue">Add a new issue</a></li>
+<li><a href="#add-or-replace-sheets-in-an-issue">Add or replace sheets in an issue</a></li>
+<li><a href="#read-the-sheet-numbers-from-an-area">Read the sheet numbers from an area</a></li>
+<li><a href="#use-a-drawing-number-made-of-several-parameters">Use a drawing number made of several parameters</a></li>
+<li><a href="#see-the-history-of-each-drawing">See the history of each drawing</a></li>
 <li><a href="#show-an-older-issue">Show an older issue</a></li>
+<li><a href="#edit-or-delete-an-issue">Edit or delete an issue</a></li>
 <li><a href="#save-markups-in-the-pdf-quick-view">Save markups in the PDF (Quick view)</a></li>
 <li><a href="#insert-delete-and-reorder-pages-quick-view">Insert, delete and reorder pages (Quick view)</a></li>
 <li><a href="#combine-pdfs">Combine PDFs</a></li>
@@ -56,13 +62,83 @@
 <article id="add-a-new-issue">
 <h2>Add a new issue</h2>
 <ol>
+<li>In Revit, export the whole drawing set to PDF with the same export setup as before.</li>
+<li>Click <strong>Send to Canvas</strong> in Revit, so new and renumbered sheets are known.</li>
+<li>In Sheet Canvas, open the project. If the Revit button shows <strong>↓</strong>, click <strong>Review</strong> first.</li>
 <li>Click <strong>Import PDFs</strong> and select the PDFs.</li>
+<li>Check that <strong>Drawing number</strong> matches all the pages. The area for the number is remembered.</li>
 <li>Select <strong>New issue</strong>, then enter a title and date.</li>
-<li>Check each sheet in the list.</li>
-<li>Click <strong>Import</strong>.</li>
+<li>Check each sheet in the list. Wrong sheet? Click it and choose the right one.</li>
+<li>Click <strong>Import</strong>, then press <strong>Ctrl+S</strong>.</li>
 </ol>
-<p>Older issues stay as they are. A sheet that is not in the new issue keeps showing its last PDF.</p>
-<p>To add missing sheets to an issue you already have, select <strong>Add to an existing issue</strong>.</p>
+<p>If Revit has new sheet numbers that you have not reviewed yet, the window says so. Click <strong>Review first</strong>: the same PDFs are matched again after the review.</p>
+<p>Older issues stay as they are. <strong>Each issue is the whole drawing set:</strong> a sheet of the previous issue that is not in the new one becomes <strong>Removed</strong> and leaves the canvas. The window lists these sheets before you import.</p>
+</article>
+<article id="add-or-replace-sheets-in-an-issue">
+<h2>Add or replace sheets in an issue</h2>
+<p>Use this when you forgot some sheets, or exported them again.</p>
+<ol>
+<li>Click <strong>Import PDFs</strong> and select only those PDFs.</li>
+<li>Select <strong>Add to an existing issue</strong> and pick the issue.</li>
+<li>If a sheet is already in the issue, choose <strong>Replace</strong> to use the new PDF or <strong>Keep</strong> to leave the old one. <strong>Replace all</strong> and <strong>Keep all</strong> do it for the whole list.</li>
+<li>Click <strong>Import</strong>, then press <strong>Ctrl+S</strong>.</li>
+</ol>
+<p>The other sheets of the issue do not change.</p>
+</article>
+<article id="read-the-sheet-numbers-from-an-area">
+<h2>Read the sheet numbers from an area</h2>
+<p>Sheet Canvas reads the drawing number at the same place on every page. You show it that place once, at the first import of a project: the window opens by itself. To change it later:</p>
+<ol>
+<li>In the <strong>Import PDFs</strong> window, click <strong>Pick again</strong>.</li>
+<li>Zoom in with the mouse wheel. Hold the right button to move the page.</li>
+<li>Drag a box around the drawing number.</li>
+<li>Check the list on the right: it shows the number read on every page.</li>
+<li>Click <strong>Use these numbers</strong>.</li>
+</ol>
+<div class="table"><table><thead><tr><th scope="col">Message</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>Same number as page</td><td>The box may be too large or in the wrong place. Or the PDF has the sheet twice</td></tr><tr><td>Not a Revit sheet number</td><td>Check the box, and the choice in <strong>Drawing number</strong></td></tr><tr><td>No number in the area</td><td>The number is elsewhere on this page. Draw the box again</td></tr><tr><td>No text on this page</td><td>The page is a scan. Pick its sheet by hand in the import list</td></tr></tbody></table></div>
+<p>If the pages have different sizes, check one page of each size and draw the box again where it is off. Each size keeps its own area.</p>
+<p><strong>Use file names instead</strong> goes back to file names and bookmarks. At the first import you see it only when no number can be read in the area.</p>
+</article>
+<article id="use-a-drawing-number-made-of-several-parameters">
+<h2>Use a drawing number made of several parameters</h2>
+<p>Is the number on your drawings longer than the sheet number in Revit, such as PRJ-ARC-A-101? Then tell Sheet Canvas how it is made. It uses the PDF naming that is already in Revit: the <strong>File Name</strong> of an export setup.</p>
+<ol>
+<li>In Revit, save a setup with your naming rule. The steps are in <a href="get-started.html#prepare-the-pdfs-in-revit">Prepare the PDFs in Revit</a>.</li>
+<li>Click <strong>Sheet Canvas &gt; Send to Canvas</strong>.</li>
+<li>In the <strong>Import PDFs</strong> window, pick that setup in <strong>Drawing number</strong>.</li>
+<li>Check the number of pages beside it. Every page must have this name.</li>
+</ol>
+<p class="note"><strong>Important:</strong> Pick the setup your PDFs were exported with. If the names are different, Sheet Canvas cannot recognise the pages by their full drawing number.</p>
+<p><strong>The setup is not in the list?</strong></p>
+<ul>
+<li>Save it in the export dialog, not only change the name for one export.</li>
+<li>Click <strong>Send to Canvas</strong> again after you save it.</li>
+<li>Use only parameters of the sheet or of <strong>Project Information</strong> in the name.</li>
+<li>Link the Revit model to the project first.</li>
+</ul>
+<p>The sheet list, the labels on the canvas, the <strong>Drawing name</strong> column of a table and the history of each drawing then show the full number. The project keeps your choice. To change it later, open the <strong>⋯</strong> menu of the <strong>Sheets</strong> panel, then <strong>Drawing number</strong>.</p>
+</article>
+<article id="see-the-history-of-each-drawing">
+<h2>See the history of each drawing</h2>
+<p>See what every issue did to a drawing number, also after Revit renumbers the sheet.</p>
+<ol>
+<li>Click the issue name in the document bar.</li>
+<li>Select <strong>By drawing number</strong>.</li>
+<li>Click a drawing to see its history on the right.</li>
+</ol>
+<ul>
+<li><strong>New:</strong> the first issue with this drawing.</li>
+<li><strong>Revised:</strong> the revision changed.</li>
+<li><strong>was A-103:</strong> the sheet was renumbered. A-103 is its old number.</li>
+<li><strong>Renamed:</strong> the sheet name changed.</li>
+<li><strong>Same revision:</strong> issued again, the revision did not change. The PDF can still be different.</li>
+<li><strong>Issued again:</strong> the number or revision of one of the issues was not recorded.</li>
+<li><strong>Removed:</strong> the drawing was in the issue before, but not in this one.</li>
+<li><strong>Added back:</strong> the drawing was removed earlier and is in this issue again.</li>
+</ul>
+<p>Type an old number in the search box to find the drawing it belongs to now. <strong>Compare last two</strong> compares the two newest PDFs of the drawing. <strong>Copy for Excel</strong> copies the drawings in the list.</p>
+<p>Drag the bottom right corner to resize the window, or use the button next to <strong>Close</strong>.</p>
+<p class="note"><strong>Note:</strong> Numbers, names and revisions are recorded at each import. Issues imported with an older version of Sheet Canvas show <strong>Issued again</strong>.</p>
 </article>
 <article id="show-an-older-issue">
 <h2>Show an older issue</h2>
@@ -71,7 +147,16 @@
 <li>Click an issue, then <strong>Show on canvas</strong>.</li>
 </ol>
 <p>To go back, click <strong>Latest issue</strong>.</p>
-<p>You can also edit or delete an issue here. <strong>Deleting an issue deletes its PDFs from the project folder and cannot be undone.</strong></p>
+<p>The table on the right shows which sheet has a PDF in which issue.</p>
+</article>
+<article id="edit-or-delete-an-issue">
+<h2>Edit or delete an issue</h2>
+<ol>
+<li>Click the issue name in the document bar.</li>
+<li>Click an issue, then:<ul><li><strong>Edit</strong> to change its title or date. Issues are kept in date order, so a new date can move it.</li><li><strong>Open folder</strong> to see its PDFs in Windows Explorer.</li><li><strong>Delete</strong> to remove it.</li></ul></li>
+</ol>
+<p class="note"><strong>Important:</strong> Deleting an issue deletes its PDFs from the project folder and cannot be undone.</p>
+<p>If you delete PDFs from an issue folder in Windows Explorer, the canvas follows: the sheets leave that issue. <strong>Issues</strong> shows how many PDFs are gone. Put the PDFs back and the sheets return with their markups.</p>
 </article>
 <article id="save-markups-in-the-pdf-quick-view">
 <h2>Save markups in the PDF (Quick view)</h2>
@@ -119,12 +204,13 @@
 <p>Use this to share markups with people who do not have Sheet Canvas.</p>
 <ol>
 <li>Go to <strong>File &gt; Export PDF</strong>.</li>
-<li>Pick the sheets.</li>
+<li>Pick the sheets: current, selected or all. <strong>Only sheets with markups or clouds</strong> leaves out the rest.</li>
 <li>Choose whether to include <strong>Markups</strong> and <strong>Revision clouds</strong>.</li>
 <li>Choose <strong>One PDF</strong> or <strong>One PDF per sheet</strong>.</li>
-<li>For one PDF, drag the pages into order.</li>
+<li>For one PDF, drag the pages into order, or sort them by canvas, number, name or label. Click the same button again to reverse.</li>
 <li>Click <strong>Export</strong>.</li>
 </ol>
+<p>The export is always a new file. The PDFs of your project do not change.</p>
 <p>Each markup becomes a PDF comment. Other PDF apps can move or delete it, but not change its text or colour.</p>
 <p class="note"><strong>Note:</strong> Fonts are replaced with similar Windows fonts, so text can look slightly different.</p>
 </article>

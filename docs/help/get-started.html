@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#1B2621">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get started | Sheet Canvas Help</title>
-<meta name="description" content="Get started in Sheet Canvas: Install and update, Get help in the app, Project or Quick view, Create a project, Open PDFs in Quick view, Arrange the window.">
+<meta name="description" content="Get started in Sheet Canvas: Install and update, Get help in the app, The Home tab, Project or Quick view, Prepare the PDFs in Revit, Create a project, Import the first issue, Open PDFs in Quick view, Save and undo, Share or move a project, Arrange the window.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="stylesheet" href="help.css">
 </head>
@@ -32,6 +32,7 @@
     <a href="tabs-and-windows.html">Tabs</a>
     <a href="ai-clients.html">AI</a>
     <a href="preferences-and-shortcuts.html">Shortcuts</a>
+    <a href="fix-a-problem.html">Problems</a>
   </nav>
   <div class="wrap search" role="search">
     <input id="q" type="search" placeholder="Search Help" aria-label="Search Help" autocomplete="off">
@@ -44,9 +45,14 @@
 <ul>
 <li><a href="#install-and-update">Install and update</a></li>
 <li><a href="#get-help-in-the-app">Get help in the app</a></li>
+<li><a href="#the-home-tab">The Home tab</a></li>
 <li><a href="#project-or-quick-view">Project or Quick view</a></li>
+<li><a href="#prepare-the-pdfs-in-revit">Prepare the PDFs in Revit</a></li>
 <li><a href="#create-a-project">Create a project</a></li>
+<li><a href="#import-the-first-issue">Import the first issue</a></li>
 <li><a href="#open-pdfs-in-quick-view">Open PDFs in Quick view</a></li>
+<li><a href="#save-and-undo">Save and undo</a></li>
+<li><a href="#share-or-move-a-project">Share or move a project</a></li>
 <li><a href="#arrange-the-window">Arrange the window</a></li>
 </ul></aside>
 <div class="body">
@@ -59,7 +65,7 @@
 <li>Download <strong>SheetCanvas.exe</strong> from <a href="https://github.com/huunhan2261/sheetcanvas/releases/latest">the latest release</a>.</li>
 <li>Close Revit.</li>
 <li>Run the installer. No admin rights are needed.</li>
-<li>Open Sheet Canvas from the Start menu, or in Revit from <strong>ArchiLoom &gt; PDF &gt; Sheet Canvas</strong>.</li>
+<li>Open Sheet Canvas from the Start menu, or in Revit from <strong>ArchiLoom &gt; PDF &gt; Open Sheet Canvas</strong>.</li>
 </ol>
 <p>To update, install the new version the same way.</p>
 <p><strong>You need:</strong> 64-bit Windows with the Microsoft Edge WebView2 Runtime (included in Windows 11). Revit 2023 to 2026 is optional.</p>
@@ -67,25 +73,99 @@
 <article id="get-help-in-the-app">
 <h2>Get help in the app</h2>
 <p>Press <strong>F1</strong>. The Help page of the tool under the mouse opens in your browser. It works on buttons, panels and dialogs, and on the Sheet Canvas buttons in Revit.</p>
+<p>Point at any button to see its name and shortcut.</p>
 <p><strong>File &gt; About Sheet Canvas</strong> shows your version, with links to new versions and to report a problem.</p>
+</article>
+<article id="the-home-tab">
+<h2>The Home tab</h2>
+<p>Home shows what you opened last, with a preview of the first sheet.</p>
+<ul>
+<li><strong>Linked project:</strong> if you came from Revit, the first card is for the model open there. Click <strong>Open project</strong> or <strong>New project</strong>.</li>
+<li><strong>Pinned:</strong> projects you want to keep at the top. Point at a card and click its pin.</li>
+<li><strong>Recent projects</strong> and <strong>Recent PDFs:</strong> click a card to open it.</li>
+</ul>
+<p><strong>✕</strong> on a card removes it from the list. The files stay on the disk. <strong>NOT FOUND</strong> means the file was moved, renamed or deleted.</p>
+<p>To come back from a project, go to <strong>File &gt; Home</strong>.</p>
 </article>
 <article id="project-or-quick-view">
 <h2>Project or Quick view</h2>
 <div class="table"><table><thead><tr><th scope="col"></th><th scope="col">Quick view</th><th scope="col">Project</th></tr></thead><tbody><tr><td>Use it to</td><td>Read and mark up PDFs</td><td>Follow a drawing set through its issues</td></tr><tr><td>Files</td><td>Your PDFs, where they are</td><td>Copies in a project folder</td></tr><tr><td><strong>Ctrl+S</strong> saves to</td><td>The PDF itself</td><td>The project file (.ashc)</td></tr><tr><td>Compare issues</td><td>No</td><td>Yes</td></tr><tr><td>Send to Revit</td><td>No</td><td>Yes</td></tr></tbody></table></div>
-<p>To turn a Quick view into a project, go to <strong>File &gt; Save as project</strong>. Your markups and layout come along.</p>
+<p><strong>To turn a Quick view into a project:</strong></p>
+<ol>
+<li>Go to <strong>File &gt; Save as project</strong>.</li>
+<li>Enter a title and date for the first issue.</li>
+<li>Click <strong>Choose folder</strong>, pick where the project goes and give it a name.</li>
+</ol>
+<p>The PDFs are copied into the project. Your markups and layout come along.</p>
+</article>
+<article id="prepare-the-pdfs-in-revit">
+<h2>Prepare the PDFs in Revit</h2>
+<p>Do this once, before your first project. Sheet Canvas recognises a page by the <strong>drawing number</strong> printed on it, so it must know how Revit builds that number.</p>
+<p><strong>First, save the naming rule in an export setup:</strong></p>
+<ol>
+<li>Open the model and save it.</li>
+<li>Go to <strong>File &gt; Export &gt; PDF</strong>.</li>
+<li>Clear <strong>Combine selected views and sheets into a single PDF file</strong>. Revit offers the naming rule only for separate files.</li>
+<li>Click the edit button beside <strong>File Name</strong>.</li>
+<li>Add the parameters that make your drawing number, in order. Set the separator, and a prefix or suffix if you use one. Click <strong>OK</strong>.</li>
+<li>Click <strong>…</strong> beside the export setup, select <strong>Save As</strong> and give the setup a name.</li>
+</ol>
+<div class="table"><table><thead><tr><th scope="col">Drawing number on the title block</th><th scope="col">Naming rule in Revit</th></tr></thead><tbody><tr><td>A-101</td><td>Sheet Number</td></tr><tr><td>PRJ-ARC-A-101</td><td>Project code + Discipline + Sheet Number, with - as the separator</td></tr></tbody></table></div>
+<p><strong>Then export the set:</strong></p>
+<ol start="7">
+<li>Select every sheet of the drawing set, not only the changed ones.</li>
+<li>Export with the setup you just saved.</li>
+</ol>
+<p><strong>Rules for the name:</strong></p>
+<ul>
+<li>Use only parameters of the sheet or of <strong>Project Information</strong>. Sheet Canvas cannot read a rule with other parameters.</li>
+<li>Leave the revision out. With it, the drawing number changes at every issue.</li>
+<li>The name must be the same as the number printed on the sheet.</li>
+</ul>
+<p class="note"><strong>Note:</strong> One PDF with all the sheets also works. Sheet Canvas still uses the setup's naming rule to match its pages. Button names can differ a little between Revit versions.</p>
 </article>
 <article id="create-a-project">
 <h2>Create a project</h2>
+<p><strong>Before you start:</strong> prepare the export setup and export the PDFs. See <a href="get-started.html#prepare-the-pdfs-in-revit">Prepare the PDFs in Revit</a>.</p>
+<p><strong>From Revit (recommended):</strong></p>
 <ol>
-<li>Go to <strong>File &gt; New project</strong>.</li>
-<li>Pick where it goes and give it a name. Sheet Canvas makes a folder with that name.</li>
-<li>Click <strong>Import PDFs</strong> and select the PDFs.</li>
-<li>Enter a title and date for the first issue.</li>
-<li>Check the list of sheets, then click <strong>Import</strong>.</li>
+<li>In Revit, open the model and click <strong>ArchiLoom &gt; PDF &gt; Open Sheet Canvas</strong>. The sheets, revisions and export setups of the model go to the app.</li>
+<li>On the Home tab, click <strong>New project</strong> on the card of your model.</li>
+<li>Pick where it goes and check the name. Sheet Canvas makes a folder with that name.</li>
+<li>Click <strong>Import PDFs</strong> and select the PDFs. You can also drop them on the empty canvas.</li>
+<li>Follow <a href="get-started.html#import-the-first-issue">Import the first issue</a>.</li>
 <li>Press <strong>Ctrl+S</strong>.</li>
 </ol>
-<p class="note"><strong>Tip:</strong> Name the files like <em>A-101 - Ground Floor Plan.pdf</em>. Sheet Canvas uses the number to match each PDF to its Revit sheet.</p>
+<p><strong>Without Revit:</strong> start at <strong>File &gt; New project</strong>. You can compare, mark up and review. Link the model later to get sheet data and send clouds.</p>
+<p>If the folder already has a project, Sheet Canvas opens that project instead of making a second one.</p>
 <p class="note"><strong>Note:</strong> Projects are not saved automatically. A ● on the tab means there are unsaved changes.</p>
+</article>
+<article id="import-the-first-issue">
+<h2>Import the first issue</h2>
+<p>The <strong>Import PDFs</strong> window has four parts. Go through them from top to bottom.</p>
+<p><strong>1. Show where the drawing number is</strong></p>
+<p>The window <strong>Sheet number area</strong> opens by itself. Until you pick an area, <strong>Import</strong> is disabled.</p>
+<ol>
+<li>Zoom in on the title block with the mouse wheel. Hold the right button to move the page.</li>
+<li>Drag a box around the drawing number. Take the whole number and nothing else.</li>
+<li>Check the list on the right. It shows the number read on every page.</li>
+<li>If the set has several paper sizes, check one page of each size.</li>
+<li>Click <strong>Use these numbers</strong>.</li>
+</ol>
+<p>You do this once. Later imports into the project use the same area.</p>
+<p><strong>2. Pick the drawing number</strong></p>
+<p>In <strong>Drawing number</strong>, choose how Revit builds the number on the page:</p>
+<ul>
+<li><strong>Sheet Number:</strong> the page shows only the sheet number, such as A-101.</li>
+<li><strong>An export setup:</strong> the page shows a longer number. Pick the setup you exported the PDFs with.</li>
+</ul>
+<p>The list shows how many pages match each setup. All pages must match. If your setup is missing, save it in Revit, click <strong>Send to Canvas</strong>, then import again.</p>
+<p><strong>3. Name the issue</strong></p>
+<p>Enter a <strong>Title</strong>, such as <em>For Review</em>, and a <strong>Date</strong>. The issues are kept in date order.</p>
+<p><strong>4. Check the pages</strong></p>
+<div class="table"><table><thead><tr><th scope="col">Result</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>New sheet</td><td>First time in the project</td></tr><tr><td>New version</td><td>The sheet is in an older issue</td></tr><tr><td>Not identified</td><td>No sheet has this number. Choose the sheet in the list in the first column</td></tr><tr><td>Twice · skipped</td><td>Two pages have the same number. Only one is used</td></tr></tbody></table></div>
+<p>Untick a page to leave it out. Then click <strong>Import</strong> and press <strong>Ctrl+S</strong>.</p>
+<p class="note"><strong>Tip:</strong> Use the real issue date. Sheet Canvas records the current revision of each sheet only when the issue date is within 14 days of today.</p>
 </article>
 <article id="open-pdfs-in-quick-view">
 <h2>Open PDFs in Quick view</h2>
@@ -96,12 +176,42 @@
 </ul>
 <p>Each PDF opens in its own tab. To see several together, see <a href="tabs-and-windows.html#several-pdfs-in-one-view">Several PDFs in one view</a>.</p>
 </article>
+<article id="save-and-undo">
+<h2>Save and undo</h2>
+<ul>
+<li><strong>Save:</strong> <strong>Ctrl+S</strong>. Nothing is saved automatically. A ● on the tab means there are unsaved changes.</li>
+<li><strong>Undo and redo:</strong> <strong>Ctrl+Z</strong> and <strong>Ctrl+Y</strong>, or the buttons on the toolbar.</li>
+<li><strong>Go back to the last save:</strong> <strong>File &gt; Revert to saved</strong>. Every change since then is lost.</li>
+</ul>
+<p>When you close a tab with changes, Sheet Canvas asks first.</p>
+</article>
+<article id="share-or-move-a-project">
+<h2>Share or move a project</h2>
+<p>A project is one folder. It holds the project file (.ashc) and a copy of the PDFs of every issue.</p>
+<ul>
+<li><strong>Move or copy it:</strong> take the whole folder, not only the .ashc file.</li>
+<li><strong>Share it:</strong> put the folder on a network drive. Others can open it without Revit.</li>
+</ul>
+<p class="note"><strong>Important:</strong> Work in a shared project one at a time. If someone else saved after you opened it, Sheet Canvas does not save over their work. Open the project again to get their changes, then redo yours.</p>
+</article>
 <article id="arrange-the-window">
 <h2>Arrange the window</h2>
+<p><strong>Panels</strong></p>
 <ul>
 <li><strong>Move a panel:</strong> drag its title to the left or right sidebar.</li>
 <li><strong>Open or close a panel:</strong> click the gear at the top right, then use the switches under <strong>Panels</strong>.</li>
+<li><strong>Fold a panel:</strong> double-click its title, or click the arrow in it.</li>
+<li><strong>More options:</strong> click <strong>⋯</strong> in the title. You can float the panel in its own window, move it up or down, or send it to the other sidebar.</li>
+<li><strong>Show one panel at a time:</strong> panel <strong>⋯</strong> &gt; <strong>One panel at a time (tabs)</strong>.</li>
 <li><strong>Hide both sidebars:</strong> press <strong>Tab</strong>.</li>
+</ul>
+<p><strong>Toolbars</strong></p>
+<ul>
+<li><strong>Move a toolbar:</strong> drag it to the top or bottom of the canvas.</li>
+<li><strong>Choose the buttons:</strong> go to <strong>File &gt; Preferences &gt; Toolbars</strong>.</li>
+</ul>
+<p><strong>Window</strong></p>
+<ul>
 <li><strong>Full screen:</strong> press <strong>F11</strong>.</li>
 <li><strong>Light or dark:</strong> gear &gt; <strong>Appearance</strong>.</li>
 <li><strong>Start over:</strong> gear &gt; <strong>Reset layout</strong>.</li>

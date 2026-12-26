@@ -6,6 +6,7 @@ Public repo: website + installers only. The source is in `89_AI Skills/20_SheetC
 - `docs/videos/` = web copies (1440 px, no sound) of the real app recordings in `20_SheetCanvas/_video/SheetCanvas_Demo/assets/clips`.
 - `demo.mp4` (top of the website) = `_video/SheetCanvas_Demo/renders/SheetCanvas_Demo_v4_voice_small.mp4`, the only clip with sound: never `muted` or autoplay it. The other clips have no sound track. GitHub refuses files over 100 MB.
 - `docs/markup/` = the app's own markup tools ("Go on, draw on it", an iframe). Generated: never edit it by hand. After a change to markup in the app run `node build.cjs`, then `node test.cjs <docs folder> <screenshot prefix>`, in `20_SheetCanvas/app/tools/web-markup`. Touch screens and windows under 1040 px keep the small board in `site.js`.
+- "From a red cloud to a Revit revision" is a small working copy written in `site.js` (no app code): draw, Send, tick, Apply. Its states follow the app (Draft, Waiting, In Revit, Changed). Same test.
 - Colours = the app's dark theme (`:root` in `20_SheetCanvas/app/web/app.css`), as the user asked, not the light ArchiLoom page. Coral only for the main action.
 - Installers are never committed: attach `20_SheetCanvas/installer/output/SheetCanvas.exe` to a GitHub Release tagged `vX.Y.Z`. Keep that file name.
 - Revit versions, features and `EULA.txt` must match the installer (`installer/License.rtf`).

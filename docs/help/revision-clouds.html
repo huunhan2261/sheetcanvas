@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#1B2621">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Revision clouds | Sheet Canvas Help</title>
-<meta name="description" content="Revision clouds in Sheet Canvas: Send a cloud to Revit, Set the revision for many clouds, Copy clouds to other sheets, Get cloud changes from Revit, Edit a cloud made in Revit, Delete a cloud, What the cloud statuses mean.">
+<meta name="description" content="Revision clouds in Sheet Canvas: Send a cloud to Revit, Check the clouds in Revit, Edit or split a cloud, Set the revision for many clouds, Copy clouds to other sheets, Get cloud changes from Revit, Edit a cloud made in Revit, Delete a cloud, What the cloud colours mean, What the cloud statuses mean.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="stylesheet" href="help.css">
 </head>
@@ -32,6 +32,7 @@
     <a href="tabs-and-windows.html">Tabs</a>
     <a href="ai-clients.html">AI</a>
     <a href="preferences-and-shortcuts.html">Shortcuts</a>
+    <a href="fix-a-problem.html">Problems</a>
   </nav>
   <div class="wrap search" role="search">
     <input id="q" type="search" placeholder="Search Help" aria-label="Search Help" autocomplete="off">
@@ -43,11 +44,14 @@
 <aside aria-label="On this page"><strong>On this page</strong>
 <ul>
 <li><a href="#send-a-cloud-to-revit">Send a cloud to Revit</a></li>
+<li><a href="#check-the-clouds-in-revit">Check the clouds in Revit</a></li>
+<li><a href="#edit-or-split-a-cloud">Edit or split a cloud</a></li>
 <li><a href="#set-the-revision-for-many-clouds">Set the revision for many clouds</a></li>
 <li><a href="#copy-clouds-to-other-sheets">Copy clouds to other sheets</a></li>
 <li><a href="#get-cloud-changes-from-revit">Get cloud changes from Revit</a></li>
 <li><a href="#edit-a-cloud-made-in-revit">Edit a cloud made in Revit</a></li>
 <li><a href="#delete-a-cloud">Delete a cloud</a></li>
+<li><a href="#what-the-cloud-colours-mean">What the cloud colours mean</a></li>
 <li><a href="#what-the-cloud-statuses-mean">What the cloud statuses mean</a></li>
 </ul></aside>
 <div class="body">
@@ -61,17 +65,41 @@
 <li>Draw a cloud with the <strong>Revision cloud</strong> tool.</li>
 <li>Right-click it and select <strong>Add to Revision clouds</strong>.</li>
 <li>In the <strong>Revision clouds</strong> panel, pick a revision and type a comment.</li>
-<li>Click <strong>Send</strong>.</li>
+<li>Click <strong>↑ Send</strong>. It sends every new and changed cloud. To send only some, right-click them and select <strong>Send selected to Revit</strong>.</li>
 </ol>
 <p><strong>In Revit:</strong></p>
 <ol start="5">
-<li>Click <strong>Sheet Canvas &gt; Import Revision Clouds</strong>.</li>
+<li>Click <strong>Sheet Canvas &gt; Get Revisions and Clouds</strong>.</li>
 <li>Match each revision to one in Revit, then click <strong>Next</strong>.</li>
 <li>Check the list and tick the clouds you want.</li>
 <li>Click <strong>Apply</strong>. One Undo reverses it.</li>
 </ol>
-<p class="note"><strong>Note:</strong> Revit does not accept new clouds on an issued revision.</p>
+<p class="note"><strong>Note:</strong> Revit does not accept new clouds on an issued revision. If the revision you need is missing, make it in Revit under <strong>Sheet Issues/Revisions</strong>, then click <strong>Send to Canvas</strong>.</p>
 <video src="../videos/clouds.mp4" poster="../videos/clouds.jpg" muted playsinline controls preload="none" aria-label="Send a cloud to Revit, screen recording"></video>
+</article>
+<article id="check-the-clouds-in-revit">
+<h2>Check the clouds in Revit</h2>
+<p><strong>Get Revisions and Clouds</strong> opens two windows.</p>
+<p><strong>Revisions for the clouds:</strong> on the left are the revisions used in the canvas, on the right those of the model. Pick one for each row, or <strong>Skip</strong> to leave its clouds out. Issued revisions are not in the list.</p>
+<p><strong>The list of changes:</strong> each row is one cloud or the revisions of one sheet.</p>
+<div class="table"><table><thead><tr><th scope="col">Action</th><th scope="col">What Apply does</th></tr></thead><tbody><tr><td>New</td><td>Draws a new cloud</td></tr><tr><td>Update</td><td>Changes the revision or comment of a cloud</td></tr><tr><td>Redraw</td><td>Draws the cloud again, because its shape or place changed</td></tr><tr><td>Delete</td><td>Deletes a cloud you deleted in the canvas</td></tr><tr><td>Revisions on sheet</td><td>Adds or takes off revisions</td></tr></tbody></table></div>
+<p>If a row cannot be ticked, its status says why:</p>
+<ul>
+<li><strong>Revision issued:</strong> clear <strong>Issued</strong> on that revision in Revit, or pick another one.</li>
+<li><strong>Borrowed by</strong> a name: ask that person to synchronise and give up the sheet.</li>
+<li><strong>View not on the sheet:</strong> the view with the cloud was taken off the sheet.</li>
+<li><strong>No title block on the sheet:</strong> Sheet Canvas needs the title block to place the cloud.</li>
+<li><strong>Sheet size differs from the PDF:</strong> the cloud may land in the wrong place. Tick the row to draw it anyway.</li>
+</ul>
+</article>
+<article id="edit-or-split-a-cloud">
+<h2>Edit or split a cloud</h2>
+<p>In markup mode (<strong>M</strong>) you can move, resize and reshape a revision cloud like any other markup. Hold <strong>Shift</strong> to add to its shape and <strong>Ctrl</strong> to cut from it.</p>
+<p>Right-click a cloud for more:</p>
+<ul>
+<li><strong>Split into separate clouds:</strong> makes one cloud from each closed outline.</li>
+<li><strong>Move to the sheet:</strong> takes a cloud out of a view or legend and puts it on the sheet. You cannot move it back.</li>
+</ul>
 </article>
 <article id="set-the-revision-for-many-clouds">
 <h2>Set the revision for many clouds</h2>
@@ -81,6 +109,7 @@
 <li>Pick the revision. For the comment, choose <strong>Keep</strong>, <strong>Replace</strong> or <strong>Add to the end</strong>.</li>
 <li>Click <strong>Apply</strong>.</li>
 </ol>
+<p class="note"><strong>Tip:</strong> In the panel, group the clouds by <strong>Sheet</strong> or <strong>Revision</strong>, or click a status to see only those clouds.</p>
 </article>
 <article id="copy-clouds-to-other-sheets">
 <h2>Copy clouds to other sheets</h2>
@@ -96,19 +125,21 @@
 <h2>Get cloud changes from Revit</h2>
 <p>Use this when someone edited or deleted the clouds in Revit.</p>
 <ol>
-<li>In Revit, click <strong>Sheet Canvas &gt; Sync to Canvas</strong>.</li>
-<li>In the Revision clouds panel, click <strong>Sync</strong>.</li>
+<li>In Revit, click <strong>Sheet Canvas &gt; Send to Canvas</strong>.</li>
+<li>In the Revision clouds panel, click <strong>↓ Review</strong>.</li>
 <li>Tick the changes to accept. Rows you leave unticked keep the canvas version.</li>
 <li>Click <strong>Apply</strong>.</li>
 </ol>
+<p><strong>To keep your own version instead:</strong> right-click the cloud and select <strong>Send selected to Revit</strong>. For a cloud deleted in Revit, select <strong>Draw again in Revit</strong>.</p>
+<p class="note"><strong>Note:</strong> If a revision is set to show <strong>None</strong> in Revit, its clouds are hidden on the canvas too. Select one in the panel to see it.</p>
 </article>
 <article id="edit-a-cloud-made-in-revit">
 <h2>Edit a cloud made in Revit</h2>
-<p>Clouds drawn in Revit show as dashed blue lines and are view only.</p>
+<p>Clouds drawn in Revit show as dashed lines and are view only.</p>
 <ol>
 <li>Right-click the cloud in the panel and select <strong>Take over in canvas</strong>.</li>
 <li>Edit it.</li>
-<li>Click <strong>Send</strong>, then import in Revit. The same cloud is updated, not copied.</li>
+<li>Click <strong>↑ Send</strong>, then <strong>Get Revisions and Clouds</strong> in Revit. The same cloud is updated, not copied.</li>
 </ol>
 <p>Clouds on an issued revision cannot be taken over.</p>
 </article>
@@ -116,13 +147,19 @@
 <h2>Delete a cloud</h2>
 <ol>
 <li>Select it in the panel and press <strong>Delete</strong>.</li>
-<li>If the cloud is already in Revit, it changes to <strong>To delete</strong>. Click <strong>Send</strong>, then import in Revit.</li>
+<li>If the cloud is already in Revit, it changes to <strong>To delete</strong>. Click <strong>↑ Send</strong>, then <strong>Get Revisions and Clouds</strong> in Revit.</li>
 </ol>
-<p>To cancel before the import, right-click it and select <strong>Keep (cancel delete)</strong>.</p>
+<p>To cancel before that, right-click it and select <strong>Keep (cancel delete)</strong>.</p>
+</article>
+<article id="what-the-cloud-colours-mean">
+<h2>What the cloud colours mean</h2>
+<p>The colour shows where the cloud is drawn.</p>
+<div class="table"><table><thead><tr><th scope="col">Colour</th><th scope="col">Drawn</th></tr></thead><tbody><tr><td>Red</td><td>On the sheet</td></tr><tr><td>Blue</td><td>In a view, such as a plan, section or detail</td></tr><tr><td>Purple</td><td>In a legend</td></tr><tr><td>Green</td><td>In a drafting view</td></tr></tbody></table></div>
+<p>Dashed lines mean the cloud was drawn in Revit. Dotted lines mean a legend copy. A cloud over a schedule is on the sheet, because Revit does not allow clouds inside a schedule.</p>
 </article>
 <article id="what-the-cloud-statuses-mean">
 <h2>What the cloud statuses mean</h2>
-<div class="table"><table><thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>Draft</td><td>Not sent yet</td></tr><tr><td>Waiting</td><td>Sent, not imported in Revit yet</td></tr><tr><td>In Revit</td><td>The same here and in Revit</td></tr><tr><td>Changed</td><td>Edited here after it was sent. Send it again</td></tr><tr><td>Changed in Revit</td><td>Edited in Revit. Use <strong>Sync</strong></td></tr><tr><td>Deleted in Revit</td><td>Deleted in Revit. Use <strong>Sync</strong></td></tr><tr><td>From Revit</td><td>Drawn in Revit, view only</td></tr><tr><td>Taken over</td><td>Drawn in Revit, now edited here</td></tr><tr><td>To delete</td><td>Deleted here, not sent yet</td></tr><tr><td>Deleting</td><td>Sent. The next import deletes it in Revit</td></tr><tr><td>Legend copy</td><td>The same cloud, in a legend placed on several sheets</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>Draft</td><td>Not sent yet</td></tr><tr><td>Waiting</td><td>Sent. Next: <strong>Get Revisions and Clouds</strong> in Revit</td></tr><tr><td>In Revit</td><td>The same here and in Revit</td></tr><tr><td>Changed</td><td>Edited here after it was sent. Send it again</td></tr><tr><td>Changed in Revit</td><td>Edited in Revit. Use <strong>↓ Review</strong></td></tr><tr><td>Deleted in Revit</td><td>Deleted in Revit. Use <strong>↓ Review</strong></td></tr><tr><td>From Revit</td><td>Drawn in Revit, view only</td></tr><tr><td>Taken over</td><td>Drawn in Revit, now edited here</td></tr><tr><td>To delete</td><td>Deleted here, not sent yet</td></tr><tr><td>Deleting</td><td>Sent. <strong>Get Revisions and Clouds</strong> deletes it in Revit</td></tr><tr><td>Legend copy</td><td>The same cloud, in a legend placed on several sheets</td></tr></tbody></table></div>
 </article>
 <nav class="next" aria-label="Previous and next topic"><a href="compare-issues.html">← Compare issues</a><a href="sheet-data-and-revit.html">Sheet data and Revit →</a></nav>
 </div>

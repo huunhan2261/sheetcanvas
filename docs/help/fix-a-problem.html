@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#1B2621">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix a problem | Sheet Canvas Help</title>
+<meta name="description" content="Fix a problem in Sheet Canvas: Import is disabled or sheets are not found, A PDF does not open, Sheet Canvas and Revit do not show the same, I cannot save the project, Shortcuts do not work, Sheet Canvas does not start.">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../"><img src="../assets/favicon.png" alt="">Sheet Canvas</a>
+    <a class="nav" href="../#features">Features</a>
+    <a class="nav" href="../#install">Install</a>
+    <a class="nav" href="./" aria-current="true">Help</a>
+    <a class="nav" href="https://huunhan2261.github.io/archiloom/">ArchiLoom</a>
+    <a class="btn" href="https://github.com/huunhan2261/sheetcanvas/releases/latest">Download</a>
+  </div>
+  <nav class="wrap menu" aria-label="Help topics">
+    <a href="get-started.html">Get started</a>
+    <a href="canvas-and-views.html">Canvas</a>
+    <a href="markup-tools.html">Markup</a>
+    <a href="markups-list-and-pdf-comments.html">Comments</a>
+    <a href="compare-issues.html">Compare</a>
+    <a href="revision-clouds.html">Clouds</a>
+    <a href="sheet-data-and-revit.html">Revit</a>
+    <a href="pdf-pages-combine-and-export.html">PDF pages</a>
+    <a href="tabs-and-windows.html">Tabs</a>
+    <a href="ai-clients.html">AI</a>
+    <a href="preferences-and-shortcuts.html">Shortcuts</a>
+    <a href="fix-a-problem.html" aria-current="page">Problems</a>
+  </nav>
+  <div class="wrap search" role="search">
+    <input id="q" type="search" placeholder="Search Help" aria-label="Search Help" autocomplete="off">
+    <div id="results" aria-live="polite" hidden></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+<div class="topic">
+<aside aria-label="On this page"><strong>On this page</strong>
+<ul>
+<li><a href="#import-is-disabled-or-sheets-are-not-found">Import is disabled or sheets are not found</a></li>
+<li><a href="#a-pdf-does-not-open">A PDF does not open</a></li>
+<li><a href="#sheet-canvas-and-revit-do-not-show-the-same">Sheet Canvas and Revit do not show the same</a></li>
+<li><a href="#i-cannot-save-the-project">I cannot save the project</a></li>
+<li><a href="#shortcuts-do-not-work">Shortcuts do not work</a></li>
+<li><a href="#sheet-canvas-does-not-start">Sheet Canvas does not start</a></li>
+</ul></aside>
+<div class="body">
+<p class="crumb"><a href="index.html">Help</a> / Fix a problem</p>
+<h1>Fix a problem</h1>
+
+<article id="import-is-disabled-or-sheets-are-not-found">
+<h2>Import is disabled or sheets are not found</h2>
+<ul>
+<li><strong>Import is grey:</strong> pick the sheet number area first. Click <strong>Pick sheet number area</strong> and draw a box around the number.</li>
+<li><strong>Not identified:</strong> Sheet Canvas read no number, or one that is not in the model. Point at the row to see what was read, then choose the sheet in the list.</li>
+<li><strong>No page matches:</strong> check <strong>Drawing number</strong>. It must be the export setup you used for these PDFs.</li>
+<li><strong>The Drawing number list is disabled:</strong> no Revit model is linked, or the model has no saved export setup. See <a href="get-started.html#prepare-the-pdfs-in-revit">Prepare the PDFs in Revit</a>.</li>
+<li><strong>New sheets are missing:</strong> click <strong>Send to Canvas</strong> in Revit, then import again.</li>
+<li><strong>Scanned PDFs:</strong> they have no text to read. Choose each sheet by hand.</li>
+</ul>
+</article>
+<article id="a-pdf-does-not-open">
+<h2>A PDF does not open</h2>
+<ul>
+<li><strong>Damaged or password-protected:</strong> open the PDF in another app and save a copy without the password.</li>
+<li><strong>The file is gone:</strong> if a PDF was deleted from the project folder, put it back. Its markups return with it.</li>
+</ul>
+</article>
+<article id="sheet-canvas-and-revit-do-not-show-the-same">
+<h2>Sheet Canvas and Revit do not show the same</h2>
+<ul>
+<li><strong>Revit does not have my changes:</strong> click <strong>Revit &gt; Send</strong> in Sheet Canvas, then <strong>Get Sheet Data</strong> or <strong>Get Revisions and Clouds</strong> in Revit.</li>
+<li><strong>Sheet Canvas does not have the changes from Revit:</strong> click <strong>Send to Canvas</strong> in Revit, then <strong>Revit &gt; Review</strong> in Sheet Canvas.</li>
+<li><strong>Values are red:</strong> Revit could not write them. See <a href="sheet-data-and-revit.html#values-revit-could-not-write">Values Revit could not write</a>.</li>
+<li><strong>No Revit model is linked:</strong> see <a href="sheet-data-and-revit.html#link-a-revit-model">Link a Revit model</a>.</li>
+<li><strong>The Revit buttons are missing:</strong> close Revit, run the installer again and start Revit. Sheet Canvas works with Revit 2023 to 2026.</li>
+</ul>
+</article>
+<article id="i-cannot-save-the-project">
+<h2>I cannot save the project</h2>
+<ul>
+<li><strong>Someone else saved it after you opened it:</strong> open the project again to get their changes, then redo yours.</li>
+<li><strong>The layout cannot be saved:</strong> the project groups by the Revit browser but has no Revit data yet. Open it once from Revit.</li>
+<li><strong>The folder is read only:</strong> ask for write access, or copy the whole project folder to a place where you can write.</li>
+</ul>
+</article>
+<article id="shortcuts-do-not-work">
+<h2>Shortcuts do not work</h2>
+<ul>
+<li><strong>In a Table or Board view:</strong> the canvas keys work only in a Canvas view.</li>
+<li><strong>In markup mode:</strong> the letters pick markup tools. Press <strong>M</strong> to leave it.</li>
+<li><strong>While you type in a box:</strong> press <strong>Esc</strong> first.</li>
+<li><strong>You changed the key:</strong> look in <strong>File &gt; Preferences &gt; Shortcuts</strong>.</li>
+</ul>
+</article>
+<article id="sheet-canvas-does-not-start">
+<h2>Sheet Canvas does not start</h2>
+<p>It needs the Microsoft Edge WebView2 Runtime. Windows 11 has it. On Windows 10, install it from Microsoft, then start Sheet Canvas again.</p>
+</article>
+<nav class="next" aria-label="Previous and next topic"><a href="preferences-and-shortcuts.html">← Preferences and shortcuts</a></nav>
+</div>
+</div>
+</main>
+<footer><div class="wrap">
+  <img src="../assets/logo.png" alt="ArchiLoom">
+  <a href="./">Help</a>
+  <a href="https://github.com/huunhan2261/sheetcanvas/issues">Report a problem</a>
+  <a href="https://github.com/huunhan2261/sheetcanvas">GitHub</a>
+  <a href="https://buymeacoffee.com/huunhan2261">Buy me a coffee</a>
+</div></footer>
+<script src="search-index.js"></script>
+<script src="search.js"></script>
+</body>
+</html>
