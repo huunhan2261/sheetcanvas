@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#1B2621">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to compare two drawing sets | Sheet Canvas</title>
+<meta name="description" content="A new set arrives. Which sheets changed, and where? Sheet Canvas compares every sheet for you and colours the differences, so you do not have to look from one PDF to the other.">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../"><img src="../assets/favicon.png" alt="">Sheet Canvas</a>
+    <a class="nav" href="../#features">Features</a>
+    <a class="nav" href="../#install">Install</a>
+    <a class="nav" href="./" aria-current="true">Help</a>
+    <a class="nav" href="https://huunhan2261.github.io/archiloom/">ArchiLoom</a>
+    <a class="btn" href="https://github.com/huunhan2261/sheetcanvas/releases/latest">Download</a>
+  </div>
+  <nav class="wrap menu" aria-label="Help topics">
+    <a href="guides.html" aria-current="page">Guides</a>
+    <a href="get-started.html">Get started</a>
+    <a href="canvas-and-views.html">Canvas</a>
+    <a href="markup-tools.html">Markup</a>
+    <a href="markups-list-and-pdf-comments.html">Comments</a>
+    <a href="compare-issues.html">Compare</a>
+    <a href="revision-clouds.html">Clouds</a>
+    <a href="sheet-data-and-revit.html">Revit</a>
+    <a href="pdf-pages-combine-and-export.html">PDF pages</a>
+    <a href="tabs-and-windows.html">Tabs</a>
+    <a href="ai-clients.html">AI</a>
+    <a href="preferences-and-shortcuts.html">Shortcuts</a>
+    <a href="fix-a-problem.html">Problems</a>
+  </nav>
+  <div class="wrap search" role="search">
+    <input id="q" type="search" placeholder="Search Help" aria-label="Search Help" autocomplete="off">
+    <div id="results" aria-live="polite" hidden></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+<div class="topic">
+<aside aria-label="In this guide"><strong>In this guide</strong>
+<ul>
+<li><a href="#choose-your-way">Choose your way</a></li>
+<li><a href="#compare-two-issues-of-a-set">Compare two issues of a set</a></li>
+<li><a href="#compare-two-pdfs-without-a-project">Compare two PDFs without a project</a></li>
+<li><a href="#read-the-result">Read the result</a></li>
+<li><a href="#mark-the-changes">Mark the changes</a></li>
+<li><a href="#too-many-or-too-few-changes">Too many or too few changes?</a></li>
+<li><a href="#what-next">What next?</a></li>
+</ul></aside>
+<div class="body">
+<p class="crumb"><a href="index.html">Help</a> / <a href="guides.html">Guides</a></p>
+<div class="top"><div><h1>How to compare two drawing sets</h1>
+<p>A new set arrives. Which sheets changed, and where? Sheet Canvas compares every sheet for you and colours the differences, so you do not have to look from one PDF to the other.</p></div><span class="thumb paper" style="view-transition-name:compare-two-drawing-sets"><svg class="play" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="img/thumb-changed.webp" width="320" height="200" preserveAspectRatio="xMidYMid slice"/><g class="wipe"><image href="img/thumb-newer.webp" width="320" height="200" preserveAspectRatio="xMidYMid slice"/></g><g class="bar" transform="translate(140)"><g><rect x="-1.5" width="3" height="200" fill="#EB664B"/><circle cy="100" r="13" fill="#EB664B"/><path d="M-3.5 95l-5 5 5 5M3.5 95l5 5-5 5" fill="none" stroke="#17110F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg></span></div>
+<article id="choose-your-way">
+<h2>Choose your way</h2>
+<div class="table"><table><thead><tr><th scope="col">You have</th><th scope="col">Go to</th></tr></thead><tbody><tr><td>Two issues of a whole drawing set</td><td><a href="#compare-two-issues-of-a-set">Compare two issues of a set</a></td></tr><tr><td>Two versions of one drawing</td><td><a href="#compare-two-pdfs-without-a-project">Compare two PDFs without a project</a></td></tr></tbody></table></div>
+</article>
+<article id="compare-two-issues-of-a-set">
+<h2>Compare two issues of a set</h2>
+<p>You need a project with both issues. See <a href="guide-manage-issue-sets.html">How to manage issue sets and track drawing history</a>.</p>
+<ol>
+<li>Press <strong>D</strong>, or click <strong>Compare</strong> on the tool bar.</li>
+<li>Pick the <strong>Older</strong> and the <strong>Newer</strong> issue.</li>
+<li>Select <strong>All sheets</strong>.</li>
+<li>Click <strong>Draw</strong> beside <strong>Ignore areas</strong>, drag a box around the dates in the title block, and click <strong>Done</strong>.</li>
+<li>Click <strong>Compare</strong>.</li>
+</ol>
+<video src="../videos/compare.mp4" poster="../videos/compare.jpg" muted playsinline controls preload="none" aria-label="How to compare two issues of a drawing set, screen recording"></video>
+<p><strong>Do not skip step 4.</strong> A new date or print time in the title block makes every sheet look changed. You draw the box once for each paper size, and the project remembers it.</p>
+</article>
+<article id="compare-two-pdfs-without-a-project">
+<h2>Compare two PDFs without a project</h2>
+<ol>
+<li>In Windows Explorer, select both PDFs.</li>
+<li>Right-click and select <strong>Open PDFs in one view (Sheet Canvas)</strong>. In Windows 11, look under <strong>Show more options</strong>.</li>
+<li>Click the first sheet, then <strong>Ctrl</strong>+click the second.</li>
+<li>Right-click and select <strong>Compare these 2 sheets</strong>.</li>
+</ol>
+<p>Both sheets must have the same paper size. The bar at the bottom shows which one counts as the older. If your PDFs are already open in two tabs, select both tabs with <strong>Ctrl</strong>+click, right-click, and open them in one view.</p>
+</article>
+<article id="read-the-result">
+<h2>Read the result</h2>
+<div class="table"><table><thead><tr><th scope="col">You see</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>A greyed-out sheet</td><td>No change</td></tr><tr><td>Red lines</td><td>Only in the older drawing. They were removed or moved</td></tr><tr><td>Green lines</td><td>Only in the newer drawing. They were added or moved here</td></tr><tr><td>Grey lines</td><td>The same in both</td></tr></tbody></table></div>
+<p>A door that moved shows in red at its old place and in green at its new place.</p>
+<p>Use the bar at the bottom of the canvas:</p>
+<ul>
+<li><strong>The arrows:</strong> go to the next changed sheet.</li>
+<li><strong>Older</strong> and <strong>Newer:</strong> see each drawing on its own.</li>
+<li><strong>Unchanged:</strong> make the grey lines lighter or darker.</li>
+</ul>
+</article>
+<article id="mark-the-changes">
+<h2>Mark the changes</h2>
+<ul>
+<li><strong>For your own review:</strong> click <strong>Add clouds</strong>. You get a cloud around each change, as a normal markup.</li>
+<li><strong>For Revit:</strong> click <strong>To Revision clouds</strong>. The clouds go to the Revision clouds panel, ready to send.</li>
+</ul>
+<p>The clouds are kept when you close Compare. The colours are not, but you can run it again at any time.</p>
+</article>
+<article id="too-many-or-too-few-changes">
+<h2>Too many or too few changes?</h2>
+<p>Go to <strong>File &gt; Preferences &gt; Compare</strong>.</p>
+<div class="table"><table><thead><tr><th scope="col">Problem</th><th scope="col">Try this</th></tr></thead><tbody><tr><td>Every sheet is changed</td><td>Draw an ignore area over the dates and print times</td></tr><tr><td>Many tiny changes</td><td>Raise <strong>Smallest change</strong> or <strong>Ink difference that counts</strong></td></tr><tr><td>A small change was missed</td><td>Raise <strong>Detail</strong>. The compare takes longer</td></tr><tr><td>Too many clouds close together</td><td>Raise <strong>Join changes within</strong></td></tr></tbody></table></div>
+<p class="note"><strong>Note:</strong> Compare looks at the lines on the page. It cannot tell you if a change is correct, so always check the result yourself.</p>
+</article>
+<article id="what-next">
+<h2>What next?</h2>
+<p>To send the changes to Revit as revision clouds, read <a href="guide-revisions-and-clouds-with-revit.html">How to manage revisions and revision clouds with Revit</a>.</p>
+</article>
+<nav class="next" aria-label="Previous and next guide"><a href="guide-use-the-markup-tools.html">← How to use the markup tools</a><a href="guide-revisions-and-clouds-with-revit.html">How to manage revisions and revision clouds with Revit →</a></nav>
+</div>
+</div>
+<script src="guides.js" defer></script>
+</main>
+<footer><div class="wrap">
+  <img src="../assets/logo.png" alt="ArchiLoom">
+  <a href="./">Help</a>
+  <a href="https://github.com/huunhan2261/sheetcanvas/issues">Report a problem</a>
+  <a href="https://github.com/huunhan2261/sheetcanvas">GitHub</a>
+  <a href="https://buymeacoffee.com/huunhan2261">Buy me a coffee</a>
+</div></footer>
+<script src="search-index.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

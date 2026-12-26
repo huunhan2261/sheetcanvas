@@ -1,5 +1,5 @@
-// Writes docs/help/*.html and docs/help/search-index.js from help/content.md.  Run: node help/build.cjs
-const fs = require('fs'), path = require('path'), assert = require('assert');
+// Writes docs/help/*.html and docs/help/search-index.js from help/content.md and help/guides/*.md (pictures: docs/help/img).  Run: node help/build.cjs
+const fs = require('fs'), path = require('path'), assert = require('assert'), thumb = require('./thumbs.cjs');
 const out = path.join(__dirname, '..', 'docs', 'help');
 const md = fs.readFileSync(path.join(__dirname, 'content.md'), 'utf8').replace(/\r/g, '');
 
@@ -24,6 +24,15 @@ const chapters = md.split(/^# (?=\d+\. )/m).slice(1).map((part, i) => {
 });
 assert.equal(chapters.length, MENU.length, 'one menu name per chapter');
 const links = new Map(chapters.flatMap(c => c.arts.map(a => [a.t, c.file + '#' + a.id])));
+// a guide: "# title", an intro, then "## " parts; the file name gives the order and the address
+const gdir = path.join(__dirname, 'guides');
+const guides = fs.readdirSync(gdir).filter(f => f.endsWith('.md')).sort((a, b) => parseInt(a) - parseInt(b)).map(f => {
+  const [head, ...arts] = fs.readFileSync(path.join(gdir, f), 'utf8').replace(/\r/g, '').split(/^## /m), [title, ...intro] = head.trim().split('\n');
+  const key = f.replace(/^\d+-|\.md$/g, '');
+  return { name: title.replace(/^# /, ''), key, file: 'guide-' + key + '.html', intro: intro.join('\n').trim(),
+    arts: arts.map(a => { const n = a.indexOf('\n'), t = a.slice(0, n).trim(); return { t, id: slug(t), body: a.slice(n).trim() }; }) };
+});
+for (const g of guides) links.set(g.name, g.file);
 for (const t in CLIPS) assert(links.has(t), 'clip for an unknown article: ' + t);
 
 const inline = s => esc(s)
@@ -32,9 +41,24 @@ const inline = s => esc(s)
   .replace(/\*(.+?)\*/g, (m, t) => links.has(t) ? `<a href="${links.get(t)}">${t}</a>` : `<em>${t}</em>`)
   .replace('the latest release', '<a href="https://github.com/huunhan2261/sheetcanvas/releases/latest">the latest release</a>');
 
+function video(name, label) {
+  assert(fs.existsSync(path.join(out, '..', 'videos', name + '.mp4')), 'no such clip: ' + name);
+  return `<video src="../videos/${name}.mp4" poster="../videos/${name}.jpg" muted playsinline controls preload="none" aria-label="${esc(label)}, screen recording"></video>`;
+}
+// lossy WebP (VP8), as ffmpeg writes it: the size keeps the page from jumping while pictures load
+function webpSize(f) {
+  const d = fs.readFileSync(f); assert.equal(d.toString('latin1', 12, 16), 'VP8 ', 'not a lossy webp: ' + f);
+  return [d.readUInt16LE(26) & 0x3fff, d.readUInt16LE(28) & 0x3fff];
+}
 function html(body) {
   return body.split(/\n{2,}/).filter(b => b.trim()).map(b => {
-    const l = b.split('\n');
+    const clip = /^!video\[(.+)\]\((\w+)\)$/.exec(b.trim());
+    if (clip) return video(clip[2], clip[1]);
+    const l = b.split('\n'), pic = /^!\[(.+)\]\(([\w-]+\.webp)\)$/.exec(b.trim());
+    if (pic) {
+      const [w, h] = webpSize(path.join(out, 'img', pic[2]));
+      return `<a class="pic" href="img/${pic[2]}"><img src="img/${pic[2]}" width="${w}" height="${h}" alt="${esc(pic[1])}" loading="lazy"></a>`;
+    }
     if (l[0].startsWith('|')) {
       const rows = l.filter(r => !/^[|\s-]+$/.test(r)).map(r => r.trim().slice(1, -1).split('|').map(c => inline(c.trim())));
       return `<div class="table"><table><thead><tr>${rows[0].map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -76,6 +100,7 @@ const page = (title, desc, current, main) => `<!DOCTYPE html>
     <a class="btn" href="https://github.com/huunhan2261/sheetcanvas/releases/latest">Download</a>
   </div>
   <nav class="wrap menu" aria-label="Help topics">
+    <a href="guides.html"${current === guides ? ' aria-current="page"' : ''}>Guides</a>
 ${chapters.map(c => `    <a href="${c.file}"${c === current ? ' aria-current="page"' : ''}>${esc(c.menu)}</a>`).join('\n')}
   </nav>
   <div class="wrap search" role="search">
@@ -102,9 +127,45 @@ ${main}
 fs.mkdirSync(out, { recursive: true });
 for (const f of fs.readdirSync(out)) if (f.endsWith('.html')) fs.unlinkSync(path.join(out, f));   // a renamed chapter leaves no old page
 
+const firstLine = g => g.intro.split(/\n{2,}/)[0];
+const card = g => `<li><a href="${g.file}">${thumb(g.key)}<span class="text"><strong>${esc(g.name)}</strong></span></a></li>`;
+// the list page: every guide has its own place and shape (.s1 to .s8 in help.css); pages lie in a row, so that scene is a strip
+const script = '\n<script src="guides.js" defer></script>';
+fs.writeFileSync(path.join(out, 'guides.html'), page('Guides | Sheet Canvas Help', 'Step-by-step guides to Sheet Canvas: ' + guides.map(g => g.name).join('; ') + '.', guides,
+`<ol class="tour">
+<li class="hello"><h1>Guides</h1><p>Each guide takes you through one job from start to finish. For a single button or setting, use the topics in the menu.</p></li>
+${guides.map((g, i) => `<li class="s${i + 1}"><a href="${g.file}">${g.key.startsWith('combine') ? thumb(g.key, 62, 84) : thumb(g.key)}<span class="text"><i aria-hidden="true">${i + 1}</i><strong>${esc(g.name)}</strong><span>${esc(firstLine(g))}</span></span></a></li>`).join('\n')}
+</ol>${script}`));
+guides.forEach((g, i) => {
+  const prev = guides[i - 1], next = guides[i + 1], own = g.arts.filter(a => !links.has(a.t));
+  own.forEach(a => links.set(a.t, '#' + a.id));   // *Title* of a part of this same guide
+  fs.writeFileSync(path.join(out, g.file), page(g.name + ' | Sheet Canvas', firstLine(g), guides,
+`<div class="topic">
+<aside aria-label="In this guide"><strong>In this guide</strong>
+<ul>
+${g.arts.map(a => `<li><a href="#${a.id}">${esc(a.t)}</a></li>`).join('\n')}
+</ul></aside>
+<div class="body">
+<p class="crumb"><a href="index.html">Help</a> / <a href="guides.html">Guides</a></p>
+<div class="top"><div><h1>${esc(g.name)}</h1>
+${html(g.intro)}</div>${thumb(g.key)}</div>
+${g.arts.map(a => `<article id="${a.id}">
+<h2>${esc(a.t)}</h2>
+${html(a.body)}
+</article>`).join('\n')}
+<nav class="next" aria-label="Previous and next guide">${prev ? `<a href="${prev.file}">← ${esc(prev.name)}</a>` : '<span></span>'}${next ? `<a href="${next.file}">${esc(next.name)} →</a>` : ''}</nav>
+</div>
+</div>${script}`));
+  own.forEach(a => links.delete(a.t));
+});
+
 fs.writeFileSync(path.join(out, 'index.html'), page('Sheet Canvas Help', 'How to use Sheet Canvas: canvas, markups, compare, revision clouds, Revit, PDF pages and shortcuts.', null,
 `<h1>Welcome to Sheet Canvas Help</h1>
-<p class="lead">Find a topic with the search bar, the menu, or the lists below. New here? Start with <a href="${links.get('Project or Quick view')}">Project or Quick view</a>.</p>
+<p class="lead">Find a topic with the search bar, the menu, or the lists below. New here? Start with <a href="${guides[0].file}">${esc(guides[0].name)}</a>.</p>
+<section class="guides"><h2><a href="guides.html">Guides</a></h2>
+<ul class="strip">
+${guides.map(g => card(g)).join('\n')}
+</ul></section>
 <div class="boxes">
 ${chapters.map(c => `<section>
   <h2><a href="${c.file}">${esc(c.name)}</a></h2>
@@ -112,7 +173,7 @@ ${chapters.map(c => `<section>
 ${c.arts.map(a => `    <li><a href="${c.file}#${a.id}">${esc(a.t)}</a></li>`).join('\n')}
   </ul>
 </section>`).join('\n')}
-</div>`));
+</div>${script}`));
 
 chapters.forEach((c, i) => {
   const prev = chapters[i - 1], next = chapters[i + 1];
@@ -128,8 +189,7 @@ ${c.arts.map(a => `<li><a href="#${a.id}">${esc(a.t)}</a></li>`).join('\n')}
 ${html(c.intro)}
 ${c.arts.map(a => `<article id="${a.id}">
 <h2>${esc(a.t)}</h2>
-${html(a.body)}${CLIPS[a.t] ? `
-<video src="../videos/${CLIPS[a.t]}.mp4" poster="../videos/${CLIPS[a.t]}.jpg" muted playsinline controls preload="none" aria-label="${esc(a.t)}, screen recording"></video>` : ''}
+${html(a.body)}${CLIPS[a.t] ? '\n' + video(CLIPS[a.t], a.t) : ''}
 </article>`).join('\n')}
 <nav class="next" aria-label="Previous and next topic">${prev ? `<a href="${prev.file}">← ${esc(prev.name)}</a>` : '<span></span>'}${next ? `<a href="${next.file}">${esc(next.name)} →</a>` : ''}</nav>
 </div>
@@ -138,5 +198,5 @@ ${html(a.body)}${CLIPS[a.t] ? `
 
 const plain = s => s.replace(/^[|\s-]+$/gm, '').replace(/\*|^\s*(\d+\.|-) /gm, '').replace(/\|/g, ' ').replace(/\s+/g, ' ').trim();
 fs.writeFileSync(path.join(out, 'search-index.js'), 'window.HELP_INDEX = ' + JSON.stringify(
-  chapters.flatMap(c => c.arts.map(a => ({ t: a.t, c: c.name, u: c.file + '#' + a.id, x: plain(a.body) }))), null, 0).replace(/\},\{/g, '},\n{') + ';\n');
-console.log(`${chapters.length} topics, ${links.size} articles`);
+  chapters.flatMap(c => c.arts.map(a => ({ t: a.t, c: c.name, u: c.file + '#' + a.id, x: plain(a.body) }))).concat(guides.flatMap(g => g.arts.map(a => ({ t: a.t, c: 'Guide: ' + g.name, u: g.file + '#' + a.id, x: plain(a.body.replace(/^!(video)?\[.*$/gm, '')) })))), null, 0).replace(/\},\{/g, '},\n{') + ';\n');
+console.log(`${chapters.length} topics, ${links.size - guides.length} articles, ${guides.length} guides`);

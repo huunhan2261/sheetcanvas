@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#1B2621">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to manage revisions and revision clouds with Revit | Sheet Canvas</title>
+<meta name="description" content="Adding a revision to forty sheets, or drawing the same clouds twice, takes a lot of time in Revit. In Sheet Canvas you do it on the PDFs, then Revit creates the real revisions and clouds for you.">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../"><img src="../assets/favicon.png" alt="">Sheet Canvas</a>
+    <a class="nav" href="../#features">Features</a>
+    <a class="nav" href="../#install">Install</a>
+    <a class="nav" href="./" aria-current="true">Help</a>
+    <a class="nav" href="https://huunhan2261.github.io/archiloom/">ArchiLoom</a>
+    <a class="btn" href="https://github.com/huunhan2261/sheetcanvas/releases/latest">Download</a>
+  </div>
+  <nav class="wrap menu" aria-label="Help topics">
+    <a href="guides.html" aria-current="page">Guides</a>
+    <a href="get-started.html">Get started</a>
+    <a href="canvas-and-views.html">Canvas</a>
+    <a href="markup-tools.html">Markup</a>
+    <a href="markups-list-and-pdf-comments.html">Comments</a>
+    <a href="compare-issues.html">Compare</a>
+    <a href="revision-clouds.html">Clouds</a>
+    <a href="sheet-data-and-revit.html">Revit</a>
+    <a href="pdf-pages-combine-and-export.html">PDF pages</a>
+    <a href="tabs-and-windows.html">Tabs</a>
+    <a href="ai-clients.html">AI</a>
+    <a href="preferences-and-shortcuts.html">Shortcuts</a>
+    <a href="fix-a-problem.html">Problems</a>
+  </nav>
+  <div class="wrap search" role="search">
+    <input id="q" type="search" placeholder="Search Help" aria-label="Search Help" autocomplete="off">
+    <div id="results" aria-live="polite" hidden></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+<div class="topic">
+<aside aria-label="In this guide"><strong>In this guide</strong>
+<ul>
+<li><a href="#how-it-works">How it works</a></li>
+<li><a href="#add-a-revision-to-many-sheets">Add a revision to many sheets</a></li>
+<li><a href="#make-the-revision-clouds">Make the revision clouds</a></li>
+<li><a href="#send-them-to-revit">Send them to Revit</a></li>
+<li><a href="#when-someone-changes-a-cloud-in-revit">When someone changes a cloud in Revit</a></li>
+<li><a href="#know-the-status-of-a-cloud">Know the status of a cloud</a></li>
+<li><a href="#good-to-know">Good to know</a></li>
+</ul></aside>
+<div class="body">
+<p class="crumb"><a href="index.html">Help</a> / <a href="guides.html">Guides</a></p>
+<div class="top"><div><h1>How to manage revisions and revision clouds with Revit</h1>
+<p>Adding a revision to forty sheets, or drawing the same clouds twice, takes a lot of time in Revit. In Sheet Canvas you do it on the PDFs, then Revit creates the real revisions and clouds for you.</p>
+<p>You need a project linked to your Revit model, and at least one revision in the model that is not issued.</p></div><span class="thumb" style="view-transition-name:revisions-and-clouds-with-revit"><svg class="play" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><svg x="10" y="34" width="144" height="142" viewBox="0 0 144 142"><rect width="144" height="142" fill="#fff"/><image href="../assets/scene/plan.webp" x="-60" width="228" height="142"/></svg><circle cx="16" cy="23" r="4" fill="#6EE7B7"/><text x="26" y="27" font-size="12.5" fill="#F1F6F3" font-weight="600">Sheet Canvas</text><svg x="166" y="34" width="144" height="142" viewBox="0 0 144 142"><rect width="144" height="142" fill="#fff"/><image href="../assets/scene/plan.webp" x="-60" width="228" height="142"/></svg><circle cx="172" cy="23" r="4" fill="#4C9BE8"/><text x="182" y="27" font-size="12.5" fill="#F1F6F3" font-weight="600">Revit</text><path class="ink" style="--d:0.2s" pathLength="1" d="M44 82a6.1 6.1 0 0 1 10.3 0a6.1 6.1 0 0 1 10.3 0a6.1 6.1 0 0 1 10.3 0a6.1 6.1 0 0 1 10.3 0a6.1 6.1 0 0 1 10.3 0a6.1 6.1 0 0 1 10.3 0a6.5 6.5 0 0 1 0 11a6.5 6.5 0 0 1 0 11a6.5 6.5 0 0 1 0 11a6.5 6.5 0 0 1 0 11a6.1 6.1 0 0 1 -10.3 0a6.1 6.1 0 0 1 -10.3 0a6.1 6.1 0 0 1 -10.3 0a6.1 6.1 0 0 1 -10.3 0a6.1 6.1 0 0 1 -10.3 0a6.1 6.1 0 0 1 -10.3 0a6.5 6.5 0 0 1 0 -11a6.5 6.5 0 0 1 0 -11a6.5 6.5 0 0 1 0 -11a6.5 6.5 0 0 1 0 -11Z" fill="#E031311a" stroke="#E03131" stroke-width="2.4" stroke-linejoin="round" /><g class="pop" style="--d:1s"><path d="M124 132l11 19h-22z" fill="#fff" stroke="#E03131" stroke-width="1.8" stroke-linejoin="round"/><text x="124" y="147.5" font-size="10.5" fill="#E03131" text-anchor="middle" font-weight="600">2</text></g><g class="fly" style="--x:-156px;--r:0deg;--t:1s;--d:1.5s"><g transform="translate(156)"><path style="--d:0s" pathLength="1" d="M44 82a6.1 6.1 0 0 1 10.3 0a6.1 6.1 0 0 1 10.3 0a6.1 6.1 0 0 1 10.3 0a6.1 6.1 0 0 1 10.3 0a6.1 6.1 0 0 1 10.3 0a6.1 6.1 0 0 1 10.3 0a6.5 6.5 0 0 1 0 11a6.5 6.5 0 0 1 0 11a6.5 6.5 0 0 1 0 11a6.5 6.5 0 0 1 0 11a6.1 6.1 0 0 1 -10.3 0a6.1 6.1 0 0 1 -10.3 0a6.1 6.1 0 0 1 -10.3 0a6.1 6.1 0 0 1 -10.3 0a6.1 6.1 0 0 1 -10.3 0a6.1 6.1 0 0 1 -10.3 0a6.5 6.5 0 0 1 0 -11a6.5 6.5 0 0 1 0 -11a6.5 6.5 0 0 1 0 -11a6.5 6.5 0 0 1 0 -11Z" fill="#E031311a" stroke="#E03131" stroke-width="2.4" stroke-linejoin="round" /><path d="M124 132l11 19h-22z" fill="#fff" stroke="#E03131" stroke-width="1.8" stroke-linejoin="round"/><text x="124" y="147.5" font-size="10.5" fill="#E03131" text-anchor="middle" font-weight="600">2</text></g></g></svg></span></div>
+<article id="how-it-works">
+<h2>How it works</h2>
+<p>Changes go both ways, and nothing is written until you check it.</p>
+<div class="table"><table><thead><tr><th scope="col">Direction</th><th scope="col">In Sheet Canvas</th><th scope="col">In Revit</th></tr></thead><tbody><tr><td>Canvas to Revit</td><td><strong>Send</strong></td><td><strong>Get Revisions and Clouds</strong></td></tr><tr><td>Revit to canvas</td><td><strong>Review</strong></td><td><strong>Send to Canvas</strong></td></tr></tbody></table></div>
+<p>The Revit buttons are under <strong>ArchiLoom &gt; PDF &gt; Sheet Canvas</strong>. Revisions on sheets and revision clouds travel together.</p>
+</article>
+<article id="add-a-revision-to-many-sheets">
+<h2>Add a revision to many sheets</h2>
+<ol>
+<li>Select the sheets on the canvas. Use <strong>Ctrl</strong>+click, or <strong>Shift</strong>+drag a box.</li>
+<li>Right-click one of them and select <strong>Revisions on sheet</strong>.</li>
+<li>Click a revision to add it to all of them. Click a ticked revision to take it off.</li>
+</ol>
+<a class="pic" href="img/revisions-menu.webp"><img src="img/revisions-menu.webp" width="1400" height="761" alt="The menu Revisions on 3 sheets. One revision is ticked for all three" loading="lazy"></a>
+<p class="note"><strong>Note:</strong> If a cloud on the sheet uses the revision, you cannot take the revision off. Delete the cloud first.</p>
+</article>
+<article id="make-the-revision-clouds">
+<h2>Make the revision clouds</h2>
+<p><strong>From a compare:</strong> click <strong>To Revision clouds</strong> on the compare bar. You get clouds around all the changes. See <a href="guide-compare-two-drawing-sets.html">How to compare two drawing sets</a>.</p>
+<p><strong>By hand:</strong></p>
+<ol>
+<li>Press <strong>M</strong>, then <strong>C</strong>, and draw a cloud.</li>
+<li>Right-click it and select <strong>Add to Revision clouds</strong>.</li>
+</ol>
+<p>Then, in the <strong>Revision clouds</strong> panel:</p>
+<ol>
+<li>Select one or more clouds.</li>
+<li>Pick the revision.</li>
+<li>Type a comment. It becomes the <strong>Comments</strong> of the cloud in Revit.</li>
+</ol>
+<a class="pic" href="img/revision-clouds.webp"><img src="img/revision-clouds.webp" width="1600" height="900" alt="Sheet A103 with two revision clouds, and the Revision clouds panel with all clouds of the project" loading="lazy"></a>
+</article>
+<article id="send-them-to-revit">
+<h2>Send them to Revit</h2>
+<p><strong>In Sheet Canvas:</strong></p>
+<ol>
+<li>In the Revision clouds panel, click <strong>↑ Send</strong>. For revisions on sheets only, click the <strong>Revit</strong> button and <strong>Send</strong> beside <strong>Revisions and clouds</strong>.</li>
+</ol>
+<p><strong>In Revit:</strong></p>
+<ol start="2">
+<li>Click <strong>Sheet Canvas &gt; Get Revisions and Clouds</strong>.</li>
+<li>If you sent clouds, match each revision to one in Revit, then click <strong>Next</strong>.</li>
+<li>Check the list and tick what you want.</li>
+<li>Click <strong>Apply</strong>.</li>
+</ol>
+<video src="../videos/clouds.mp4" poster="../videos/clouds.jpg" muted playsinline controls preload="none" aria-label="From a revision cloud on the canvas to a real cloud in Revit, screen recording"></video>
+<p>If something is wrong, press <strong>Ctrl+Z</strong> in Revit once. It takes back everything.</p>
+<p class="note"><strong>Note:</strong> Revit does not accept new clouds on an issued revision. Send the clouds before you tick <strong>Issued</strong> in Revit.</p>
+</article>
+<article id="when-someone-changes-a-cloud-in-revit">
+<h2>When someone changes a cloud in Revit</h2>
+<ol>
+<li>In Revit, click <strong>Sheet Canvas &gt; Send to Canvas</strong>.</li>
+<li>In the Revision clouds panel, click <strong>↓ Review</strong>.</li>
+<li>Tick the changes you accept. The others keep the canvas version.</li>
+<li>Click <strong>Apply</strong>.</li>
+</ol>
+</article>
+<article id="know-the-status-of-a-cloud">
+<h2>Know the status of a cloud</h2>
+<div class="table"><table><thead><tr><th scope="col">Status</th><th scope="col">What to do</th></tr></thead><tbody><tr><td><strong>Draft</strong></td><td>Check it, then send it</td></tr><tr><td><strong>Waiting</strong></td><td>Run <strong>Get Revisions and Clouds</strong> in Revit</td></tr><tr><td><strong>In Revit</strong></td><td>Nothing. Both sides are the same</td></tr><tr><td><strong>Changed</strong></td><td>You edited it after sending. Send it again</td></tr><tr><td><strong>Changed in Revit</strong> or <strong>Deleted in Revit</strong></td><td>Click <strong>↓ Review</strong></td></tr><tr><td><strong>From Revit</strong></td><td>It was drawn in Revit. To edit it here, right-click it and select <strong>Take over in canvas</strong></td></tr></tbody></table></div>
+<p>The colour of a cloud shows where it is drawn: red on the sheet, blue in a view, purple in a legend, and green in a drafting view.</p>
+</article>
+<article id="good-to-know">
+<h2>Good to know</h2>
+<ul>
+<li><strong>Save your project</strong> with <strong>Ctrl+S</strong>. Send does not save it.</li>
+<li><strong>A normal markup cloud stays on the canvas.</strong> Only clouds in the Revision clouds panel go to Revit.</li>
+<li><strong>Many clouds with the same revision:</strong> right-click in the panel and select <strong>Set revision / comment</strong>.</li>
+</ul>
+<p>For every option, see <a href="revision-clouds.html#send-a-cloud-to-revit">Send a cloud to Revit</a>.</p>
+</article>
+<nav class="next" aria-label="Previous and next guide"><a href="guide-compare-two-drawing-sets.html">← How to compare two drawing sets</a><a href="guide-combine-and-organize-pdf-pages.html">How to combine and organize PDF pages →</a></nav>
+</div>
+</div>
+<script src="guides.js" defer></script>
+</main>
+<footer><div class="wrap">
+  <img src="../assets/logo.png" alt="ArchiLoom">
+  <a href="./">Help</a>
+  <a href="https://github.com/huunhan2261/sheetcanvas/issues">Report a problem</a>
+  <a href="https://github.com/huunhan2261/sheetcanvas">GitHub</a>
+  <a href="https://buymeacoffee.com/huunhan2261">Buy me a coffee</a>
+</div></footer>
+<script src="search-index.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

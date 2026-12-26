@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#1B2621">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is a Sheet Canvas project, and when do you need one? | Sheet Canvas</title>
+<meta name="description" content="A project keeps one drawing set together: the PDFs of every issue, your markups and reviews, and the link to Revit. This guide helps you decide if you need one, and shows you how to make it.">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../"><img src="../assets/favicon.png" alt="">Sheet Canvas</a>
+    <a class="nav" href="../#features">Features</a>
+    <a class="nav" href="../#install">Install</a>
+    <a class="nav" href="./" aria-current="true">Help</a>
+    <a class="nav" href="https://huunhan2261.github.io/archiloom/">ArchiLoom</a>
+    <a class="btn" href="https://github.com/huunhan2261/sheetcanvas/releases/latest">Download</a>
+  </div>
+  <nav class="wrap menu" aria-label="Help topics">
+    <a href="guides.html" aria-current="page">Guides</a>
+    <a href="get-started.html">Get started</a>
+    <a href="canvas-and-views.html">Canvas</a>
+    <a href="markup-tools.html">Markup</a>
+    <a href="markups-list-and-pdf-comments.html">Comments</a>
+    <a href="compare-issues.html">Compare</a>
+    <a href="revision-clouds.html">Clouds</a>
+    <a href="sheet-data-and-revit.html">Revit</a>
+    <a href="pdf-pages-combine-and-export.html">PDF pages</a>
+    <a href="tabs-and-windows.html">Tabs</a>
+    <a href="ai-clients.html">AI</a>
+    <a href="preferences-and-shortcuts.html">Shortcuts</a>
+    <a href="fix-a-problem.html">Problems</a>
+  </nav>
+  <div class="wrap search" role="search">
+    <input id="q" type="search" placeholder="Search Help" aria-label="Search Help" autocomplete="off">
+    <div id="results" aria-live="polite" hidden></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+<div class="topic">
+<aside aria-label="In this guide"><strong>In this guide</strong>
+<ul>
+<li><a href="#project-or-quick-view">Project or Quick view?</a></li>
+<li><a href="#what-is-in-a-project">What is in a project</a></li>
+<li><a href="#before-you-start">Before you start</a></li>
+<li><a href="#create-the-project">Create the project</a></li>
+<li><a href="#import-the-first-issue">Import the first issue</a></li>
+<li><a href="#work-with-more-than-one-revit-model">Work with more than one Revit model</a></li>
+<li><a href="#look-after-the-project">Look after the project</a></li>
+<li><a href="#what-next">What next?</a></li>
+</ul></aside>
+<div class="body">
+<p class="crumb"><a href="index.html">Help</a> / <a href="guides.html">Guides</a></p>
+<div class="top"><div><h1>What is a Sheet Canvas project, and when do you need one?</h1>
+<p>A project keeps one drawing set together: the PDFs of every issue, your markups and reviews, and the link to Revit. This guide helps you decide if you need one, and shows you how to make it.</p></div><span class="thumb" style="view-transition-name:what-is-a-project"><svg class="play" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M62 70h62l12 14h122v92H62z" fill="#3F7D5B"/><g transform="rotate(-7 160 170)"><g class="fly" style="--y:-120px;--d:0.1s"><svg x="78" y="40" width="82" height="58.6" viewBox="0 183 256 183"><image href="img/thumb-set.webp" width="2048" height="1281"/></svg></g></g><g transform="rotate(0 160 170)"><g class="fly" style="--y:-120px;--d:0.28s"><svg x="120" y="34" width="82" height="58.6" viewBox="0 366 256 183"><image href="img/thumb-set.webp" width="2048" height="1281"/></svg></g></g><g transform="rotate(7 160 170)"><g class="fly" style="--y:-120px;--d:0.45999999999999996s"><svg x="162" y="40" width="82" height="58.6" viewBox="256 549 256 183"><image href="img/thumb-set.webp" width="2048" height="1281"/></svg></g></g><path d="M54 100h212l-9 78H63z" fill="#5EA079"/><text x="78" y="134" font-size="17" fill="#121A16" font-weight="600">Office tower</text><g class="pop" style="--d:0.95s"><rect x="78" y="146" width="50" height="19" rx="4" fill="#1B2621"/><text x="103" y="159.5" font-size="11" fill="#F1F6F3" text-anchor="middle">Issues</text></g><g class="pop" style="--d:1.1099999999999999s"><rect x="134" y="146" width="50" height="19" rx="4" fill="#1B2621"/><text x="159" y="159.5" font-size="11" fill="#F1F6F3" text-anchor="middle">Markups</text></g><g class="pop" style="--d:1.27s"><rect x="190" y="146" width="50" height="19" rx="4" fill="#1B2621"/><text x="215" y="159.5" font-size="11" fill="#6EE7B7" text-anchor="middle">Revit</text></g></svg></span></div>
+<article id="project-or-quick-view">
+<h2>Project or Quick view?</h2>
+<p>You can open any PDF in Sheet Canvas without a project. That is called Quick view, and it is often enough.</p>
+<div class="table"><table><thead><tr><th scope="col">You want to</th><th scope="col">Use</th></tr></thead><tbody><tr><td>Read a PDF or mark it up once</td><td>Quick view</td></tr><tr><td>Combine or reorder PDF pages</td><td>Quick view</td></tr><tr><td>Keep every issue of a drawing set</td><td>Project</td></tr><tr><td>See what changed between two issues of the whole set</td><td>Project</td></tr><tr><td>Send sheet data or revision clouds to Revit</td><td>Project</td></tr></tbody></table></div>
+<p><strong>Not sure?</strong> Start with Quick view. You can turn it into a project later with <strong>File &gt; Save as project</strong>. Your markups and layout come along.</p>
+</article>
+<article id="what-is-in-a-project">
+<h2>What is in a project</h2>
+<p>A project is a normal folder on your computer or network:</p>
+<ul>
+<li><strong>The project file (.ashc):</strong> your layout, views, markups, review marks and revision clouds.</li>
+<li><strong>The Issues folder:</strong> one folder for each issue, with one PDF per sheet.</li>
+</ul>
+<p>Sheet Canvas copies the PDFs into the project. Your original files stay where they are and do not change.</p>
+<a class="pic" href="img/project-window.webp"><img src="img/project-window.webp" width="1600" height="900" alt="A project with 15 sheets on the canvas. The bar at the bottom shows the Revit model, the project name and the issue" loading="lazy"></a>
+<p>The bar at the bottom tells you where you are: the linked Revit model, the project name, and the issue on the canvas.</p>
+</article>
+<article id="before-you-start">
+<h2>Before you start</h2>
+<p>Sheet Canvas recognises a sheet by the number printed on it. With Revit, do this once:</p>
+<ol>
+<li>Save an export setup whose <strong>File Name</strong> is your drawing number.</li>
+<li>Use that setup to export the whole drawing set to PDF.</li>
+</ol>
+<video src="../videos/naming.mp4" poster="../videos/naming.jpg" muted playsinline controls preload="none" aria-label="How to save the naming rule in a Revit export setup, screen recording"></video>
+<p>All the steps are in <a href="get-started.html#prepare-the-pdfs-in-revit">Prepare the PDFs in Revit</a>. If you do not use Revit, you only need the PDFs.</p>
+</article>
+<article id="create-the-project">
+<h2>Create the project</h2>
+<p><strong>With Revit:</strong></p>
+<ol>
+<li>In Revit, open the model and click <strong>ArchiLoom &gt; PDF &gt; Open Sheet Canvas</strong>.</li>
+<li>On the Home tab, click <strong>New project</strong> on the card of your model.</li>
+<li>Pick where the project goes and give it a name.</li>
+</ol>
+<p><strong>Without Revit:</strong> go to <strong>File &gt; New project</strong>.</p>
+<video src="../videos/project.mp4" poster="../videos/project.jpg" muted playsinline controls preload="none" aria-label="How to create a project, screen recording"></video>
+</article>
+<article id="import-the-first-issue">
+<h2>Import the first issue</h2>
+<ol>
+<li>Click <strong>Import PDFs</strong> and select the PDFs.</li>
+<li>Draw a box around the sheet number on one page. Sheet Canvas reads the same place on every page.</li>
+<li>Check the numbers in the list, then click <strong>Use these numbers</strong>.</li>
+<li>Enter a title and a date for the issue, for example <em>Design Development</em>.</li>
+<li>Check the list of sheets, then click <strong>Import</strong>.</li>
+<li>Press <strong>Ctrl+S</strong>.</li>
+</ol>
+<video src="../videos/import.mp4" poster="../videos/import.jpg" muted playsinline controls preload="none" aria-label="How to import the first issue, screen recording"></video>
+<p><strong>The PDFs decide which sheets are in the project.</strong> If your model has 200 sheets and you import 50 PDFs, the project shows 50 sheets.</p>
+</article>
+<article id="work-with-more-than-one-revit-model">
+<h2>Work with more than one Revit model</h2>
+<p>One project can use several models, for example one for each building.</p>
+<ol>
+<li>Open the other model in Revit and click <strong>Open Sheet Canvas</strong>.</li>
+<li>In your project, click the model name in the bar at the bottom.</li>
+<li>Click <strong>Add to project</strong>.</li>
+</ol>
+<p>If a model was only renamed or moved, click <strong>Same model, renamed</strong> instead.</p>
+</article>
+<article id="look-after-the-project">
+<h2>Look after the project</h2>
+<ul>
+<li><strong>Save often:</strong> press <strong>Ctrl+S</strong>. Nothing is saved automatically. A ● on the tab means there are changes to save.</li>
+<li><strong>Move or back up:</strong> copy the whole folder, not only the .ashc file.</li>
+<li><strong>Share:</strong> put the folder on a network drive, and work in it one person at a time.</li>
+</ul>
+</article>
+<article id="what-next">
+<h2>What next?</h2>
+<ul>
+<li><a href="guide-manage-issue-sets.html">How to manage issue sets and track drawing history</a></li>
+<li><a href="guide-compare-two-drawing-sets.html">How to compare two drawing sets</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Previous and next guide"><a href="guide-get-to-know-sheet-canvas.html">← Get to know Sheet Canvas: views, layout and settings</a><a href="guide-manage-issue-sets.html">How to manage issue sets and track drawing history →</a></nav>
+</div>
+</div>
+<script src="guides.js" defer></script>
+</main>
+<footer><div class="wrap">
+  <img src="../assets/logo.png" alt="ArchiLoom">
+  <a href="./">Help</a>
+  <a href="https://github.com/huunhan2261/sheetcanvas/issues">Report a problem</a>
+  <a href="https://github.com/huunhan2261/sheetcanvas">GitHub</a>
+  <a href="https://buymeacoffee.com/huunhan2261">Buy me a coffee</a>
+</div></footer>
+<script src="search-index.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

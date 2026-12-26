@@ -153,7 +153,7 @@
     p += (goal - p) * (1 - Math.exp(-dt * 7)); if (Math.abs(goal - p) < .0002) p = goal;
     cxm += (mx - cxm) * Math.min(1, dt * 3); cym += (my - cym) * Math.min(1, dt * 3);
     if (sheets.tex && !born) born = t;
-    var open = still ? 1 : born ? step(0, 1.6, t - born) : 0;
+    var shown = still ? 1 : born ? step(0, .5, t - born) : 0;   // the sheets float in place from the start and only fade in once their picture is here
 
     // camera: how far away so that a box of w x h fits, leaving room for the caption
     var far = function (b, pad) { return Math.max(b[1] / (2 * FOV), b[0] / (2 * FOV * as)) * pad; };
@@ -168,17 +168,15 @@
     var px = 1 / (FOV * as), py = 1 / FOV;
 
     items.forEach(function (s, i) {
-      var g = step(.05 + s.late * .07, .19 + s.late * .07, p), h = step(.33 + s.late * .04, .44 + s.late * .04, p);
+      var g = step(.015 + s.late * .07, .17 + s.late * .07, p), h = step(.33 + s.late * .04, .44 + s.late * .04, p);
       // floating: an uneven ring that leaves the words free, turning slowly
       var a = s.a + (still ? 0 : t * .035), dist = home - s.z, hh = FOV * dist, ww = hh * as, r = 1.02 + s.r * .55;
       var fx = Math.cos(a) * ww * Math.max(.72, .78 * r) , fy = Math.sin(a) * hh * (as < .8 ? .92 : .86) * r;
       if (as < .8) { fx = Math.cos(a) * ww * 1.9; fy = (Math.sin(a) < 0 ? -1 : 1) * hh * (.8 + .3 * s.r); }   // phone: above and below the words, crossing over out of sight
-      var bob = still ? 0 : Math.sin(t * .5 * s.sp + s.ph), burst = 1 - open;
-      fx *= 1 - burst * .9; fy *= 1 - burst * .9;
-      var fz = s.z - burst * 14, w = 1 - g, k = i * 10;
+      var bob = still ? 0 : Math.sin(t * .5 * s.sp + s.ph), w = 1 - g, k = i * 10;
       var gx = mix(s.grid[0], s.grp[0], h), gy = mix(s.grid[1], s.grp[1], h), hop = Math.sin(Math.PI * h) * (.5 + s.late) + Math.sin(Math.PI * g) * (1 + s.late * 1.6);
-      data[k] = mix(fx, gx, g); data[k + 1] = mix(fy + bob * .12, gy, g); data[k + 2] = mix(fz, 0, g) + hop;
-      data[k + 3] = (s.rx + bob * .12) * w + Math.sin(Math.PI * h) * .35; data[k + 4] = (s.ry + (still ? 0 : Math.sin(t * .37 * s.sp + s.ph * 2) * .22) + burst * 3) * w; data[k + 5] = s.rz * w + Math.sin(Math.PI * h) * (s.late - .5) * .6;
+      data[k] = mix(fx, gx, g); data[k + 1] = mix(fy + bob * .12, gy, g); data[k + 2] = mix(s.z, 0, g) + hop;
+      data[k + 3] = (s.rx + bob * .12) * w + Math.sin(Math.PI * h) * .35; data[k + 4] = (s.ry + (still ? 0 : Math.sin(t * .37 * s.sp + s.ph * 2) * .22)) * w; data[k + 5] = s.rz * w + Math.sin(Math.PI * h) * (s.late - .5) * .6;
       data[k + 6] = i; data[k + 7] = w * (.55 + .35 * bob) + Math.sin(Math.PI * h) * .3; data[k + 8] = w * clamp(-.04 + -s.z * .125, 0, .84); data[k + 9] = s.ph + t * .8;
     });
 
@@ -199,7 +197,7 @@
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
     gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, inst); gl.bufferSubData(gl.ARRAY_BUFFER, 0, data); point(0);
     gl.useProgram(paper.p); gl.uniform4f(paper.u.uCam, cx, cy, cz, 0); gl.uniform2f(paper.u.uProj, px, py); gl.uniform1i(paper.u.uTex, 0);
-    gl.uniform4f(paper.u.uPart, 0, 0, 1, 1); gl.uniform1f(paper.u.uAtlas, 1); gl.uniform1f(paper.u.uAlpha, 1);
+    gl.uniform4f(paper.u.uPart, 0, 0, 1, 1); gl.uniform1f(paper.u.uAtlas, 1); gl.uniform1f(paper.u.uAlpha, shown);
     gl.bindTexture(gl.TEXTURE_2D, sheets.tex); gl.drawElementsInstanced(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0, N);
     if (dive > 0) {   // sharper pictures of A401 take over as the camera gets close
       gl.disable(gl.DEPTH_TEST); point(HERO); gl.uniform1f(paper.u.uAtlas, 0);

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#1B2621">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to manage issue sets and track drawing history | Sheet Canvas</title>
+<meta name="description" content="Which drawings did we send at Tender? When did A403 become A404? Sheet Canvas keeps every issue of your set in one project, so you can answer both in a few clicks.">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../"><img src="../assets/favicon.png" alt="">Sheet Canvas</a>
+    <a class="nav" href="../#features">Features</a>
+    <a class="nav" href="../#install">Install</a>
+    <a class="nav" href="./" aria-current="true">Help</a>
+    <a class="nav" href="https://huunhan2261.github.io/archiloom/">ArchiLoom</a>
+    <a class="btn" href="https://github.com/huunhan2261/sheetcanvas/releases/latest">Download</a>
+  </div>
+  <nav class="wrap menu" aria-label="Help topics">
+    <a href="guides.html" aria-current="page">Guides</a>
+    <a href="get-started.html">Get started</a>
+    <a href="canvas-and-views.html">Canvas</a>
+    <a href="markup-tools.html">Markup</a>
+    <a href="markups-list-and-pdf-comments.html">Comments</a>
+    <a href="compare-issues.html">Compare</a>
+    <a href="revision-clouds.html">Clouds</a>
+    <a href="sheet-data-and-revit.html">Revit</a>
+    <a href="pdf-pages-combine-and-export.html">PDF pages</a>
+    <a href="tabs-and-windows.html">Tabs</a>
+    <a href="ai-clients.html">AI</a>
+    <a href="preferences-and-shortcuts.html">Shortcuts</a>
+    <a href="fix-a-problem.html">Problems</a>
+  </nav>
+  <div class="wrap search" role="search">
+    <input id="q" type="search" placeholder="Search Help" aria-label="Search Help" autocomplete="off">
+    <div id="results" aria-live="polite" hidden></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+<div class="topic">
+<aside aria-label="In this guide"><strong>In this guide</strong>
+<ul>
+<li><a href="#how-issues-work">How issues work</a></li>
+<li><a href="#add-a-new-issue">Add a new issue</a></li>
+<li><a href="#forgot-a-sheet">Forgot a sheet?</a></li>
+<li><a href="#see-what-is-in-each-issue">See what is in each issue</a></li>
+<li><a href="#go-back-to-an-older-issue">Go back to an older issue</a></li>
+<li><a href="#see-the-history-of-one-drawing">See the history of one drawing</a></li>
+<li><a href="#make-a-drawing-list-for-excel">Make a drawing list for Excel</a></li>
+<li><a href="#change-or-delete-an-issue">Change or delete an issue</a></li>
+<li><a href="#what-next">What next?</a></li>
+</ul></aside>
+<div class="body">
+<p class="crumb"><a href="index.html">Help</a> / <a href="guides.html">Guides</a></p>
+<div class="top"><div><h1>How to manage issue sets and track drawing history</h1>
+<p>Which drawings did we send at Tender? When did A403 become A404? Sheet Canvas keeps every issue of your set in one project, so you can answer both in a few clicks.</p>
+<p>You need a project with at least one issue. See <a href="guide-what-is-a-project.html">What is a Sheet Canvas project, and when do you need one?</a></p></div><span class="thumb" style="view-transition-name:manage-issue-sets"><svg class="play" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="58" y="38" width="76" height="142" rx="4" fill="#223229" class="fade" style="--d:0s"/><text x="96" y="28" font-size="12" fill="#F1F6F3" text-anchor="middle" font-weight="600">Tender</text><rect x="142" y="38" width="76" height="142" rx="4" fill="#223229" class="fade" style="--d:0.45s"/><text x="180" y="28" font-size="12" fill="#F1F6F3" text-anchor="middle" font-weight="600">Permit</text><rect x="226" y="38" width="76" height="142" rx="4" fill="#223229" class="fade" style="--d:0.9s"/><text x="264" y="28" font-size="12" fill="#F1F6F3" text-anchor="middle" font-weight="600">Construction</text><text x="26" y="66" font-size="12.5" fill="#A9BDB2" >A101</text><text x="26" y="100" font-size="12.5" fill="#A9BDB2" >A403</text><text x="26" y="134" font-size="12.5" fill="#A9BDB2" >A405</text><text x="26" y="168" font-size="12.5" fill="#A9BDB2" >A501</text><path class="ink" style="--d:0.2s" pathLength="1" d="M96 62H264" fill="none" stroke="#5EA079" stroke-width="3" stroke-linecap="round"/><path class="ink" style="--d:0.35s" pathLength="1" d="M96 96H180H264" fill="none" stroke="#6EE7B7" stroke-width="3" stroke-linecap="round"/><path class="ink" style="--d:0.35s" pathLength="1" d="M96 130H180" fill="none" stroke="#5EA079" stroke-width="3" stroke-linecap="round"/><path class="ink" style="--d:0.8s" pathLength="1" d="M180 164H264" fill="none" stroke="#4C9BE8" stroke-width="3" stroke-linecap="round"/><circle class="pop" style="--d:0.2s" cx="96" cy="62" r="6" fill="#5EA079"/><circle class="pop" style="--d:0.6000000000000001s" cx="180" cy="62" r="6" fill="#5EA079"/><circle class="pop" style="--d:1s" cx="264" cy="62" r="6" fill="#5EA079"/><circle class="pop" style="--d:0.3s" cx="96" cy="96" r="6" fill="#6EE7B7"/><circle class="pop" style="--d:0.7s" cx="180" cy="96" r="6" fill="#6EE7B7"/><g class="pop" style="--d:1.2s"><rect x="242" y="85" width="44" height="22" rx="11" fill="#6EE7B7"/><text x="264" y="100.5" font-size="12.5" fill="#121A16" text-anchor="middle" font-weight="600">A404</text></g><circle class="pop" style="--d:0.4s" cx="96" cy="130" r="6" fill="#5EA079"/><circle class="pop" style="--d:0.7s" cx="180" cy="130" r="6" fill="#5EA079"/><path class="ink" style="--d:1.35s" pathLength="1" d="M257 123l14 14M271 123l-14 14" stroke="#F47C63" stroke-width="3.4" stroke-linecap="round"/><circle class="pop" style="--d:0.8s" cx="180" cy="164" r="6" fill="#4C9BE8"/><circle class="pop" style="--d:1.2s" cx="264" cy="164" r="6" fill="#4C9BE8"/></svg></span></div>
+<article id="how-issues-work">
+<h2>How issues work</h2>
+<p>An issue is the whole drawing set on one date, such as <em>Tender</em> or <em>For Construction</em>. Each issue has its own folder of PDFs.</p>
+<p class="note"><strong>Important:</strong> Always import the whole set, not only the sheets that changed. A sheet that is missing from the new issue is marked <strong>Removed</strong> and leaves the canvas. Older issues do not change.</p>
+</article>
+<article id="add-a-new-issue">
+<h2>Add a new issue</h2>
+<ol>
+<li>In Revit, export the whole set to PDF with the same export setup as before.</li>
+<li>In Revit, click <strong>Sheet Canvas &gt; Send to Canvas</strong>, so new and renumbered sheets are known.</li>
+<li>In Sheet Canvas, open the project. If the <strong>Revit</strong> button shows a number beside <strong>↓</strong>, click it and <strong>Review</strong> those changes first.</li>
+<li>Click <strong>Import PDFs</strong> and select the PDFs.</li>
+<li>Select <strong>New issue</strong>, then enter a title and date.</li>
+<li>Check the list. It also shows the sheets that will be removed.</li>
+<li>Click <strong>Import</strong>, then press <strong>Ctrl+S</strong>.</li>
+</ol>
+<p><strong>Use the real issue date.</strong> Issues are kept in date order. The current revision of each sheet is recorded only when the date is within 14 days of today.</p>
+</article>
+<article id="forgot-a-sheet">
+<h2>Forgot a sheet?</h2>
+<p>You do not need a new issue.</p>
+<ol>
+<li>Click <strong>Import PDFs</strong> and select only the missing PDFs.</li>
+<li>Select <strong>Add to an existing issue</strong> and pick the issue.</li>
+<li>If a sheet is already there, choose <strong>Replace</strong> or <strong>Keep</strong>.</li>
+<li>Click <strong>Import</strong>, then press <strong>Ctrl+S</strong>.</li>
+</ol>
+</article>
+<article id="see-what-is-in-each-issue">
+<h2>See what is in each issue</h2>
+<p>Click the issue name in the bar at the bottom.</p>
+<a class="pic" href="img/issues-list.webp"><img src="img/issues-list.webp" width="1600" height="900" alt="The Issues window: three issues on the left, and a table of sheets and issues on the right" loading="lazy"></a>
+<p>On the left are the issues, newest first, with the number of new, revised and removed sheets. The table on the right shows which sheet is in which issue. A red line means the sheet was removed.</p>
+</article>
+<article id="go-back-to-an-older-issue">
+<h2>Go back to an older issue</h2>
+<ol>
+<li>In the <strong>Issues</strong> window, click the issue.</li>
+<li>Click <strong>Show on canvas</strong>.</li>
+</ol>
+<p>The canvas now shows the set as it was on that date, with the markups made on that issue. To go back, click <strong>Latest issue</strong>.</p>
+</article>
+<article id="see-the-history-of-one-drawing">
+<h2>See the history of one drawing</h2>
+<p>In the <strong>Issues</strong> window, click <strong>By drawing number</strong>. Each row is one drawing, from the first issue to the last.</p>
+<a class="pic" href="img/issues-history.webp"><img src="img/issues-history.webp" width="1600" height="900" alt="The history of 16 drawings in three issues. The panel on the right shows that A404 was A403 at the first issue" loading="lazy"></a>
+<p>Click a drawing to see its full history on the right. In this example, A404 was A403 at Design Development and got its new number at Tender.</p>
+<div class="table"><table><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><strong>New</strong></td><td>The first issue with this drawing</td></tr><tr><td><strong>Revised</strong></td><td>The revision changed</td></tr><tr><td><strong>was A403</strong></td><td>The sheet has a new number. This is the old one</td></tr><tr><td><strong>Renamed</strong></td><td>The sheet name changed</td></tr><tr><td><strong>Same revision</strong></td><td>Issued again with the same revision</td></tr><tr><td><strong>Issued again</strong></td><td>The number or revision was not recorded in one of the issues</td></tr><tr><td><strong>Removed</strong></td><td>In the issue before, but not in this one</td></tr><tr><td><strong>Added back</strong></td><td>Removed earlier, and now in the set again</td></tr></tbody></table></div>
+<p><strong>Only have the old number?</strong> Type it in the search box. You find the drawing under the number it has today.</p>
+<p class="note"><strong>Note:</strong> <em>Same revision</em> does not mean the drawing is the same. Click <strong>Compare last two</strong> to check.</p>
+</article>
+<article id="make-a-drawing-list-for-excel">
+<h2>Make a drawing list for Excel</h2>
+<ol>
+<li>In <strong>By drawing number</strong>, filter the list, for example with <strong>Removed</strong>.</li>
+<li>Click <strong>Copy for Excel</strong>.</li>
+<li>Paste it into Excel.</li>
+</ol>
+</article>
+<article id="change-or-delete-an-issue">
+<h2>Change or delete an issue</h2>
+<p>Click an issue in the <strong>Issues</strong> window, then:</p>
+<ul>
+<li><strong>Edit:</strong> change the title or date.</li>
+<li><strong>Open folder:</strong> see its PDFs in Windows Explorer.</li>
+<li><strong>Delete:</strong> remove the issue.</li>
+</ul>
+<p class="note"><strong>Important:</strong> Delete also deletes the PDFs of that issue from the project folder. You cannot undo it.</p>
+</article>
+<article id="what-next">
+<h2>What next?</h2>
+<p>The history tells you which sheets changed. To see what changed on the drawing, read <a href="guide-compare-two-drawing-sets.html">How to compare two drawing sets</a>.</p>
+</article>
+<nav class="next" aria-label="Previous and next guide"><a href="guide-what-is-a-project.html">← What is a Sheet Canvas project, and when do you need one?</a><a href="guide-use-the-markup-tools.html">How to use the markup tools →</a></nav>
+</div>
+</div>
+<script src="guides.js" defer></script>
+</main>
+<footer><div class="wrap">
+  <img src="../assets/logo.png" alt="ArchiLoom">
+  <a href="./">Help</a>
+  <a href="https://github.com/huunhan2261/sheetcanvas/issues">Report a problem</a>
+  <a href="https://github.com/huunhan2261/sheetcanvas">GitHub</a>
+  <a href="https://buymeacoffee.com/huunhan2261">Buy me a coffee</a>
+</div></footer>
+<script src="search-index.js"></script>
+<script src="search.js"></script>
+</body>
+</html>
