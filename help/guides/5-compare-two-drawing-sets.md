@@ -56,6 +56,8 @@ Use the bar at the bottom of the canvas:
 
 The clouds and the result are kept with the project when you press **Ctrl+S**. To see an earlier compare again, press **D** and click its curve.
 
+![The Compares tab: one line for each package, and a curve for every compare you kept. 8 of 11 means 8 of the 11 compared drawings changed](compares-map.webp)
+
 ## Too many or too few changes?
 
 Go to **File > Preferences > Compare**.
