@@ -31,7 +31,8 @@
   // shortcuts: the same keys as in the app
   var KEYS = [
     ["M", "KeyM", "Mark up", "Clouds, arrows, hatches and notes, drawn like on paper.", "markup"],
-    ["D", "KeyD", "Compare issues", "Red was removed, green was added.", "compare"],
+    ["D", "KeyD", "Compare issues", "Red was removed, green was added.", "changes"],
+    ["H", "KeyH", "Thin lines", "Heavy lines hide the detail? Make them all one pixel.", "thin"],
     ["G", "KeyG", "Region compare", "Box one area and see it on every plan.", "region"],
     ["Q", "KeyQ", "Accept a comment", "Answer comments from other PDF apps with one key each.", "comments"],
     ["Ctrl F", "", "Find a word", "Search every sheet in the set at once.", "find"],
@@ -244,8 +245,8 @@
     }, "0px 0px -20% 0px"); }
 
   // two rows of clips that slide against each other
-  var WALL = [[["canvas", "Group and arrange", "canvas-and-views.html#group-filter-sort-and-colour"], ["picture", "Pictures with callouts", "markup-tools.html#add-a-picture"], ["insert", "Insert pages", "pdf-pages-combine-and-export.html#insert-delete-and-reorder-pages-quick-view"], ["find", "Search every sheet", "canvas-and-views.html#find-and-copy-text"]],
-    [["sheetdata", "Edit sheet data", "sheet-data-and-revit.html#edit-sheet-data"], ["status", "Answer comments", "markups-list-and-pdf-comments.html#set-a-status"], ["reopen", "Markups in the PDF", "pdf-pages-combine-and-export.html#save-markups-in-the-pdf-quick-view"], ["region", "Region compare", "canvas-and-views.html#check-sheets-one-by-one"], ["revclouds", "Revision clouds", "revision-clouds.html#send-a-cloud-to-revit"]]];
+  var WALL = [[["canvas", "Group and arrange", "canvas-and-views.html#group-filter-sort-and-colour"], ["picture", "Pictures with callouts", "markup-tools.html#add-a-picture"], ["insert", "Insert pages", "pdf-pages-combine-and-export.html#insert-delete-and-reorder-pages-quick-view"], ["find", "Search every sheet", "canvas-and-views.html#find-and-copy-text"], ["packages", "Packages and issue sets", "pdf-pages-combine-and-export.html#packages-and-releases"]],
+    [["types", "AI sorts the changes", "compare-issues.html#sort-the-changes-with-ai"], ["sheetdata", "Edit sheet data", "sheet-data-and-revit.html#edit-sheet-data"], ["status", "Answer comments", "markups-list-and-pdf-comments.html#set-a-status"], ["reopen", "Markups in the PDF", "pdf-pages-combine-and-export.html#save-markups-in-the-pdf-quick-view"], ["region", "Region compare", "canvas-and-views.html#check-sheets-one-by-one"], ["revclouds", "Revision clouds", "revision-clouds.html#send-a-cloud-to-revit"]]];
   var box = $("rows"), rows = WALL.map(function (r) {
     var row = document.createElement("div"); row.className = "row"; box.append(row);
     r.forEach(function (c) {

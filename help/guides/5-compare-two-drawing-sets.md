@@ -19,6 +19,7 @@ You need a project with both issues. See *How to manage issue sets and track dra
 4. Click **Draw** beside **Ignore areas**, drag a box around the dates in the title block, and click **Done**.
 5. Click **Compare**. When it is done, click **Open on the canvas**.
 
+!video[How to compare two issues and read the result](compare)
 
 **Do not skip step 4.** A new date or print time in the title block makes every sheet look changed. You draw the box once for each paper size, and the project remembers it.
 

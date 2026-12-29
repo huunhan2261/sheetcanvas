@@ -42,6 +42,8 @@ If you get your list of sheets, it works.
 
 Open a compare on the canvas and click **AI** on the compare bar. Paste the copied request into your AI app. Each change gets a type and a colour, such as Layout, Annotation or Text. See *Sort the changes with AI*.
 
+!video[How to sort the changes of a compare with an AI app](sort)
+
 **Organize**
 
 - *Group the sheets by discipline.*

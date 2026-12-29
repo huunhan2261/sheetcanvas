@@ -25,7 +25,7 @@ A project is a normal folder on your computer or network:
 
 Sheet Canvas copies the PDFs into the project. Your original files stay where they are and do not change.
 
-![A project with 15 sheets on the canvas. The bar at the bottom shows the Revit model, the project name and the issue](project-window.webp)
+![A project with 16 sheets on the canvas. The bar at the bottom shows the Revit model, the project name and the issue](project-window.webp)
 
 The bar at the bottom tells you where you are: the linked Revit model, the project name, and the issue on the canvas.
 
@@ -50,6 +50,7 @@ All the steps are in *Prepare the PDFs in Revit*. If you do not use Revit, you o
 
 **Without Revit:** go to **File > New project**.
 
+!video[How to create a project from Revit](project)
 
 ## Import the first issue
 
@@ -62,6 +63,7 @@ All the steps are in *Prepare the PDFs in Revit*. If you do not use Revit, you o
 7. Check the list of pages, then click **Import**.
 8. Press **Ctrl+S**.
 
+!video[How to import the first issue of a project](import)
 
 **What is a package?** A part of the project that you issue on its own, such as a level or a building. Each time you send its drawings, you add an issue set to it. See *How to manage issue sets and track drawing history*.
 

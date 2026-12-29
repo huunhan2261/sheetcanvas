@@ -10,7 +10,8 @@ const CLIPS = {
   'Prepare the PDFs in Revit': 'naming', 'Create a project': 'project', 'Import the first issue': 'import',
   'Group, filter, sort and colour': 'canvas', 'Find and copy text': 'find', 'Save styles in My Tools': 'markup',
   'Read comments from other PDF apps': 'comments', 'Read the result': 'compare', 'Send a cloud to Revit': 'clouds',
-  'Edit sheet data': 'data', 'Insert, delete and reorder pages (Quick view)': 'insert', 'What AI can do': 'ai'
+  'Edit sheet data': 'data', 'Insert, delete and reorder pages (Quick view)': 'insert', 'What AI can do': 'ai',
+  'Thin lines': 'thin', 'Sort the changes with AI': 'sort', 'Packages and releases': 'issues'
 };
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

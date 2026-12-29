@@ -192,6 +192,7 @@ A project is one folder. It holds the project file (.ashc) and a copy of the PDF
 **Toolbars**
 
 - **Move a toolbar:** drag it to the top or bottom of the canvas.
+- **Share the width:** when both toolbars are in one row, drag the line between them. Double-click the line to go back to automatic.
 - **Choose the buttons:** go to **File > Preferences > Toolbars**.
 
 **Window**
@@ -200,7 +201,7 @@ A project is one folder. It holds the project file (.ashc) and a copy of the PDF
 - **Light or dark:** gear > **Appearance**.
 - **Start over:** gear > **Reset layout**.
 
-**Lock layout** stops panels and toolbars from being moved by accident.
+**Lock layout** keeps panels and toolbars in place. It is on from the start: to move one, click the gear and turn **Lock layout** off first.
 
 ---
 

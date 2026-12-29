@@ -85,6 +85,7 @@ kbd { justify-self: start; display: inline-grid; place-items: center; min-width:
 /* compare */
 .compare { padding: var(--space) 0; overflow: clip; }
 .wipe { will-change: transform; --x: 62%; position: relative; margin-top: 48px; overflow: hidden; background: #fff; touch-action: pan-y; }
+.compare .after { margin: 32px auto 0; text-align: center; }
 .wipe img { width: 100%; height: auto; user-select: none; }
 .wipe .top { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--x)) 0 0); }
 .wipe .bar { position: absolute; top: 0; bottom: 0; left: var(--x); width: 4px; margin-left: -2px; background: var(--coral); }

@@ -53,6 +53,8 @@ Say *Level 10 part 1* went out on Monday and *part 2* a week later. To see them 
 
 The canvas shows the drawings of both. A drawing that is in both shows its newest PDF. This is for viewing only: files and dates do not change, and **Split into issue sets** undoes it.
 
+!video[How to add an issue set, combine two parts and see the history of each drawing](issues)
+
 ## Go back to an older issue
 
 1. In the **Issues** window, click the issue set.

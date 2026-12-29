@@ -13,7 +13,7 @@ You can mark up any PDF. You do not need a project or Revit.
 5. Press **Esc** when you finish typing.
 6. Press **M** again to stop.
 
-![Markups on a restroom sheet: a red cloud, a yellow comment, an orange arrow and a hatched area](markup-sheet.webp)
+![Markups on a restroom sheet: an orange cloud, a yellow comment, an orange arrow and a hatched area](markup-sheet.webp)
 
 ## Which tool for which job
 
