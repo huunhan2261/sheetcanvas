@@ -94,7 +94,7 @@
 <p><strong>To turn a Quick view into a project:</strong></p>
 <ol>
 <li>Go to <strong>File &gt; Save as project</strong>.</li>
-<li>Enter a title and date for the first issue.</li>
+<li>Name the package, then enter a title and date for its first issue set.</li>
 <li>Click <strong>Choose folder</strong>, pick where the project goes and give it a name.</li>
 </ol>
 <p>The PDFs are copied into the project. Your markups and layout come along.</p>
@@ -165,17 +165,17 @@
 <li>Click <strong>Use these numbers</strong>.</li>
 </ol>
 <p>You do this once. Later imports into the project use the same area.</p>
-<p><strong>2. Pick the drawing number</strong></p>
+<p><strong>2. Name the package and the issue set</strong></p>
+<p>Under <strong>Package</strong>, enter a name, such as <em>Level 10</em>. A package is a part of the project that you issue on its own. Then enter a <strong>Title</strong> for its first issue set, such as <em>For Review</em>, and a <strong>Date</strong>. Issue sets are kept in date order.</p>
+<p><strong>3. Pick the drawing number</strong></p>
 <p>In <strong>Drawing number</strong>, choose how Revit builds the number on the page:</p>
 <ul>
-<li><strong>Sheet Number:</strong> the page shows only the sheet number, such as A-101. The video shows this case.</li>
+<li><strong>Sheet Number:</strong> the page shows only the sheet number, such as A-101.</li>
 <li><strong>An export setup:</strong> the page shows a longer number. Pick the setup you exported the PDFs with.</li>
 </ul>
 <p>The list shows how many pages match each setup. All pages must match. If your setup is missing, save it in Revit, click <strong>Send to Canvas</strong>, then import again.</p>
-<p><strong>3. Name the issue</strong></p>
-<p>Enter a <strong>Title</strong>, such as <em>For Review</em>, and a <strong>Date</strong>. The issues are kept in date order.</p>
 <p><strong>4. Check the pages</strong></p>
-<div class="table"><table><thead><tr><th scope="col">Result</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>New sheet</td><td>First time in the project</td></tr><tr><td>New version</td><td>The sheet is in an older issue</td></tr><tr><td>Not identified</td><td>No sheet has this number. Choose the sheet in the list in the first column</td></tr><tr><td>Twice · skipped</td><td>Two pages have the same number. Only one is used</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">Result</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>New</td><td>The first time this drawing goes out</td></tr><tr><td>Reissued</td><td>It went out before</td></tr><tr><td>Renamed</td><td>It had another number or name when it was last issued</td></tr><tr><td>Not identified</td><td>No sheet has this number. Choose the sheet in the list in the first column</td></tr><tr><td>Twice · skipped</td><td>Two pages have the same number. Only one is used</td></tr></tbody></table></div>
 <p>Untick a page to leave it out. Then click <strong>Import</strong> and press <strong>Ctrl+S</strong>.</p>
 <p class="note"><strong>Tip:</strong> Use the real issue date. Sheet Canvas records the current revision of each sheet only when the issue date is within 14 days of today.</p>
 </div>

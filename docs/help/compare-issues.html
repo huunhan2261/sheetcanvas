@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#1B2621">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compare issues | Sheet Canvas Help</title>
-<meta name="description" content="Compare issues in Sheet Canvas: Compare two issues, Read the result, Ignore dates and title blocks, Compare two different sheets, Too many or too few changes.">
+<meta name="description" content="Compare issues in Sheet Canvas: Compare two issues, Read the result, Sort the changes with AI, See and clean up the kept compares, Ignore dates and title blocks, Compare two different sheets, Too many or too few changes.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="stylesheet" href="../help/help.css">
 </head>
@@ -46,6 +46,8 @@
 <ul>
 <li><a href="#compare-two-issues">Compare two issues</a></li>
 <li><a href="#read-the-result">Read the result</a></li>
+<li><a href="#sort-the-changes-with-ai">Sort the changes with AI</a></li>
+<li><a href="#see-and-clean-up-the-kept-compares">See and clean up the kept compares</a></li>
 <li><a href="#ignore-dates-and-title-blocks">Ignore dates and title blocks</a></li>
 <li><a href="#compare-two-different-sheets">Compare two different sheets</a></li>
 <li><a href="#too-many-or-too-few-changes">Too many or too few changes</a></li>
@@ -56,15 +58,19 @@
 
 <article id="compare-two-issues">
 <h2>Compare two issues</h2>
-<p>You need a project with at least two issues.</p>
+<p>You need a project with at least two issue sets.</p>
 <ol>
-<li>Press <strong>D</strong>.</li>
-<li>Pick the <strong>Older</strong> and <strong>Newer</strong> issue.</li>
+<li>Press <strong>D</strong>. The <strong>Issues</strong> window opens on <strong>Compares</strong>.</li>
+<li>On the right, pick the <strong>Older</strong> and the <strong>Newer</strong> one: a whole release or one issue set. Start with two of the same package.</li>
+<li>Check the numbers below: how many drawings are in both, only in the newer, and not issued in the newer.</li>
 <li>Pick the sheets: current, selected or all.</li>
 <li>Under <strong>Show the result as</strong>, tick <strong>Overlay</strong>, <strong>Revision clouds</strong> or both.</li>
 <li>Click <strong>Compare</strong>. Click <strong>Stop</strong> to end early and keep what is ready.</li>
+<li>Click <strong>Open on the canvas</strong> to see the result on the drawings.</li>
 </ol>
-<p>The canvas goes to the newer issue, so the clouds sit on its drawings.</p>
+<p><strong>Other way to pick the two:</strong> right-click an issue set, select <strong>Compare to</strong>, then click the second issue set. A green line joins them. When the compare is done, the line turns red, or grey if nothing changed.</p>
+<p>Did you compare these two before? Then you see the kept result. Click <strong>Other settings…</strong> to choose the sheets or ignore areas and compare again.</p>
+<p>The canvas goes to the newer one, so the clouds sit on its drawings.</p>
 <p>A sheet that was renumbered in Revit is still compared with its older PDF.</p>
 </article>
 <article id="read-the-result">
@@ -76,7 +82,7 @@
 <li><strong>Grey lines:</strong> in both issues.</li>
 <li><strong>Greyed-out sheet:</strong> no change.</li>
 </ul>
-<div class="table"><table><thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>Changed</td><td>The drawing is different</td></tr><tr><td>No change</td><td>The drawing is the same</td></tr><tr><td>New</td><td>Not in the older issue</td></tr><tr><td>Removed</td><td>Not in the newer issue</td></tr><tr><td>Size changed</td><td>The paper size is different, so it cannot be compared</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">Status</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>Changed</td><td>The drawing is different</td></tr><tr><td>No change</td><td>The drawing is the same</td></tr><tr><td>New</td><td>Not in the older issue</td></tr><tr><td>Not issued</td><td>Not in the newer issue. This is normal when only a part of the package went out</td></tr><tr><td>Size changed</td><td>The paper size is different, so it cannot be compared</td></tr></tbody></table></div>
 <p>On the compare bar:</p>
 <ul>
 <li>Switch between <strong>Overlay</strong>, <strong>Older</strong> and <strong>Newer</strong>.</li>
@@ -87,15 +93,52 @@
 <li>Click <strong>Clouds</strong> to hide these clouds and show them again. Nothing is deleted.</li>
 <li>Click <strong>To Revision clouds</strong> to move all of them to the Revision clouds panel. If there are none yet, they are made first. They stay selected, so you can set one revision and comment for all, then click <strong>Send</strong>.</li>
 </ul>
-<p>Press <strong>Esc</strong> to close. The clouds are kept, as markups or as revision clouds. The overlay is not saved, so run the compare again to see it.</p>
+<p>Press <strong>Esc</strong> to close. The clouds are kept, as markups or as revision clouds. In a project the result is kept too: press <strong>Ctrl+S</strong>, and open it later from <strong>Issues &gt; Compares</strong>.</p>
 </div>
 <video src="../videos/compare.mp4" poster="../videos/compare.jpg" muted playsinline controls preload="none" aria-label="Read the result, screen recording"></video></div>
+</article>
+<article id="sort-the-changes-with-ai">
+<h2>Sort the changes with AI</h2>
+<p>An AI client can look at every box and give it a type, so you see at once which changes matter. You need a connected AI client first: see <a href="../help/ai-clients.html#connect-an-ai-client">Connect an AI client</a>.</p>
+<ol>
+<li>Open a compare on the canvas and click <strong>AI</strong> on the compare bar.</li>
+<li>Click <strong>Sort all boxes without a type</strong>, or only those on the selected sheets. A request is copied.</li>
+<li>Paste it into your AI client and send it.</li>
+<li>The boxes take their colours while the AI works.</li>
+</ol>
+<div class="table"><table><thead><tr><th scope="col">Type</th><th scope="col">What belongs in it</th></tr></thead><tbody><tr><td>Layout</td><td>Walls, doors, equipment, furniture</td></tr><tr><td>Annotation</td><td>Tags, section marks, dimensions</td></tr><tr><td>Text</td><td>Notes, room names</td></tr><tr><td>Title block</td><td>Revision, dates, drawing title</td></tr><tr><td>No visible change</td><td>Nothing you would see</td></tr><tr><td>Unsure</td><td>You have to look</td></tr></tbody></table></div>
+<p>Under the compare bar, each type has its colour and number of boxes:</p>
+<ul>
+<li><strong>Click a name</strong> to select every box of that type. Then click <strong>Add clouds</strong>, or <strong>Ignore</strong>.</li>
+<li><strong>Click the eye</strong> to hide a type. Hidden boxes get no cloud.</li>
+<li><strong>Click one box</strong> to read the note the AI left.</li>
+</ul>
+<p><strong>To change a type:</strong> select one or more boxes, right-click and select <strong>Type</strong>. The AI does not change a type you set.</p>
+<p>The AI only proposes. It adds no clouds and saves nothing. Press <strong>Ctrl+S</strong> to keep the types with the result.</p>
+<p>If <strong>AI</strong> is dim, no client is connected. Click it, then <strong>Connect an AI client…</strong>.</p>
+</article>
+<article id="see-and-clean-up-the-kept-compares">
+<h2>See and clean up the kept compares</h2>
+<ol>
+<li>Press <strong>D</strong>, or click the issue name in the document bar and select <strong>Compares</strong>.</li>
+<li>Each package is a line in time. A circle is an issue set, a curve is a compare you ran.</li>
+<li>Click a curve to see its numbers and the sheets that changed the most, then <strong>Open on the canvas</strong>.</li>
+</ol>
+<p><strong>Right-click a curve</strong> for <strong>Open on the canvas</strong>, <strong>Compare again</strong>, <strong>Other settings…</strong> and <strong>Delete</strong>.</p>
+<ul>
+<li><strong>Curve above the line:</strong> a release and the one before it.</li>
+<li><strong>Curve below the line:</strong> any other two.</li>
+<li><strong>Dashed label:</strong> a PDF was replaced after the compare. Click <strong>Compare again</strong>.</li>
+<li><strong>In sequence only</strong> hides the curves below the line.</li>
+</ul>
+<p><strong>To zoom the timeline:</strong> hold <strong>Ctrl</strong> and turn the wheel, or use the slider. <strong>Fit all</strong> shows every issue set, <strong>Fit selected</strong> goes to the two you compare. Drag the empty part to move along.</p>
+<p><strong>To make the project file smaller:</strong> click <strong>Clean up results</strong>, click the curves to delete, or use <strong>Select out of date</strong> or <strong>Select not in sequence</strong>, then click <strong>Delete</strong>. The PDFs, issue sets and clouds stay. <strong>Ctrl+Z</strong> brings the results back.</p>
 </article>
 <article id="ignore-dates-and-title-blocks">
 <h2>Ignore dates and title blocks</h2>
 <p>A new date in the title block makes every sheet look changed. Tell Compare to skip that area.</p>
 <ol>
-<li>In the Compare window, click <strong>Draw</strong> under <strong>Ignore areas</strong>.</li>
+<li>Press <strong>D</strong> and pick the two issue sets, then click <strong>Draw</strong> under <strong>Ignore areas</strong>.</li>
 <li>Choose <strong>Every sheet this size</strong> or <strong>This sheet</strong>.</li>
 <li>Drag a box over the area.</li>
 <li>Click <strong>Done</strong>, then compare.</li>

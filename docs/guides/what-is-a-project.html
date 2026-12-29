@@ -42,7 +42,7 @@
 <article id="project-or-quick-view">
 <h2>Project or Quick view?</h2>
 <p>You can open any PDF in Sheet Canvas without a project. That is called Quick view, and it is often enough.</p>
-<div class="table"><table><thead><tr><th scope="col">You want to</th><th scope="col">Use</th></tr></thead><tbody><tr><td>Read a PDF or mark it up once</td><td>Quick view</td></tr><tr><td>Combine or reorder PDF pages</td><td>Quick view</td></tr><tr><td>Keep every issue of a drawing set</td><td>Project</td></tr><tr><td>See what changed between two issues of the whole set</td><td>Project</td></tr><tr><td>Send sheet data or revision clouds to Revit</td><td>Project</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">You want to</th><th scope="col">Use</th></tr></thead><tbody><tr><td>Read a PDF or mark it up once</td><td>Quick view</td></tr><tr><td>Combine or reorder PDF pages</td><td>Quick view</td></tr><tr><td>Keep every issue of a drawing set</td><td>Project</td></tr><tr><td>See what changed between two issues of a set</td><td>Project</td></tr><tr><td>Send sheet data or revision clouds to Revit</td><td>Project</td></tr></tbody></table></div>
 <p><strong>Not sure?</strong> Start with Quick view. You can turn it into a project later with <strong>File &gt; Save as project</strong>. Your markups and layout come along.</p>
 </article>
 <article id="what-is-in-a-project">
@@ -72,7 +72,6 @@
 </article>
 <article id="create-the-project">
 <h2>Create the project</h2>
-<div class="pair"><div>
 <p><strong>With Revit:</strong></p>
 <ol>
 <li>In Revit, open the model and click <strong>ArchiLoom &gt; PDF &gt; Open Sheet Canvas</strong>.</li>
@@ -80,22 +79,20 @@
 <li>Pick where the project goes and give it a name.</li>
 </ol>
 <p><strong>Without Revit:</strong> go to <strong>File &gt; New project</strong>.</p>
-</div>
-<video src="../videos/project.mp4" poster="../videos/project.jpg" muted playsinline controls preload="none" aria-label="How to create a project, screen recording"></video></div>
 </article>
 <article id="import-the-first-issue">
 <h2>Import the first issue</h2>
-<div class="pair"><div>
 <ol>
 <li>Click <strong>Import PDFs</strong> and select the PDFs.</li>
 <li>Draw a box around the sheet number on one page. Sheet Canvas reads the same place on every page.</li>
 <li>Check the numbers in the list, then click <strong>Use these numbers</strong>.</li>
-<li>Enter a title and a date for the issue, for example <em>Design Development</em>.</li>
-<li>Check the list of sheets, then click <strong>Import</strong>.</li>
+<li>Under <strong>Package</strong>, enter a name, such as <em>Level 10</em>. A small project can have just one package.</li>
+<li>Enter a <strong>Title</strong> and a <strong>Date</strong> for its first issue set, for example <em>Design Development</em>.</li>
+<li>In <strong>Drawing number</strong>, choose <strong>Sheet Number</strong>, or the export setup you used for the PDFs.</li>
+<li>Check the list of pages, then click <strong>Import</strong>.</li>
 <li>Press <strong>Ctrl+S</strong>.</li>
 </ol>
-</div>
-<video src="../videos/import.mp4" poster="../videos/import.jpg" muted playsinline controls preload="none" aria-label="How to import the first issue, screen recording"></video></div>
+<p><strong>What is a package?</strong> A part of the project that you issue on its own, such as a level or a building. Each time you send its drawings, you add an issue set to it. See <a href="../guides/manage-issue-sets.html">How to manage issue sets and track drawing history</a>.</p>
 <p><strong>The PDFs decide which sheets are in the project.</strong> If your model has 200 sheets and you import 50 PDFs, the project shows 50 sheets.</p>
 </article>
 <article id="work-with-more-than-one-revit-model">

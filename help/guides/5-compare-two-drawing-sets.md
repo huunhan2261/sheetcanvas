@@ -6,7 +6,7 @@ A new set arrives. Which sheets changed, and where? Sheet Canvas compares every 
 
 | You have | Go to |
 |---|---|
-| Two issues of a whole drawing set | *Compare two issues of a set* |
+| Two issues of a drawing set | *Compare two issues of a set* |
 | Two versions of one drawing | *Compare two PDFs without a project* |
 
 ## Compare two issues of a set
@@ -14,12 +14,11 @@ A new set arrives. Which sheets changed, and where? Sheet Canvas compares every 
 You need a project with both issues. See *How to manage issue sets and track drawing history*.
 
 1. Press **D**, or click **Compare** on the tool bar.
-2. Pick the **Older** and the **Newer** issue.
+2. On the right, pick the **Older** and the **Newer** issue, of the same package.
 3. Select **All sheets**.
 4. Click **Draw** beside **Ignore areas**, drag a box around the dates in the title block, and click **Done**.
-5. Click **Compare**.
+5. Click **Compare**. When it is done, click **Open on the canvas**.
 
-!video[How to compare two issues of a drawing set](compare)
 
 **Do not skip step 4.** A new date or print time in the title block makes every sheet look changed. You draw the box once for each paper size, and the project remembers it.
 
@@ -54,7 +53,7 @@ Use the bar at the bottom of the canvas:
 - **For your own review:** click **Add clouds**. You get a cloud around each change, as a normal markup.
 - **For Revit:** click **To Revision clouds**. The clouds go to the Revision clouds panel, ready to send.
 
-The clouds are kept when you close Compare. The colours are not, but you can run it again at any time.
+The clouds and the result are kept with the project when you press **Ctrl+S**. To see an earlier compare again, press **D** and click its curve.
 
 ## Too many or too few changes?
 

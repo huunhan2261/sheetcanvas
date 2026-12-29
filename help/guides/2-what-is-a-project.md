@@ -11,7 +11,7 @@ You can open any PDF in Sheet Canvas without a project. That is called Quick vie
 | Read a PDF or mark it up once | Quick view |
 | Combine or reorder PDF pages | Quick view |
 | Keep every issue of a drawing set | Project |
-| See what changed between two issues of the whole set | Project |
+| See what changed between two issues of a set | Project |
 | Send sheet data or revision clouds to Revit | Project |
 
 **Not sure?** Start with Quick view. You can turn it into a project later with **File > Save as project**. Your markups and layout come along.
@@ -50,18 +50,20 @@ All the steps are in *Prepare the PDFs in Revit*. If you do not use Revit, you o
 
 **Without Revit:** go to **File > New project**.
 
-!video[How to create a project](project)
 
 ## Import the first issue
 
 1. Click **Import PDFs** and select the PDFs.
 2. Draw a box around the sheet number on one page. Sheet Canvas reads the same place on every page.
 3. Check the numbers in the list, then click **Use these numbers**.
-4. Enter a title and a date for the issue, for example *Design Development*.
-5. Check the list of sheets, then click **Import**.
-6. Press **Ctrl+S**.
+4. Under **Package**, enter a name, such as *Level 10*. A small project can have just one package.
+5. Enter a **Title** and a **Date** for its first issue set, for example *Design Development*.
+6. In **Drawing number**, choose **Sheet Number**, or the export setup you used for the PDFs.
+7. Check the list of pages, then click **Import**.
+8. Press **Ctrl+S**.
 
-!video[How to import the first issue](import)
+
+**What is a package?** A part of the project that you issue on its own, such as a level or a building. Each time you send its drawings, you add an issue set to it. See *How to manage issue sets and track drawing history*.
 
 **The PDFs decide which sheets are in the project.** If your model has 200 sheets and you import 50 PDFs, the project shows 50 sheets.
 

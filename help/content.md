@@ -50,7 +50,7 @@ To come back from a project, go to **File > Home**.
 **To turn a Quick view into a project:**
 
 1. Go to **File > Save as project**.
-2. Enter a title and date for the first issue.
+2. Name the package, then enter a title and date for its first issue set.
 3. Click **Choose folder**, pick where the project goes and give it a name.
 
 The PDFs are copied into the project. Your markups and layout come along.
@@ -125,25 +125,26 @@ The window **Sheet number area** opens by itself. Until you pick an area, **Impo
 
 You do this once. Later imports into the project use the same area.
 
-**2. Pick the drawing number**
+**2. Name the package and the issue set**
+
+Under **Package**, enter a name, such as *Level 10*. A package is a part of the project that you issue on its own. Then enter a **Title** for its first issue set, such as *For Review*, and a **Date**. Issue sets are kept in date order.
+
+**3. Pick the drawing number**
 
 In **Drawing number**, choose how Revit builds the number on the page:
 
-- **Sheet Number:** the page shows only the sheet number, such as A-101. The video shows this case.
+- **Sheet Number:** the page shows only the sheet number, such as A-101.
 - **An export setup:** the page shows a longer number. Pick the setup you exported the PDFs with.
 
 The list shows how many pages match each setup. All pages must match. If your setup is missing, save it in Revit, click **Send to Canvas**, then import again.
-
-**3. Name the issue**
-
-Enter a **Title**, such as *For Review*, and a **Date**. The issues are kept in date order.
 
 **4. Check the pages**
 
 | Result | Meaning |
 |---|---|
-| New sheet | First time in the project |
-| New version | The sheet is in an older issue |
+| New | The first time this drawing goes out |
+| Reissued | It went out before |
+| Renamed | It had another number or name when it was last issued |
 | Not identified | No sheet has this number. Choose the sheet in the list in the first column |
 | Twice · skipped | Two pages have the same number. Only one is used |
 
@@ -353,7 +354,7 @@ Use the **Filter**, **Sort**, **Group** and **Colour** buttons beside the view t
 2. Pick what to use, for example **Sheet number prefix**.
 3. Click **Save view** to keep the change, or **Cancel** to go back.
 
-**Filter:** a rule can be **contains**, **does not contain**, **equals**, **does not equal**, **is empty** or **is not empty**. A sheet must match every rule. Every filter box has the first four too: click the small arrow in the box, or type `!text`, `=text` or `!=text`.
+**Filter:** a rule can be **contains**, **does not contain**, **equals**, **does not equal**, **is empty** or **is not empty**. A sheet must match every rule. Every filter box has the first four too: click the small arrow in the box, or type `!text`, `=text` or `!=text`. To look for several things at once, put `;` between them: `A-101; A-205; stair`.
 
 **Group:** you can group by:
 
@@ -392,6 +393,14 @@ Review marks are never sent to Revit.
 3. Use the bar to set the columns, rows and gap, or to draw a **New box**.
 
 Press **Esc** to stop.
+
+## Thin lines
+
+Press **H**, or click **Thin lines** on the toolbar, to draw every line of the PDFs 1 pixel wide at any zoom. Press **H** again to bring the line weights back.
+
+Only the picture on the canvas changes. Files you save or export keep their line weights. Markups, PDF comments and Compare are not affected.
+
+**Note:** Scans, and lines drawn as filled shapes, stay as they are.
 
 ## Find and copy text
 
@@ -598,15 +607,21 @@ To bring everything back, click **Show all** above the list.
 
 ## Compare two issues
 
-You need a project with at least two issues.
+You need a project with at least two issue sets.
 
-1. Press **D**.
-2. Pick the **Older** and **Newer** issue.
-3. Pick the sheets: current, selected or all.
-4. Under **Show the result as**, tick **Overlay**, **Revision clouds** or both.
-5. Click **Compare**. Click **Stop** to end early and keep what is ready.
+1. Press **D**. The **Issues** window opens on **Compares**.
+2. On the right, pick the **Older** and the **Newer** one: a whole release or one issue set. Start with two of the same package.
+3. Check the numbers below: how many drawings are in both, only in the newer, and not issued in the newer.
+4. Pick the sheets: current, selected or all.
+5. Under **Show the result as**, tick **Overlay**, **Revision clouds** or both.
+6. Click **Compare**. Click **Stop** to end early and keep what is ready.
+7. Click **Open on the canvas** to see the result on the drawings.
 
-The canvas goes to the newer issue, so the clouds sit on its drawings.
+**Other way to pick the two:** right-click an issue set, select **Compare to**, then click the second issue set. A green line joins them. When the compare is done, the line turns red, or grey if nothing changed.
+
+Did you compare these two before? Then you see the kept result. Click **Other settings…** to choose the sheets or ignore areas and compare again.
+
+The canvas goes to the newer one, so the clouds sit on its drawings.
 
 A sheet that was renumbered in Revit is still compared with its older PDF.
 
@@ -622,7 +637,7 @@ A sheet that was renumbered in Revit is still compared with its older PDF.
 | Changed | The drawing is different |
 | No change | The drawing is the same |
 | New | Not in the older issue |
-| Removed | Not in the newer issue |
+| Not issued | Not in the newer issue. This is normal when only a part of the package went out |
 | Size changed | The paper size is different, so it cannot be compared |
 
 On the compare bar:
@@ -635,13 +650,60 @@ On the compare bar:
 - Click **Clouds** to hide these clouds and show them again. Nothing is deleted.
 - Click **To Revision clouds** to move all of them to the Revision clouds panel. If there are none yet, they are made first. They stay selected, so you can set one revision and comment for all, then click **Send**.
 
-Press **Esc** to close. The clouds are kept, as markups or as revision clouds. The overlay is not saved, so run the compare again to see it.
+Press **Esc** to close. The clouds are kept, as markups or as revision clouds. In a project the result is kept too: press **Ctrl+S**, and open it later from **Issues > Compares**.
+
+## Sort the changes with AI
+
+An AI client can look at every box and give it a type, so you see at once which changes matter. You need a connected AI client first: see *Connect an AI client*.
+
+1. Open a compare on the canvas and click **AI** on the compare bar.
+2. Click **Sort all boxes without a type**, or only those on the selected sheets. A request is copied.
+3. Paste it into your AI client and send it.
+4. The boxes take their colours while the AI works.
+
+| Type | What belongs in it |
+|---|---|
+| Layout | Walls, doors, equipment, furniture |
+| Annotation | Tags, section marks, dimensions |
+| Text | Notes, room names |
+| Title block | Revision, dates, drawing title |
+| No visible change | Nothing you would see |
+| Unsure | You have to look |
+
+Under the compare bar, each type has its colour and number of boxes:
+
+- **Click a name** to select every box of that type. Then click **Add clouds**, or **Ignore**.
+- **Click the eye** to hide a type. Hidden boxes get no cloud.
+- **Click one box** to read the note the AI left.
+
+**To change a type:** select one or more boxes, right-click and select **Type**. The AI does not change a type you set.
+
+The AI only proposes. It adds no clouds and saves nothing. Press **Ctrl+S** to keep the types with the result.
+
+If **AI** is dim, no client is connected. Click it, then **Connect an AI client…**.
+
+## See and clean up the kept compares
+
+1. Press **D**, or click the issue name in the document bar and select **Compares**.
+2. Each package is a line in time. A circle is an issue set, a curve is a compare you ran.
+3. Click a curve to see its numbers and the sheets that changed the most, then **Open on the canvas**.
+
+**Right-click a curve** for **Open on the canvas**, **Compare again**, **Other settings…** and **Delete**.
+
+- **Curve above the line:** a release and the one before it.
+- **Curve below the line:** any other two.
+- **Dashed label:** a PDF was replaced after the compare. Click **Compare again**.
+- **In sequence only** hides the curves below the line.
+
+**To zoom the timeline:** hold **Ctrl** and turn the wheel, or use the slider. **Fit all** shows every issue set, **Fit selected** goes to the two you compare. Drag the empty part to move along.
+
+**To make the project file smaller:** click **Clean up results**, click the curves to delete, or use **Select out of date** or **Select not in sequence**, then click **Delete**. The PDFs, issue sets and clouds stay. **Ctrl+Z** brings the results back.
 
 ## Ignore dates and title blocks
 
 A new date in the title block makes every sheet look changed. Tell Compare to skip that area.
 
-1. In the Compare window, click **Draw** under **Ignore areas**.
+1. Press **D** and pick the two issue sets, then click **Draw** under **Ignore areas**.
 2. Choose **Every sheet this size** or **This sheet**.
 3. Drag a box over the area.
 4. Click **Done**, then compare.
@@ -896,9 +958,9 @@ If many sheets are not linked, the number area or the drawing number is wrong. S
 
 ## Which Revit sheets are in the project
 
-A model often has more sheets than your drawing set. The PDFs decide: the project has the sheets of the issue on the canvas. Import a new issue or show another one, and the list, the tables and Review follow.
+A model often has more sheets than your drawing set. The PDFs decide: the project has the sheets of the release on the canvas. Import a new issue set or show another release, and the list, the tables and Review follow.
 
-A sheet that is not in the issue stays in the list only while its changed values are not in Revit yet.
+A sheet that is not in the release stays in the list only while its changed values are not in Revit yet.
 
 ## Choose which parameters to show
 
@@ -979,31 +1041,61 @@ Your own properties are never sent to Revit.
 
 # 8. PDF pages, combine and export
 
+## Packages and releases
+
+- **Package:** a part of the project that is issued on its own, such as *Level 10* or *Core and stairs*.
+- **Issue set:** the PDFs that went out on one date. Every issue set is in a package.
+- **Release:** what the canvas shows. It is one issue set, or several that you combined.
+
+Click the issue name in the document bar to see them: a line for each package, its issue sets by date.
+
+**To zoom the timeline:** hold **Ctrl** and turn the wheel, or use the slider. **Fit all** shows every issue set, **Fit selected** goes to the ones you selected. Drag the empty part to move along.
+
+**To combine issue sets:** did a package go out in two parts, such as *Level 10 part 1* and *part 2*? Click one, **Ctrl+click** the other, then click **Combine into one release**. The canvas then shows all their drawings together. A drawing that is in both shows its newest PDF.
+
+- Combining is for viewing only. The files, dates and titles do not change.
+- Click **Split into issue sets** to undo it at any time.
+- Only issue sets of the same package can be combined.
+
+**To add a package:** click **New package** and type a name. You do not need PDFs yet: import them later with **Import here**.
+
+- **Revit models:** tick the models the drawings of this package come from. With one model in the project there is nothing to choose. When two models have the same sheet number, Import takes the sheet of the ticked model.
+- **To change the name or the models:** click the package name.
+- **To delete a package:** move its issue sets out first, then click **Delete**.
+
+**To move an issue set to another package:** drag it to that package, or drop it on **New package**. You can also right-click it, or select it and click **Move to**. Combined issue sets move together, and so do the ones you selected with **Ctrl+click**.
+
+**Note:** A project made with an older version has one package with the name of the project. Move its issue sets to other packages if you need them.
+
 ## Add a new issue
 
-1. In Revit, export the whole drawing set to PDF with the same export setup as before.
+1. In Revit, export the drawings to PDF with the same export setup as before.
 2. Click **Send to Canvas** in Revit, so new and renumbered sheets are known.
 3. In Sheet Canvas, open the project. If the Revit button shows **↓**, click **Review** first.
-4. Click **Import PDFs** and select the PDFs.
-5. Check that **Drawing number** matches all the pages. The area for the number is remembered.
-6. Select **New issue**, then enter a title and date.
+4. Click the issue name in the document bar. On the package, click **Import here** and select the PDFs.
+5. Select **New issue set**, then enter a title and date.
+6. Check that **Drawing number** matches all the pages. The area for the number is remembered.
 7. Check each sheet in the list. Wrong sheet? Click it and choose the right one.
 8. Click **Import**, then press **Ctrl+S**.
 
+**For another part of the project:** in **Issues**, click **Import PDFs > New package** and name it, or add the package first and click its **Import here**.
+
+You can also click **Import PDFs** in the document bar, or drop the PDFs on the canvas, and pick the package in the window.
+
 If Revit has new sheet numbers that you have not reviewed yet, the window says so. Click **Review first**: the same PDFs are matched again after the review.
 
-Older issues stay as they are. **Each issue is the whole drawing set:** a sheet of the previous issue that is not in the new one becomes **Removed** and leaves the canvas. The window lists these sheets before you import.
+Older issue sets stay as they are. You do not have to issue the whole package again: the window shows which drawings of the package are in this import, and the others show as **Not issued**. Nothing is removed.
 
 ## Add or replace sheets in an issue
 
 Use this when you forgot some sheets, or exported them again.
 
 1. Click **Import PDFs** and select only those PDFs.
-2. Select **Add to an existing issue** and pick the issue.
-3. If a sheet is already in the issue, choose **Replace** to use the new PDF or **Keep** to leave the old one. **Replace all** and **Keep all** do it for the whole list.
+2. Pick the package, then the issue set under **Replace PDFs in an existing set**.
+3. If a sheet is already in the set, choose **Replace** to use the new PDF or **Keep** to leave the old one. **Replace all** and **Keep all** do it for the whole list.
 4. Click **Import**, then press **Ctrl+S**.
 
-The other sheets of the issue do not change.
+The other drawings of the set do not change. You can also start in **Issues**: click the set, then **Replace PDFs**.
 
 ## Read the sheet numbers from an area
 
@@ -1048,45 +1140,42 @@ The sheet list, the labels on the canvas, the **Drawing name** column of a table
 
 ## See the history of each drawing
 
-See what every issue did to a drawing number, also after Revit renumbers the sheet.
+See when each drawing went out, also after Revit renumbers the sheet.
 
 1. Click the issue name in the document bar.
-2. Select **By drawing number**.
+2. Select **By drawing number**. Each column is an issue set, grouped by package. A line marked **Combined** joins the sets of one release.
 3. Click a drawing to see its history on the right.
 
-- **New:** the first issue with this drawing.
-- **Revised:** the revision changed.
-- **was A-103:** the sheet was renumbered. A-103 is its old number.
-- **Renamed:** the sheet name changed.
-- **Same revision:** issued again, the revision did not change. The PDF can still be different.
-- **Issued again:** the number or revision of one of the issues was not recorded.
-- **Removed:** the drawing was in the issue before, but not in this one.
-- **Added back:** the drawing was removed earlier and is in this issue again.
+- **New:** the first time this drawing goes out, in any package.
+- **Reissued:** it went out before. The revision under the dot shows if it changed.
+- **Renamed:** the number or name changed. The old number is under the new one.
+- **Not issued:** the package had this drawing before, and this release does not have it.
+- **Deleted:** the sheet is no longer in the Revit model.
 
-Type an old number in the search box to find the drawing it belongs to now. **Compare last two** compares the two newest PDFs of the drawing. **Copy for Excel** copies the drawings in the list.
+**To find drawings:** pick a **Package** or an **Issue set**, click a status, or type in the search box. Put `;` between several numbers or names. An old number finds the drawing it belongs to now.
+
+**Compare last two** compares the two newest PDFs of the drawing. **Copy for Excel** copies the drawings in the list.
 
 Drag the bottom right corner to resize the window, or use the button next to **Close**.
 
-**Note:** Numbers, names and revisions are recorded at each import. Issues imported with an older version of Sheet Canvas show **Issued again**.
+**Note:** Numbers, names and revisions are recorded at each import. Issue sets imported with an older version of Sheet Canvas show no revision.
 
 ## Show an older issue
 
 1. Click the issue name in the document bar.
-2. Click an issue, then **Show on canvas**.
+2. Click an issue set, then **Show on the canvas**. For a combined release you can show all of it, or only one of its sets.
 
-To go back, click **Latest issue**.
-
-The table on the right shows which sheet has a PDF in which issue.
+The canvas stays on it until you show another one. To go back to the newest, click **Follow the latest**.
 
 ## Edit or delete an issue
 
 1. Click the issue name in the document bar.
-2. Click an issue, then:
-   - **Edit** to change its title or date. Issues are kept in date order, so a new date can move it.
-   - **Open folder** to see its PDFs in Windows Explorer.
+2. Click an issue set, then:
+   - **Edit** to change its title or date. Issue sets are kept in date order, so a new date can move it.
+   - **Folder** to see its PDFs in Windows Explorer.
    - **Delete** to remove it.
 
-**Important:** Deleting an issue deletes its PDFs from the project folder and cannot be undone.
+**Important:** Deleting an issue set deletes its PDFs from the project folder and its compare results. This cannot be undone.
 
 If you delete PDFs from an issue folder in Windows Explorer, the canvas follows: the sheets leave that issue. **Issues** shows how many PDFs are gone. Put the PDFs back and the sheets return with their markups.
 
@@ -1220,6 +1309,7 @@ Open your project or PDFs in Sheet Canvas first. Then ask, for example:
 - *Which sheets mention fire-rated glass?*
 - *Add a note where the door tag is missing.*
 - *Group the sheets by discipline.*
+- *Sort the changes of the open compare by type.*
 
 AI can read the sheets, comments and sheet data. It can add markups and Draft revision clouds, and change values on the canvas.
 
@@ -1278,6 +1368,7 @@ If another command uses that key, it loses it. Click **Reset all shortcuts** to 
 | Print size, 100% | **0** |
 | Lock or unlock the canvas | **L** |
 | Snap on or off | **S** |
+| Thin lines on or off | **H** |
 | Quarter review | **Q** |
 | Region compare | **G** |
 | Review: OK | **1** |

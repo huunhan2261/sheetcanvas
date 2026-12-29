@@ -38,6 +38,10 @@ If you get your list of sheets, it works.
 - *What changed on A102 between the last two issues?*
 - *Which sheets are new since Tender?*
 
+**Sort the changes of a compare**
+
+Open a compare on the canvas and click **AI** on the compare bar. Paste the copied request into your AI app. Each change gets a type and a colour, such as Layout, Annotation or Text. See *Sort the changes with AI*.
+
 **Organize**
 
 - *Group the sheets by discipline.*
