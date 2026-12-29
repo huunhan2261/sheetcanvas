@@ -452,7 +452,7 @@ Only the picture on the canvas changes. Files you save or export keep their line
 - **Remove the last corner:** press **Backspace**.
 - **Turn off lining up:** hold **Alt**.
 
-**Tip:** Click the middle mouse button on the canvas to pick a tool at the cursor.
+**Tip:** Click the middle mouse button on the canvas. The tools open in a ring at the cursor. Move towards one and click: you do not have to hit its button.
 
 **Note:** In a project, markups belong to one issue. A new issue starts clean.
 
@@ -467,6 +467,24 @@ Pick **Select and move (V)** first.
 - **Copy to another sheet:** **Ctrl+C**, point at the other sheet, **Ctrl+V**.
 - **Change the order:** right-click and select **Bring to front** or **Send to back**.
 - **Delete:** **Delete**.
+
+## Straighten a hand-drawn shape
+
+1. Press **P** and draw the shape. End near the start: the shape closes by itself and takes a fill.
+2. Press **V** and click the shape.
+3. In the Markup panel, drag **Straighten** until the sides are straight.
+
+Under **Angles**, choose what happens to the corners:
+
+- **As drawn:** the angles stay.
+- **Square corners, keeping the tilt:** for a shape that follows a turned building.
+- **Square corners, level and upright:** for everything else.
+
+Set **Straighten** back to 0 to get your own line back.
+
+It also works on lines, regions and clouds. A piece you add or cut later is straightened too.
+
+**Note:** Use the lowest value that gives straight sides. A higher one can move a corner or tilt a short side.
 
 ## Add to or cut from a shape
 
@@ -489,8 +507,8 @@ In the Markup panel you can set:
 
 - the font, size, colour and alignment
 - bold, italic and underline (**Ctrl+B**, **Ctrl+I**, **Ctrl+U**)
-- a border under **Text frame**, such as a box or a speech bubble
-- the shape of the leader and its arrowhead
+- a border under **Text frame**: a box, rounded box, cloud, ellipse, underline or speech bubble
+- the leader: straight, curved, brush, swoosh or block arrow, and its arrowhead
 
 **Opacity** changes only the background of a text, so the words stay easy to read.
 
@@ -505,6 +523,7 @@ Drag a corner to resize it. Hold **Shift** to change its proportions.
 1. Select the picture.
 2. Click **Callout** in the Markup panel.
 3. Drag a box on the spot. A line joins the two.
+4. To change the look, set **Callout frame**, **Connector** (a line or a magnifier cone), **Callout line** and the line end.
 
 To change the picture but keep its place, click **Replace** and pick a file. To use a copied picture, right-click instead.
 
@@ -520,6 +539,7 @@ To change the picture but keep its place, click **Replace** and pick a file. To 
 | Cloud arc size | Small or large bumps on a cloud |
 | Corner radius | Rounds the corners |
 | Sloppiness | From exact lines to hand drawn |
+| Straighten, Angles | Straight sides and square corners for a shape drawn by hand |
 | Close shape | Joins the two ends of a pen stroke |
 | Arrow body | A line, a bold arrow or one that fades |
 

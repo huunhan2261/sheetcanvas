@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#1B2621">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Markup tools | Sheet Canvas Help</title>
-<meta name="description" content="Markup tools in Sheet Canvas: Draw a markup, Edit markups, Add to or cut from a shape, Text and leaders, Add a picture, Change the style, Save styles in My Tools.">
+<meta name="description" content="Markup tools in Sheet Canvas: Draw a markup, Edit markups, Straighten a hand-drawn shape, Add to or cut from a shape, Text and leaders, Add a picture, Change the style, Save styles in My Tools.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="stylesheet" href="../help/help.css">
 </head>
@@ -46,6 +46,7 @@
 <ul>
 <li><a href="#draw-a-markup">Draw a markup</a></li>
 <li><a href="#edit-markups">Edit markups</a></li>
+<li><a href="#straighten-a-hand-drawn-shape">Straighten a hand-drawn shape</a></li>
 <li><a href="#add-to-or-cut-from-a-shape">Add to or cut from a shape</a></li>
 <li><a href="#text-and-leaders">Text and leaders</a></li>
 <li><a href="#add-a-picture">Add a picture</a></li>
@@ -72,7 +73,7 @@
 <li><strong>Remove the last corner:</strong> press <strong>Backspace</strong>.</li>
 <li><strong>Turn off lining up:</strong> hold <strong>Alt</strong>.</li>
 </ul>
-<p class="note"><strong>Tip:</strong> Click the middle mouse button on the canvas to pick a tool at the cursor.</p>
+<p class="note"><strong>Tip:</strong> Click the middle mouse button on the canvas. The tools open in a ring at the cursor. Move towards one and click: you do not have to hit its button.</p>
 <p class="note"><strong>Note:</strong> In a project, markups belong to one issue. A new issue starts clean.</p>
 </article>
 <article id="edit-markups">
@@ -87,6 +88,23 @@
 <li><strong>Change the order:</strong> right-click and select <strong>Bring to front</strong> or <strong>Send to back</strong>.</li>
 <li><strong>Delete:</strong> <strong>Delete</strong>.</li>
 </ul>
+</article>
+<article id="straighten-a-hand-drawn-shape">
+<h2>Straighten a hand-drawn shape</h2>
+<ol>
+<li>Press <strong>P</strong> and draw the shape. End near the start: the shape closes by itself and takes a fill.</li>
+<li>Press <strong>V</strong> and click the shape.</li>
+<li>In the Markup panel, drag <strong>Straighten</strong> until the sides are straight.</li>
+</ol>
+<p>Under <strong>Angles</strong>, choose what happens to the corners:</p>
+<ul>
+<li><strong>As drawn:</strong> the angles stay.</li>
+<li><strong>Square corners, keeping the tilt:</strong> for a shape that follows a turned building.</li>
+<li><strong>Square corners, level and upright:</strong> for everything else.</li>
+</ul>
+<p>Set <strong>Straighten</strong> back to 0 to get your own line back.</p>
+<p>It also works on lines, regions and clouds. A piece you add or cut later is straightened too.</p>
+<p class="note"><strong>Note:</strong> Use the lowest value that gives straight sides. A higher one can move a corner or tilt a short side.</p>
 </article>
 <article id="add-to-or-cut-from-a-shape">
 <h2>Add to or cut from a shape</h2>
@@ -109,8 +127,8 @@
 <ul>
 <li>the font, size, colour and alignment</li>
 <li>bold, italic and underline (<strong>Ctrl+B</strong>, <strong>Ctrl+I</strong>, <strong>Ctrl+U</strong>)</li>
-<li>a border under <strong>Text frame</strong>, such as a box or a speech bubble</li>
-<li>the shape of the leader and its arrowhead</li>
+<li>a border under <strong>Text frame</strong>: a box, rounded box, cloud, ellipse, underline or speech bubble</li>
+<li>the leader: straight, curved, brush, swoosh or block arrow, and its arrowhead</li>
 </ul>
 <p><strong>Opacity</strong> changes only the background of a text, so the words stay easy to read.</p>
 </article>
@@ -123,6 +141,7 @@
 <li>Select the picture.</li>
 <li>Click <strong>Callout</strong> in the Markup panel.</li>
 <li>Drag a box on the spot. A line joins the two.</li>
+<li>To change the look, set <strong>Callout frame</strong>, <strong>Connector</strong> (a line or a magnifier cone), <strong>Callout line</strong> and the line end.</li>
 </ol>
 <p>To change the picture but keep its place, click <strong>Replace</strong> and pick a file. To use a copied picture, right-click instead.</p>
 </article>
@@ -132,7 +151,7 @@
 <li>Select a markup, or pick a tool.</li>
 <li>Set the options in the Markup panel. It shows only those that fit the markup.</li>
 </ol>
-<div class="table"><table><thead><tr><th scope="col">Option</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>Stroke, Fill</td><td>Line and fill colours. Fills can be solid or hatched</td></tr><tr><td>Edge</td><td>Straight, revision cloud or freehand</td></tr><tr><td>Cloud arc size</td><td>Small or large bumps on a cloud</td></tr><tr><td>Corner radius</td><td>Rounds the corners</td></tr><tr><td>Sloppiness</td><td>From exact lines to hand drawn</td></tr><tr><td>Close shape</td><td>Joins the two ends of a pen stroke</td></tr><tr><td>Arrow body</td><td>A line, a bold arrow or one that fades</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">Option</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>Stroke, Fill</td><td>Line and fill colours. Fills can be solid or hatched</td></tr><tr><td>Edge</td><td>Straight, revision cloud or freehand</td></tr><tr><td>Cloud arc size</td><td>Small or large bumps on a cloud</td></tr><tr><td>Corner radius</td><td>Rounds the corners</td></tr><tr><td>Sloppiness</td><td>From exact lines to hand drawn</td></tr><tr><td>Straighten, Angles</td><td>Straight sides and square corners for a shape drawn by hand</td></tr><tr><td>Close shape</td><td>Joins the two ends of a pen stroke</td></tr><tr><td>Arrow body</td><td>A line, a bold arrow or one that fades</td></tr></tbody></table></div>
 <p>Each tool remembers its last style. Sizes are in points on paper, so they do not depend on the zoom.</p>
 </article>
 <article id="save-styles-in-my-tools">

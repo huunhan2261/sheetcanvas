@@ -40,6 +40,8 @@ Press **V** first, then click the markup.
 - **Copy it to another sheet:** press **Ctrl+C**, point at the other sheet, and press **Ctrl+V**.
 - **Delete:** press **Delete**.
 
+**To straighten a shape you drew by hand:** select it and drag **Straighten** in the Markup panel. Set it back to 0 to get your own line back.
+
 **To change the shape of a cloud or region:** select it and pick a tool such as Region. Hold **Shift** and draw across it to add to it. Hold **Ctrl** and draw to cut from it.
 
 ## Work faster with My Tools
