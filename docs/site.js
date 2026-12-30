@@ -19,7 +19,10 @@
 
   // demo: opens over the page and plays with its sound; Esc, Close or a click beside it goes back to the same place
   var demo = $("demo"), demoBox = $("demoBox");
-  $("watch").addEventListener("click", function () { demoBox.showModal(); SC.paused = true; demo.currentTime = 0; play(demo); demo.focus(); });
+  $("watch").addEventListener("click", function () { demoBox.showModal(); SC.paused = true; if (demo.currentTime) demo.currentTime = 0; play(demo); demo.focus(); });
+  // so it starts at once: the head of the file after the page has loaded, the first seconds when the pointer or focus is on the button
+  addEventListener("load", function () { if (demo.preload === "none") demo.preload = "metadata"; });
+  ["pointerenter", "focus"].forEach(function (e) { $("watch").addEventListener(e, function () { demo.preload = "auto"; }); });
   $("demoClose").addEventListener("click", function () { demoBox.close(); });
   demoBox.addEventListener("click", function (e) { if (e.target === demoBox) demoBox.close(); });
   demoBox.addEventListener("close", function () { demo.pause(); SC.paused = false; });
