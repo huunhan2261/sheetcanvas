@@ -90,12 +90,12 @@
 </article>
 <article id="project-or-quick-view">
 <h2>Project or Quick view</h2>
-<div class="table"><table><thead><tr><th scope="col"></th><th scope="col">Quick view</th><th scope="col">Project</th></tr></thead><tbody><tr><td>Use it to</td><td>Read and mark up PDFs</td><td>Follow a drawing set through its issues</td></tr><tr><td>Files</td><td>Your PDFs, where they are</td><td>Copies in a project folder</td></tr><tr><td><strong>Ctrl+S</strong> saves to</td><td>The PDF itself</td><td>The project file (.ashc)</td></tr><tr><td>Compare issues</td><td>No</td><td>Yes</td></tr><tr><td>Send to Revit</td><td>No</td><td>Yes</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col"></th><th scope="col">Quick view</th><th scope="col">Project</th></tr></thead><tbody><tr><td>Use it to</td><td>Read and mark up PDFs</td><td>Follow a drawing set through its issues</td></tr><tr><td>Files</td><td>Your PDFs, where they are</td><td>Copies inside the project file</td></tr><tr><td><strong>Ctrl+S</strong> saves to</td><td>The PDF itself</td><td>The project file (.ashc)</td></tr><tr><td>Compare issues</td><td>No</td><td>Yes</td></tr><tr><td>Send to Revit</td><td>No</td><td>Yes</td></tr></tbody></table></div>
 <p><strong>To turn a Quick view into a project:</strong></p>
 <ol>
 <li>Go to <strong>File &gt; Save as project</strong>.</li>
 <li>Name the package, then enter a title and date for its first issue set.</li>
-<li>Click <strong>Choose folder</strong>, pick where the project goes and give it a name.</li>
+<li>Click <strong>Save project</strong>, pick where the project goes and give it a name.</li>
 </ol>
 <p>The PDFs are copied into the project. Your markups and layout come along.</p>
 </article>
@@ -140,13 +140,13 @@
 <ol>
 <li>In Revit, open the model and click <strong>ArchiLoom &gt; PDF &gt; Open Sheet Canvas</strong>. The sheets, revisions and export setups of the model go to the app.</li>
 <li>On the Home tab, click <strong>New project</strong> on the card of your model.</li>
-<li>Pick where it goes and check the name. Sheet Canvas makes a folder with that name.</li>
-<li>Click <strong>Import PDFs</strong> and select the PDFs. You can also drop them on the empty canvas.</li>
+<li>Pick where it goes and check the name. The project is one file with that name (.ashc).</li>
+<li>Click <strong>Import PDFs</strong> and select the PDFs. You can also drop them on the empty canvas. No PDFs yet? Click <strong>Import later</strong>. You can already make packages: click <strong>Packages</strong> at the bottom.</li>
 <li>Follow <a href="../help/get-started.html#import-the-first-issue">Import the first issue</a>.</li>
 <li>Press <strong>Ctrl+S</strong>.</li>
 </ol>
 <p><strong>Without Revit:</strong> start at <strong>File &gt; New project</strong>. You can compare, mark up and review. Link the model later to get sheet data and send clouds.</p>
-<p>If the folder already has a project, Sheet Canvas opens that project instead of making a second one.</p>
+<p>If there is already a project with that name, Sheet Canvas opens it instead of making a second one.</p>
 <p class="note"><strong>Note:</strong> Projects are not saved automatically. A ● on the tab means there are unsaved changes.</p>
 </div>
 <video src="../videos/project.mp4" poster="../videos/project.jpg" muted playsinline controls preload="none" aria-label="Create a project, screen recording"></video></div>
@@ -201,12 +201,14 @@
 </article>
 <article id="share-or-move-a-project">
 <h2>Share or move a project</h2>
-<p>A project is one folder. It holds the project file (.ashc) and a copy of the PDFs of every issue.</p>
+<p>A project is one file (.ashc). The PDFs of every issue are inside it, with your markups and layout.</p>
 <ul>
-<li><strong>Move or copy it:</strong> take the whole folder, not only the .ashc file.</li>
-<li><strong>Share it:</strong> put the folder on a network drive. Others can open it without Revit.</li>
+<li><strong>Move, copy or back it up:</strong> take that one file.</li>
+<li><strong>Share it:</strong> send the file, or put it on a network drive. Others can open it without Revit.</li>
+<li><strong>Get the PDFs out:</strong> see <a href="../help/pdf-pages-combine-and-export.html#export-all-pdfs-of-a-project">Export all PDFs of a project</a>.</li>
 </ul>
-<p class="note"><strong>Important:</strong> Work in a shared project one at a time. If someone else saved after you opened it, Sheet Canvas does not save over their work. Open the project again to get their changes, then redo yours.</p>
+<p class="note"><strong>Important:</strong> Work in a shared project one at a time. If someone else has it open, Sheet Canvas tells you who. You can look at the project, but you can only save once they close it. If they saved changes, open the project again to get them.</p>
+<p>While a project is open, a small hidden file whose name starts with <strong>~$</strong> is next to it. It goes away when you close the project.</p>
 </article>
 <article id="arrange-the-window">
 <h2>Arrange the window</h2>

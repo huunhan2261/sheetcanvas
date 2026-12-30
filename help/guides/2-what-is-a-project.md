@@ -18,10 +18,10 @@ You can open any PDF in Sheet Canvas without a project. That is called Quick vie
 
 ## What is in a project
 
-A project is a normal folder on your computer or network:
+A project is one file (.ashc) on your computer or network. Inside it are:
 
-- **The project file (.ashc):** your layout, views, markups, review marks and revision clouds.
-- **The Issues folder:** one folder for each issue, with one PDF per sheet.
+- **The PDFs of every issue**, one per sheet.
+- **Your work:** layout, views, markups, review marks and revision clouds.
 
 Sheet Canvas copies the PDFs into the project. Your original files stay where they are and do not change.
 
@@ -82,8 +82,9 @@ If a model was only renamed or moved, click **Same model, renamed** instead.
 ## Look after the project
 
 - **Save often:** press **Ctrl+S**. Nothing is saved automatically. A ● on the tab means there are changes to save.
-- **Move or back up:** copy the whole folder, not only the .ashc file.
-- **Share:** put the folder on a network drive, and work in it one person at a time.
+- **Move or back up:** copy the .ashc file. Everything is in it.
+- **Share:** send the file, or put it on a network drive and work in it one person at a time.
+- **Get the PDFs out:** see *Export all PDFs of a project*.
 
 ## What next?
 

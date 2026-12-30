@@ -42,7 +42,7 @@ To come back from a project, go to **File > Home**.
 | | Quick view | Project |
 |---|---|---|
 | Use it to | Read and mark up PDFs | Follow a drawing set through its issues |
-| Files | Your PDFs, where they are | Copies in a project folder |
+| Files | Your PDFs, where they are | Copies inside the project file |
 | **Ctrl+S** saves to | The PDF itself | The project file (.ashc) |
 | Compare issues | No | Yes |
 | Send to Revit | No | Yes |
@@ -51,7 +51,7 @@ To come back from a project, go to **File > Home**.
 
 1. Go to **File > Save as project**.
 2. Name the package, then enter a title and date for its first issue set.
-3. Click **Choose folder**, pick where the project goes and give it a name.
+3. Click **Save project**, pick where the project goes and give it a name.
 
 The PDFs are copied into the project. Your markups and layout come along.
 
@@ -98,14 +98,14 @@ Do this once, before your first project. Sheet Canvas recognises a page by the *
 
 1. In Revit, open the model and click **ArchiLoom > PDF > Open Sheet Canvas**. The sheets, revisions and export setups of the model go to the app.
 2. On the Home tab, click **New project** on the card of your model.
-3. Pick where it goes and check the name. Sheet Canvas makes a folder with that name.
-4. Click **Import PDFs** and select the PDFs. You can also drop them on the empty canvas.
+3. Pick where it goes and check the name. The project is one file with that name (.ashc).
+4. Click **Import PDFs** and select the PDFs. You can also drop them on the empty canvas. No PDFs yet? Click **Import later**. You can already make packages: click **Packages** at the bottom.
 5. Follow *Import the first issue*.
 6. Press **Ctrl+S**.
 
 **Without Revit:** start at **File > New project**. You can compare, mark up and review. Link the model later to get sheet data and send clouds.
 
-If the folder already has a project, Sheet Canvas opens that project instead of making a second one.
+If there is already a project with that name, Sheet Canvas opens it instead of making a second one.
 
 **Note:** Projects are not saved automatically. A ● on the tab means there are unsaved changes.
 
@@ -171,12 +171,15 @@ When you close a tab with changes, Sheet Canvas asks first.
 
 ## Share or move a project
 
-A project is one folder. It holds the project file (.ashc) and a copy of the PDFs of every issue.
+A project is one file (.ashc). The PDFs of every issue are inside it, with your markups and layout.
 
-- **Move or copy it:** take the whole folder, not only the .ashc file.
-- **Share it:** put the folder on a network drive. Others can open it without Revit.
+- **Move, copy or back it up:** take that one file.
+- **Share it:** send the file, or put it on a network drive. Others can open it without Revit.
+- **Get the PDFs out:** see *Export all PDFs of a project*.
 
-**Important:** Work in a shared project one at a time. If someone else saved after you opened it, Sheet Canvas does not save over their work. Open the project again to get their changes, then redo yours.
+**Important:** Work in a shared project one at a time. If someone else has it open, Sheet Canvas tells you who. You can look at the project, but you can only save once they close it. If they saved changes, open the project again to get them.
+
+While a project is open, a small hidden file whose name starts with **~$** is next to it. It goes away when you close the project.
 
 ## Arrange the window
 
@@ -1204,14 +1207,11 @@ The canvas stays on it until you show another one. To go back to the newest, cli
 1. Click the issue name in the document bar.
 2. Click an issue set, then:
    - **Edit** to change its title or date. Issue sets are kept in date order, so a new date can move it.
-   - **Folder** to see its PDFs in Windows Explorer.
    - **Delete** to remove it.
 
-**Important:** Deleting an issue set deletes its PDFs from the project folder and its compare results. This cannot be undone.
+**Important:** Deleting an issue set deletes its PDFs from the project and its compare results. This cannot be undone.
 
 **To close the window:** click **Close**, or press **Esc** twice.
-
-If you delete PDFs from an issue folder in Windows Explorer, the canvas follows: the sheets leave that issue. **Issues** shows how many PDFs are gone. Put the PDFs back and the sheets return with their markups.
 
 ## Save markups in the PDF (Quick view)
 
@@ -1269,6 +1269,18 @@ The export is always a new file. The PDFs of your project do not change.
 Each markup becomes a PDF comment. Other PDF apps can move or delete it, but not change its text or colour.
 
 **Note:** Fonts are replaced with similar Windows fonts, so text can look slightly different.
+
+## Export all PDFs of a project
+
+Use this to get every PDF of the project as separate files, for example to send a whole package.
+
+1. Click the issue name in the document bar.
+2. In **Packages**, click **Export all PDFs**.
+3. Pick where the new folder goes.
+
+The folder has the name of the project. In it is a folder for each package, and in that a folder for each issue set, such as *260928_For Construction*.
+
+The PDFs are the ones you imported, without markups. To export only the sheets on the canvas, with their markups, see *Export PDF*.
 
 ---
 
@@ -1477,7 +1489,7 @@ If another command uses that key, it loses it. Click **Reset all shortcuts** to 
 ## A PDF does not open
 
 - **Damaged or password-protected:** open the PDF in another app and save a copy without the password.
-- **The file is gone:** if a PDF was deleted from the project folder, put it back. Its markups return with it.
+- **The file is gone (Quick view):** the PDF was moved, renamed or deleted. Open it from its new place.
 
 ## Sheet Canvas and Revit do not show the same
 
@@ -1489,9 +1501,10 @@ If another command uses that key, it loses it. Click **Reset all shortcuts** to 
 
 ## I cannot save the project
 
+- **Someone else has it open:** you can only look at it until they close it. Then save again.
 - **Someone else saved it after you opened it:** open the project again to get their changes, then redo yours.
 - **The layout cannot be saved:** the project groups by the Revit browser but has no Revit data yet. Open it once from Revit.
-- **The folder is read only:** ask for write access, or copy the whole project folder to a place where you can write.
+- **The folder is read only:** ask for write access, or copy the project file to a place where you can write.
 
 ## Shortcuts do not work
 

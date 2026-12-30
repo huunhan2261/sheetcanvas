@@ -35,6 +35,7 @@
 <li><a href="#see-the-history-of-one-drawing">See the history of one drawing</a></li>
 <li><a href="#make-a-drawing-list-for-excel">Make a drawing list for Excel</a></li>
 <li><a href="#change-or-delete-an-issue">Change or delete an issue</a></li>
+<li><a href="#send-the-pdfs-of-the-whole-project">Send the PDFs of the whole project</a></li>
 <li><a href="#what-next">What next?</a></li>
 </ul></aside>
 <div class="body">
@@ -46,8 +47,8 @@
 <h2>How issues work</h2>
 <ul>
 <li><strong>Package:</strong> a part of the project that you issue on its own, such as <em>Level 10</em> or <em>Core and stairs</em>. A small project can have just one.</li>
-<li><strong>Issue set:</strong> the PDFs of a package that went out on one date, such as <em>For Construction</em>. Each set has its own folder of PDFs.</li>
-<li><strong>Release:</strong> one issue set, or several that you combined because the package went out in parts.</li>
+<li><strong>Issue set:</strong> the PDFs of a package that went out on one date, such as <em>For Construction</em>.</li>
+<li><strong>Set Group:</strong> several issue sets that you combined to see them as one, for example because a package went out in parts.</li>
 </ul>
 <p>You can import a whole package or only the drawings you sent. A drawing of the package that is not in the new set shows as <strong>Not issued</strong>. Nothing is removed, and older sets do not change.</p>
 </article>
@@ -89,9 +90,9 @@
 <p>Say <em>Level 10 part 1</em> went out on Monday and <em>part 2</em> a week later. To see them as one:</p>
 <ol>
 <li>Click the first issue set, then <strong>Ctrl</strong>+click the second.</li>
-<li>Click <strong>Combine into one release</strong>.</li>
+<li>Click <strong>Combine into Set Group</strong> and give it a name.</li>
 </ol>
-<p>The canvas shows the drawings of both. A drawing that is in both shows its newest PDF. This is for viewing only: files and dates do not change, and <strong>Split into issue sets</strong> undoes it.</p>
+<p>The canvas shows the drawings of both. A drawing that is in both shows its newest PDF. This is for viewing only: files and dates do not change, and <strong>Split Set Group</strong> undoes it.</p>
 </div>
 <video src="../videos/issues.mp4" poster="../videos/issues.jpg" muted playsinline controls preload="none" aria-label="How to add an issue set, combine two parts and see the history of each drawing, screen recording"></video></div>
 </article>
@@ -110,7 +111,7 @@
 </div>
 <a class="pic" href="../help/img/issues-history.webp"><img src="../help/img/issues-history.webp" width="1600" height="900" alt="The history of 14 drawings in three packages. The panel on the right shows when the selected drawing went out" loading="lazy"></a></div>
 <p>Click a drawing to see its full history on the right.</p>
-<div class="table"><table><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><strong>New</strong></td><td>The first time this drawing goes out, in any package</td></tr><tr><td><strong>Reissued</strong></td><td>It went out before. The revision is under the dot</td></tr><tr><td><strong>Renamed</strong></td><td>The number or name changed</td></tr><tr><td><strong>Not issued</strong></td><td>The package had it before, but this release does not</td></tr><tr><td><strong>Deleted</strong></td><td>The sheet is no longer in the Revit model</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><strong>New</strong></td><td>The first time this drawing goes out, in any package</td></tr><tr><td><strong>Reissued</strong></td><td>It went out before. The revision is under the dot</td></tr><tr><td><strong>Renamed</strong></td><td>The number or name changed</td></tr><tr><td><strong>Not issued</strong></td><td>The package had it before, but this issue does not</td></tr><tr><td><strong>Deleted</strong></td><td>The sheet is no longer in the Revit model</td></tr></tbody></table></div>
 <p><strong>Only have the old number?</strong> Type it in the search box. You find the drawing under the number it has today. To look for several drawings, put <code>;</code> between them.</p>
 <p class="note"><strong>Note:</strong> The same revision does not mean the drawing is the same. Click <strong>Compare last two</strong> to check.</p>
 </article>
@@ -127,11 +128,14 @@
 <p>Click an issue set in the <strong>Issues</strong> window, then:</p>
 <ul>
 <li><strong>Edit:</strong> change the title or date.</li>
-<li><strong>Folder:</strong> see its PDFs in Windows Explorer.</li>
 <li><strong>Move to:</strong> put it in another package. You can also drag it there.</li>
 <li><strong>Delete:</strong> remove the issue set.</li>
 </ul>
-<p class="note"><strong>Important:</strong> Delete also deletes the PDFs of that issue set from the project folder. You cannot undo it.</p>
+<p class="note"><strong>Important:</strong> Delete also deletes the PDFs of that issue set from the project. You cannot undo it.</p>
+</article>
+<article id="send-the-pdfs-of-the-whole-project">
+<h2>Send the PDFs of the whole project</h2>
+<p>In <strong>Packages</strong>, click <strong>Export all PDFs</strong> and pick a place. You get a folder for each package, with a folder for each issue set in it. The PDFs are the ones you imported, without markups.</p>
 </article>
 <article id="what-next">
 <h2>What next?</h2>

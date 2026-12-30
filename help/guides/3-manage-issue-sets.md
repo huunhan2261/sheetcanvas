@@ -7,8 +7,8 @@ You need a project with at least one issue. See *What is a Sheet Canvas project,
 ## How issues work
 
 - **Package:** a part of the project that you issue on its own, such as *Level 10* or *Core and stairs*. A small project can have just one.
-- **Issue set:** the PDFs of a package that went out on one date, such as *For Construction*. Each set has its own folder of PDFs.
-- **Release:** one issue set, or several that you combined because the package went out in parts.
+- **Issue set:** the PDFs of a package that went out on one date, such as *For Construction*.
+- **Set Group:** several issue sets that you combined to see them as one, for example because a package went out in parts.
 
 You can import a whole package or only the drawings you sent. A drawing of the package that is not in the new set shows as **Not issued**. Nothing is removed, and older sets do not change.
 
@@ -49,9 +49,9 @@ Each line is a package, with its issue sets by date. Click a set: the right side
 Say *Level 10 part 1* went out on Monday and *part 2* a week later. To see them as one:
 
 1. Click the first issue set, then **Ctrl**+click the second.
-2. Click **Combine into one release**.
+2. Click **Combine into Set Group** and give it a name.
 
-The canvas shows the drawings of both. A drawing that is in both shows its newest PDF. This is for viewing only: files and dates do not change, and **Split into issue sets** undoes it.
+The canvas shows the drawings of both. A drawing that is in both shows its newest PDF. This is for viewing only: files and dates do not change, and **Split Set Group** undoes it.
 
 !video[How to add an issue set, combine two parts and see the history of each drawing](issues)
 
@@ -75,7 +75,7 @@ Click a drawing to see its full history on the right.
 | **New** | The first time this drawing goes out, in any package |
 | **Reissued** | It went out before. The revision is under the dot |
 | **Renamed** | The number or name changed |
-| **Not issued** | The package had it before, but this release does not |
+| **Not issued** | The package had it before, but this issue does not |
 | **Deleted** | The sheet is no longer in the Revit model |
 
 **Only have the old number?** Type it in the search box. You find the drawing under the number it has today. To look for several drawings, put `;` between them.
@@ -93,11 +93,14 @@ Click a drawing to see its full history on the right.
 Click an issue set in the **Issues** window, then:
 
 - **Edit:** change the title or date.
-- **Folder:** see its PDFs in Windows Explorer.
 - **Move to:** put it in another package. You can also drag it there.
 - **Delete:** remove the issue set.
 
-**Important:** Delete also deletes the PDFs of that issue set from the project folder. You cannot undo it.
+**Important:** Delete also deletes the PDFs of that issue set from the project. You cannot undo it.
+
+## Send the PDFs of the whole project
+
+In **Packages**, click **Export all PDFs** and pick a place. You get a folder for each package, with a folder for each issue set in it. The PDFs are the ones you imported, without markups.
 
 ## What next?
 
