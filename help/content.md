@@ -631,7 +631,7 @@ To bring everything back, click **Show all** above the list.
 You need a project with at least two issue sets.
 
 1. Press **D**. The **Issues** window opens on **Compares**.
-2. On the right, pick the **Older** and the **Newer** one: a whole release or one issue set. Start with two of the same package.
+2. On the right, pick the **Older** and the **Newer** one: a whole Set Group or one issue set. Start with two of the same package.
 3. Check the numbers below: how many drawings are in both, only in the newer, and not issued in the newer.
 4. Pick the sheets: current, selected or all.
 5. Under **Show the result as**, tick **Overlay**, **Revision clouds** or both.
@@ -711,7 +711,7 @@ If **AI** is dim, no client is connected. Click it, then **Connect an AI client�
 
 **Right-click a curve** for **Open on the canvas**, **Compare again**, **Other settings…** and **Delete**.
 
-- **Curve above the line:** a release and the one before it.
+- **Curve above the line:** an issue and the one before it in the same package.
 - **Curve below the line:** any other two.
 - **Dashed label:** a PDF was replaced after the compare. Click **Compare again**.
 - **In sequence only** hides the curves below the line.
@@ -979,9 +979,9 @@ If many sheets are not linked, the number area or the drawing number is wrong. S
 
 ## Which Revit sheets are in the project
 
-A model often has more sheets than your drawing set. The PDFs decide: the project has the sheets of the release on the canvas. Import a new issue set or show another release, and the list, the tables and Review follow.
+A model often has more sheets than your drawing set. The PDFs decide: the project has the sheets of the issue on the canvas. Import a new issue set or show another one, and the list, the tables and Review follow.
 
-A sheet that is not in the release stays in the list only while its changed values are not in Revit yet.
+A sheet that is not in that issue stays in the list only while its changed values are not in Revit yet.
 
 ## Choose which parameters to show
 
@@ -1062,21 +1062,25 @@ Your own properties are never sent to Revit.
 
 # 8. PDF pages, combine and export
 
-## Packages and releases
+## Packages and Set Groups
 
 - **Package:** a part of the project that is issued on its own, such as *Level 10* or *Core and stairs*.
 - **Issue set:** the PDFs that went out on one date. Every issue set is in a package.
-- **Release:** what the canvas shows. It is one issue set, or several that you combined.
+- **Set Group:** several issue sets that you combined to see together. You can name it. They can be of different packages.
 
 Click the issue name in the document bar to see them: a line for each package, its issue sets by date.
 
 **To zoom the timeline:** hold **Ctrl** and turn the wheel, or use the slider. **Fit all** shows every issue set, **Fit selected** goes to the ones you selected. Drag the empty part to move along.
 
-**To combine issue sets:** did a package go out in two parts, such as *Level 10 part 1* and *part 2*? Click one, **Ctrl+click** the other, then click **Combine into one release**. The canvas then shows all their drawings together. A drawing that is in both shows its newest PDF.
+**To combine issue sets:** did a package go out in two parts, such as *Level 10 part 1* and *part 2*? Click one, **Ctrl+click** the other, then click **Combine into Set Group** and type a name. The canvas then shows all their drawings together. A drawing that is in both shows its newest PDF.
+
+A line over the timeline joins the issue sets of a Set Group. An issue set under the line with no branch to it is not in the group. Point at the name to light up the whole group.
 
 - Combining is for viewing only. The files, dates and titles do not change.
-- Click **Split into issue sets** to undo it at any time.
-- Only issue sets of the same package can be combined.
+- Click **Split Set Group** to undo it at any time. The name goes too.
+- Both are in the right-click menu of an issue set too.
+- You can combine issue sets of different packages. Each stays in its package, and each package is compared with its own issue before.
+- **To change the name:** double-click it, or type in **Set Group name** on the right. Without a name it shows the numbers of its issue sets.
 
 **To add a package:** click **New package** and type a name. You do not need PDFs yet: import them later with **Import here**.
 
@@ -1084,7 +1088,7 @@ Click the issue name in the document bar to see them: a line for each package, i
 - **To change the name or the models:** click the package name.
 - **To delete a package:** move its issue sets out first, then click **Delete**.
 
-**To move an issue set to another package:** drag it to that package, or drop it on **New package**. You can also right-click it, or select it and click **Move to**. Combined issue sets move together, and so do the ones you selected with **Ctrl+click**.
+**To move an issue set to another package:** drag it to that package, or drop it on **New package**. You can also right-click it, or select it and click **Move to**. The issue sets of a Set Group move together, and so do the ones you selected with **Ctrl+click**.
 
 **Note:** A project made with an older version has one package with the name of the project. Move its issue sets to other packages if you need them.
 
@@ -1164,16 +1168,23 @@ The sheet list, the labels on the canvas, the **Drawing name** column of a table
 See when each drawing went out, also after Revit renumbers the sheet.
 
 1. Click the issue name in the document bar.
-2. Select **By drawing number**. Each column is an issue set, grouped by package. A line marked **Combined** joins the sets of one release.
+2. Select **By drawing number**. Each column is an issue set, grouped by package. A line with a name joins the sets of a Set Group.
 3. Click a drawing to see its history on the right.
 
 - **New:** the first time this drawing goes out, in any package.
 - **Reissued:** it went out before. The revision under the dot shows if it changed.
 - **Renamed:** the number or name changed. The old number is under the new one.
-- **Not issued:** the package had this drawing before, and this release does not have it.
+- **Not issued:** the package had this drawing before, and this issue does not have it.
 - **Deleted:** the sheet is no longer in the Revit model.
 
 **To find drawings:** pick a **Package** or an **Issue set**, click a status, or type in the search box. Put `;` between several numbers or names. An old number finds the drawing it belongs to now.
+
+**To see more at once:**
+
+- Hold **Ctrl** and turn the wheel, or use the slider. **Fit all** shows every column.
+- Click the name of a package, or of a Set Group, to make its columns one. Click it again to open them. **Collapse all** and **Expand all** do it for all.
+- A collapsed column shows the newest revision and how many times the drawing went out, such as *C08 8×*.
+- **Columns by** groups them by **Package** or by **Month**.
 
 **Compare last two** compares the two newest PDFs of the drawing. **Copy for Excel** copies the drawings in the list.
 
@@ -1184,7 +1195,7 @@ Drag the bottom right corner to resize the window, or use the button next to **C
 ## Show an older issue
 
 1. Click the issue name in the document bar.
-2. Click an issue set, then **Show on the canvas**. For a combined release you can show all of it, or only one of its sets.
+2. Click an issue set, then **Show on the canvas**. The window closes and the canvas shows it. For a Set Group you can show all of it, or only one of its sets.
 
 The canvas stays on it until you show another one. To go back to the newest, click **Follow the latest**.
 
@@ -1197,6 +1208,8 @@ The canvas stays on it until you show another one. To go back to the newest, cli
    - **Delete** to remove it.
 
 **Important:** Deleting an issue set deletes its PDFs from the project folder and its compare results. This cannot be undone.
+
+**To close the window:** click **Close**, or press **Esc** twice.
 
 If you delete PDFs from an issue folder in Windows Explorer, the canvas follows: the sheets leave that issue. **Issues** shows how many PDFs are gone. Put the PDFs back and the sheets return with their markups.
 

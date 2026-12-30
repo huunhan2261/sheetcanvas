@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#1B2621">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PDF pages, combine and export | Sheet Canvas Help</title>
-<meta name="description" content="PDF pages, combine and export in Sheet Canvas: Packages and releases, Add a new issue, Add or replace sheets in an issue, Read the sheet numbers from an area, Use a drawing number made of several parameters, See the history of each drawing, Show an older issue, Edit or delete an issue, Save markups in the PDF (Quick view), Insert, delete and reorder pages (Quick view), Combine PDFs, Export PDF.">
+<meta name="description" content="PDF pages, combine and export in Sheet Canvas: Packages and Set Groups, Add a new issue, Add or replace sheets in an issue, Read the sheet numbers from an area, Use a drawing number made of several parameters, See the history of each drawing, Show an older issue, Edit or delete an issue, Save markups in the PDF (Quick view), Insert, delete and reorder pages (Quick view), Combine PDFs, Export PDF.">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="stylesheet" href="../help/help.css">
 </head>
@@ -44,7 +44,7 @@
 <div class="topic">
 <aside aria-label="On this page"><strong>On this page</strong>
 <ul>
-<li><a href="#packages-and-releases">Packages and releases</a></li>
+<li><a href="#packages-and-set-groups">Packages and Set Groups</a></li>
 <li><a href="#add-a-new-issue">Add a new issue</a></li>
 <li><a href="#add-or-replace-sheets-in-an-issue">Add or replace sheets in an issue</a></li>
 <li><a href="#read-the-sheet-numbers-from-an-area">Read the sheet numbers from an area</a></li>
@@ -61,21 +61,24 @@
 <p class="crumb"><a href="index.html">Help</a> / PDF pages, combine and export</p>
 <h1>PDF pages, combine and export</h1>
 
-<article id="packages-and-releases">
-<h2>Packages and releases</h2>
+<article id="packages-and-set-groups">
+<h2>Packages and Set Groups</h2>
 <div class="pair"><div>
 <ul>
 <li><strong>Package:</strong> a part of the project that is issued on its own, such as <em>Level 10</em> or <em>Core and stairs</em>.</li>
 <li><strong>Issue set:</strong> the PDFs that went out on one date. Every issue set is in a package.</li>
-<li><strong>Release:</strong> what the canvas shows. It is one issue set, or several that you combined.</li>
+<li><strong>Set Group:</strong> several issue sets that you combined to see together. You can name it. They can be of different packages.</li>
 </ul>
 <p>Click the issue name in the document bar to see them: a line for each package, its issue sets by date.</p>
 <p><strong>To zoom the timeline:</strong> hold <strong>Ctrl</strong> and turn the wheel, or use the slider. <strong>Fit all</strong> shows every issue set, <strong>Fit selected</strong> goes to the ones you selected. Drag the empty part to move along.</p>
-<p><strong>To combine issue sets:</strong> did a package go out in two parts, such as <em>Level 10 part 1</em> and <em>part 2</em>? Click one, <strong>Ctrl+click</strong> the other, then click <strong>Combine into one release</strong>. The canvas then shows all their drawings together. A drawing that is in both shows its newest PDF.</p>
+<p><strong>To combine issue sets:</strong> did a package go out in two parts, such as <em>Level 10 part 1</em> and <em>part 2</em>? Click one, <strong>Ctrl+click</strong> the other, then click <strong>Combine into Set Group</strong> and type a name. The canvas then shows all their drawings together. A drawing that is in both shows its newest PDF.</p>
+<p>A line over the timeline joins the issue sets of a Set Group. An issue set under the line with no branch to it is not in the group. Point at the name to light up the whole group.</p>
 <ul>
 <li>Combining is for viewing only. The files, dates and titles do not change.</li>
-<li>Click <strong>Split into issue sets</strong> to undo it at any time.</li>
-<li>Only issue sets of the same package can be combined.</li>
+<li>Click <strong>Split Set Group</strong> to undo it at any time. The name goes too.</li>
+<li>Both are in the right-click menu of an issue set too.</li>
+<li>You can combine issue sets of different packages. Each stays in its package, and each package is compared with its own issue before.</li>
+<li><strong>To change the name:</strong> double-click it, or type in <strong>Set Group name</strong> on the right. Without a name it shows the numbers of its issue sets.</li>
 </ul>
 <p><strong>To add a package:</strong> click <strong>New package</strong> and type a name. You do not need PDFs yet: import them later with <strong>Import here</strong>.</p>
 <ul>
@@ -83,10 +86,10 @@
 <li><strong>To change the name or the models:</strong> click the package name.</li>
 <li><strong>To delete a package:</strong> move its issue sets out first, then click <strong>Delete</strong>.</li>
 </ul>
-<p><strong>To move an issue set to another package:</strong> drag it to that package, or drop it on <strong>New package</strong>. You can also right-click it, or select it and click <strong>Move to</strong>. Combined issue sets move together, and so do the ones you selected with <strong>Ctrl+click</strong>.</p>
+<p><strong>To move an issue set to another package:</strong> drag it to that package, or drop it on <strong>New package</strong>. You can also right-click it, or select it and click <strong>Move to</strong>. The issue sets of a Set Group move together, and so do the ones you selected with <strong>Ctrl+click</strong>.</p>
 <p class="note"><strong>Note:</strong> A project made with an older version has one package with the name of the project. Move its issue sets to other packages if you need them.</p>
 </div>
-<video src="../videos/issues.mp4" poster="../videos/issues.jpg" muted playsinline controls preload="none" aria-label="Packages and releases, screen recording"></video></div>
+<video src="../videos/issues.mp4" poster="../videos/issues.jpg" muted playsinline controls preload="none" aria-label="Packages and Set Groups, screen recording"></video></div>
 </article>
 <article id="add-a-new-issue">
 <h2>Add a new issue</h2>
@@ -154,17 +157,24 @@
 <p>See when each drawing went out, also after Revit renumbers the sheet.</p>
 <ol>
 <li>Click the issue name in the document bar.</li>
-<li>Select <strong>By drawing number</strong>. Each column is an issue set, grouped by package. A line marked <strong>Combined</strong> joins the sets of one release.</li>
+<li>Select <strong>By drawing number</strong>. Each column is an issue set, grouped by package. A line with a name joins the sets of a Set Group.</li>
 <li>Click a drawing to see its history on the right.</li>
 </ol>
 <ul>
 <li><strong>New:</strong> the first time this drawing goes out, in any package.</li>
 <li><strong>Reissued:</strong> it went out before. The revision under the dot shows if it changed.</li>
 <li><strong>Renamed:</strong> the number or name changed. The old number is under the new one.</li>
-<li><strong>Not issued:</strong> the package had this drawing before, and this release does not have it.</li>
+<li><strong>Not issued:</strong> the package had this drawing before, and this issue does not have it.</li>
 <li><strong>Deleted:</strong> the sheet is no longer in the Revit model.</li>
 </ul>
 <p><strong>To find drawings:</strong> pick a <strong>Package</strong> or an <strong>Issue set</strong>, click a status, or type in the search box. Put <code>;</code> between several numbers or names. An old number finds the drawing it belongs to now.</p>
+<p><strong>To see more at once:</strong></p>
+<ul>
+<li>Hold <strong>Ctrl</strong> and turn the wheel, or use the slider. <strong>Fit all</strong> shows every column.</li>
+<li>Click the name of a package, or of a Set Group, to make its columns one. Click it again to open them. <strong>Collapse all</strong> and <strong>Expand all</strong> do it for all.</li>
+<li>A collapsed column shows the newest revision and how many times the drawing went out, such as <em>C08 8×</em>.</li>
+<li><strong>Columns by</strong> groups them by <strong>Package</strong> or by <strong>Month</strong>.</li>
+</ul>
 <p><strong>Compare last two</strong> compares the two newest PDFs of the drawing. <strong>Copy for Excel</strong> copies the drawings in the list.</p>
 <p>Drag the bottom right corner to resize the window, or use the button next to <strong>Close</strong>.</p>
 <p class="note"><strong>Note:</strong> Numbers, names and revisions are recorded at each import. Issue sets imported with an older version of Sheet Canvas show no revision.</p>
@@ -173,7 +183,7 @@
 <h2>Show an older issue</h2>
 <ol>
 <li>Click the issue name in the document bar.</li>
-<li>Click an issue set, then <strong>Show on the canvas</strong>. For a combined release you can show all of it, or only one of its sets.</li>
+<li>Click an issue set, then <strong>Show on the canvas</strong>. The window closes and the canvas shows it. For a Set Group you can show all of it, or only one of its sets.</li>
 </ol>
 <p>The canvas stays on it until you show another one. To go back to the newest, click <strong>Follow the latest</strong>.</p>
 </article>
@@ -184,6 +194,7 @@
 <li>Click an issue set, then:<ul><li><strong>Edit</strong> to change its title or date. Issue sets are kept in date order, so a new date can move it.</li><li><strong>Folder</strong> to see its PDFs in Windows Explorer.</li><li><strong>Delete</strong> to remove it.</li></ul></li>
 </ol>
 <p class="note"><strong>Important:</strong> Deleting an issue set deletes its PDFs from the project folder and its compare results. This cannot be undone.</p>
+<p><strong>To close the window:</strong> click <strong>Close</strong>, or press <strong>Esc</strong> twice.</p>
 <p>If you delete PDFs from an issue folder in Windows Explorer, the canvas follows: the sheets leave that issue. <strong>Issues</strong> shows how many PDFs are gone. Put the PDFs back and the sheets return with their markups.</p>
 </article>
 <article id="save-markups-in-the-pdf-quick-view">
